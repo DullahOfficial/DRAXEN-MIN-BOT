@@ -72,7 +72,7 @@ async (conn, mek, m, { from, quoted, reply }) => {
             from,
             {
                 image: { url: apiData.data.result },
-                caption: "> ✨ Image Enhanced Successfully by 𝐆ʜᴏsᴛ-𝐌ᴅ💀🚩"
+                caption: "> ✨ Image Enhanced Successfully by DRAXEN-MINI💀"
             },
             { quoted: m }
         );
