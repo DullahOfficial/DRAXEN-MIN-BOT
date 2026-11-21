@@ -1,0 +1,27 @@
+{
+  "name": "GHOST-MD",
+  "description": "Javascript WhatsApp bot made by GHOST-TechXD",
+  "logo": "https://i.ibb.co/9H7mDQ7n/MAFIA-ADEEL.jpg",
+  "keywords": ["GHOST-BOT"],
+  "success_url": "/",
+  "stack": "container",
+  
+  "env": {
+    "MONGODB_URL": {
+      "description": "MongoDB connection string for database storage",
+      "required": false
+    },
+    "DB_NAME": {
+      "description": "Database name for MongoDB (default: GHOST-MD)",
+      "required": false,
+      "value": "GHOST-MD"
+    }
+  },
+
+  "buildpacks": [
+    {
+      "url": "https://github.com/heroku/heroku-buildpack-nodejs.git"
+    }
+  ],
+  "stack": "heroku-24"
+}
