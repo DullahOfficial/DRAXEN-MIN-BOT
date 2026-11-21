@@ -7,7 +7,7 @@ import axios from 'axios';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const botName = "𝐆ʜᴏsᴛ-𝐌ᴅ💀🚩";
+const botName = "𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀🚩";
 
 cmd({
     pattern: "tiktok",
@@ -95,7 +95,7 @@ async (conn, mek, m, { from, quoted, sender, args, q, reply }) => {
         caption += `┃  ✅ *ɴᴏ ᴡᴀᴛᴇʀᴍᴀʀᴋ!*\n`;
         caption += `┃\n`;
         caption += `╰━━━━━━━━━━━━━━━━━━━⬣\n`;
-        caption += `\n> *© ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝐌ᴀғɪᴀ 𝐀ᴅᴇᴇʟ*`;
+        caption += `\n> *© ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ*`;
 
         // ─── Send Video ───
         await conn.sendMessage(from, {
