@@ -1,4 +1,4 @@
-// 𝐆ʜᴏsᴛ-𝐌ᴅ💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 import { fileURLToPath } from 'url';
 import path from 'path';
 import config from '../config.js';
@@ -6,7 +6,7 @@ import { cmd } from '../command.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const botName = "𝐆ʜᴏsᴛ-𝐌ᴅ💀🚩";
+const botName = "𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀";
 
 cmd({
     pattern: "botdp",
@@ -76,7 +76,7 @@ async (conn, mek, m, { from, quoted, sender, isOwner, reply }) => {
         doneText += `┃  ⚡ *sᴘᴇᴇᴅ:* ${responseTime}s\n`;
         doneText += `┃\n`;
         doneText += `╰━━━━━━━━━━━━━━━━━━━⬣\n`;
-        doneText += `\n> *© ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝐌ᴀғɪᴀ 𝐀ᴅᴇᴇʟ*`;
+        doneText += `\n> *© ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ*`;
 
         await conn.sendMessage(from, {
             text: doneText,
@@ -85,8 +85,8 @@ async (conn, mek, m, { from, quoted, sender, isOwner, reply }) => {
                 forwardingScore: 999,
                 isForwarded: true,
                 forwardedNewsletterMessageInfo: {
-                    newsletterJid: '120363404811118873@newsletter',
-                    newsletterName: "𝐆ʜᴏsᴛ-𝐌ᴅ",
+                    newsletterJid: '120363402252728845@newsletter',
+                    newsletterName: "𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ",
                     serverMessageId: 143
                 }
             }
