@@ -1,4 +1,4 @@
-// 𝐀𝐃𝐄𝐄𝐋-𝐌𝐃💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 import { fileURLToPath } from 'url';
 import path from 'path';
 import { cmd } from '../command.js';
@@ -6,7 +6,7 @@ import { cmd } from '../command.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// 𝐀𝐃𝐄𝐄𝐋-𝐌𝐃💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 
 cmd({
     pattern: "gstatus2",
@@ -40,7 +40,7 @@ cmd({
                 `*Media without caption:*\n` +
                 `  Reply to any media with \`.gstatus\`\n\n` +
                 `━━━━━━━━━━━━━━━━━━\n` +
-                `~ *𝐆ʜᴏsᴛ-𝐌ᴅ🚩*`
+                `~ *𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ*`
             );
         }
 
@@ -157,7 +157,7 @@ cmd({
             `✔️ *Sent Successfully:* ${successCount}\n` +
             `❌ *Failed:* ${failCount}\n\n` +
             `━━━━━━━━━━━━━━━━━━\n` +
-            `~ *𝐆ʜᴏsᴛ-𝐌ᴅ🚩*`
+            `~ *𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ*`
         );
 
     } catch (error) {
