@@ -1,4 +1,4 @@
-// 𝐀𝐃𝐄𝐄𝐋-𝐌𝐃💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 import { fileURLToPath } from 'url';
 import axios from 'axios';
 import { cmd } from '../command.js';
@@ -107,7 +107,7 @@ cmd({
 
 ⚠️ *Install at your own risk*
 
-🖤 *𝐆ʜᴏsᴛ-𝐌ᴅ🚩*
+🖤 *𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀*
                             `
                         }, { quoted: received });
 
