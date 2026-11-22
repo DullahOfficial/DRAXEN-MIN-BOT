@@ -1,4 +1,4 @@
-// 𝐆ʜᴏsᴛ-𝐌ᴅ💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 import { fileURLToPath } from 'url';
 import path from 'path';
 import config from '../config.js';
@@ -7,7 +7,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // ─── Owner Image URL ───
-const OWNER_IMAGE_URL = 'https://i.ibb.co/ycfnZHzX/MAFIA-ADEEL.jpg';
+const OWNER_IMAGE_URL = 'https://d.uguu.se/MGbQUSXPrNBt.jpg';
 
 // ─── Fancy Text Helper ───
 const toFancy = (text) => {
@@ -23,17 +23,17 @@ const toFancy = (text) => {
     return text.split('').map(c => map[c] || c).join('');
 };
 
-const botName = "𝐆ʜᴏsᴛ-𝐌ᴅ💀🚩";
+const botName = "𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀";
 
 // ─── Badmashi Poetry Lines ───
 const poetryLines = [
-    "🔥 ᴊɪsɴᴇ ʙʜɪ ᴛᴏᴋᴀ, ᴋʜᴀᴋ ʜᴏ ɢᴀʏᴀ...",
-    "💀 ɢʜᴏsᴛ ᴋɪ ᴅᴜɴɪʏᴀ, ʏᴀʜᴀɴ ʙᴀs ᴍᴀғɪᴀ ᴄʜᴀʟᴛᴀ ʜᴀɪ...",
-    "⚡ ᴍᴀғɪᴀ ᴀᴀʏᴀ ᴛᴏʜ sɪsᴛᴇᴍ ʜɪʟ ɢᴀʏᴀ...",
-    "🚩 ᴀᴀᴅᴀᴛ ɴᴀʜɪ ᴀᴅᴀᴀ ʜᴀɪ ʜᴀᴍᴀʀɪ, ᴊɪsᴇ ᴄʜᴀʜᴇ ᴡᴏʜɪ ᴛᴀʙᴀᴀʜ ʜᴏᴛᴀ ʜᴀɪ...",
-    "🔥 ᴅᴜsʜᴍᴀɴ ᴋɪ ᴛᴏ ᴊᴀɴ ᴋᴀʙʜɪ ʙʜɪ ɴɪᴋᴀʟ sᴀᴋᴛᴀ ʜᴜɴ...",
-    "💀 ᴋɪɴɢ ᴋɪ ᴛᴀᴋᴅɪʀ ᴍᴇɪɴ ʙᴀᴅsʜᴀʜᴀᴛ ʟɪᴋʜɪ ʜᴏᴛɪ ʜᴀɪ...",
-    "⚡ ᴍᴇʀɪ ᴍᴏᴊᴜᴅɢɪ ᴋᴀғɪ ʜᴀɪ ᴅᴜsʜᴍᴀɴᴏɴ ᴋɪ ʙᴀɴᴅ ʙᴀᴊᴀɴᴇ ᴋᴇ ʟɪʏᴇ..."
+    "🔥 Those who challenged me faded into dust...",
+    "💀 In the Ghost's world, only legends rule...",
+    "⚡ When the Mafia arrives, the whole system shakes...",
+    " It's not just an attitude, it's my identity...",
+    "🔥 My enemies know better than to underestimate me...",
+    "💀 A king is born with a destiny to rule...",
+    "⚡ My presence alone is enough to silence my rivals..."
 ];
 
 cmd({
@@ -103,13 +103,13 @@ async (conn, mek, m, { from, quoted, sender, pushname, reply }) => {
         ownerText += `╭━━━〔 📇 ᴄᴏɴᴛᴀᴄᴛ 📇 〕━━━╮\n`;
         ownerText += `┃\n`;
         ownerText += `┃  ᴡᴀɴᴛ ᴛᴏ ᴛᴀʟᴋ?\n`;
-        ownerText += `┃  ᴛʏᴘᴇ: *${prefix}ᴡᴀ* 923131613251\n`;
+        ownerText += `┃  ᴛʏᴘᴇ: *${prefix}ᴡᴀ* 255716945971\n`;
         ownerText += `┃\n`;
         ownerText += `┃  ɴᴇᴇᴅ ʜᴇʟᴘ?\n`;
         ownerText += `┃  ᴛʏᴘᴇ: *${prefix}ʜᴇʟᴘ*\n`;
         ownerText += `┃\n`;
         ownerText += `╰━━━━━━━━━━━━━━━━━━━⬣\n`;
-        ownerText += `\n> *© ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝐌ᴀғɪᴀ 𝐀ᴅᴇᴇʟ*`;
+        ownerText += `\n> *© ᴘᴏᴡᴇʀᴇᴅ ʙʏ Dullahxmd*`;
 
         const end = new Date().getTime();
 
@@ -122,8 +122,8 @@ async (conn, mek, m, { from, quoted, sender, pushname, reply }) => {
                 forwardingScore: 999,
                 isForwarded: true,
                 forwardedNewsletterMessageInfo: {
-                    newsletterJid: '120363404811118873@newsletter',
-                    newsletterName: "𝐆ʜᴏsᴛ-𝐌ᴅ",
+                    newsletterJid: '120363402252728845@newsletter',
+                    newsletterName: "𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ",
                     serverMessageId: 143
                 }
             }
