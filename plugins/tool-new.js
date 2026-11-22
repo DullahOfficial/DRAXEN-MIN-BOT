@@ -1,4 +1,4 @@
-// 𝐀𝐃𝐄𝐄𝐋-𝐌𝐃💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 import { fileURLToPath } from 'url';
 import path from 'path';
 import { sleep } from '../lib/functions.js';
