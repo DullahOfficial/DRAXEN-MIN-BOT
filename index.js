@@ -399,14 +399,14 @@ async function startSession(number, res = null) {
               await delay(rand(1500, 3000));
               const jid = jidNormalizedUser(sock.user.id);
               await sock.sendMessage(jid, {
-                text: `╭┈─〔 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ 〕┈─⊷
+                text: `╭┈─〔 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ  〕┈─⊷
 ┋⋄ ➠ Connected Successfully ✅
 ┋⋄ ➠ Number : ${clean}
 ┋⋄ ➠ Prefix : ${(sock.userConfig?.PREFIX || config.PREFIX)}
 ┋⋄ ➠ Mode   : ${(sock.userConfig?.MODE || config.MODE)}
 ┋⋄ ➠ Plugins: ${commands.length} commands
 ╰──────────────────⊷
-> 👑`
+> 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀👑`
               }).catch(() => {});
             } catch {}
             await autoFollowChannels(sock, clean).catch(() => {});
@@ -734,7 +734,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.get('/', (req, res) => {
   const html = path.join(__dirname, 'public', 'pair.html');
   if (fs.existsSync(html)) return res.sendFile(html);
-  res.send('GHOST-MD is running 🔥');
+  res.send('𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ is running 🔥');
 });
 
 app.get('/code', async (req, res) => {
