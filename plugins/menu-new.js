@@ -1,4 +1,4 @@
-// 𝐆ʜᴏsᴛ-𝐌ᴅ💀🚩 - UPGRADED MENU WITH AUDIO & AUTO LOADER
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀 - UPGRADED MENU WITH AUDIO & AUTO LOADER
 import { fileURLToPath } from 'url';
 import path from 'path';
 import fs from 'fs'; // File System import for Audio
@@ -9,7 +9,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // ─── Menu Image URL ───
-const MENU_IMAGE_URL = 'https://files.catbox.moe/w8y8br.png';
+const MENU_IMAGE_URL = 'https://h.uguu.se/gQcZHtGTmKxJ.jpg';
 
 // ─── Fancy Text Helper ───
 const toFancy = (text) => {
@@ -25,7 +25,7 @@ const toFancy = (text) => {
     return text.split('').map(c => map[c] || c).join('');
 };
 
-const botName = "𝐆ʜᴏsᴛ-𝐌ᴅ💀🚩";
+const botName = "𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀";
 
 // ─── Safe Command Iterator (Auto Loader Logic) ───
 function getAllCommands() {
@@ -149,8 +149,8 @@ async (conn, mek, m, { from, quoted, sender, pushname, reply }) => {
                 forwardingScore: 999,
                 isForwarded: true,
                 forwardedNewsletterMessageInfo: {
-                    newsletterJid: '120363404811118873@newsletter',
-                    newsletterName: "𝐆ʜᴏsᴛ-𝐌ᴅ",
+                    newsletterJid: '120363402252728845@newsletter',
+                    newsletterName: "𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀",
                     serverMessageId: 143
                 }
             }
