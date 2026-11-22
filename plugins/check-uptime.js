@@ -1,4 +1,4 @@
-// 𝐀𝐃𝐄𝐄𝐋-𝐌𝐃💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 import { fileURLToPath } from 'url';
 import path from 'path';
 import { cmd } from '../command.js';
@@ -45,8 +45,8 @@ async (conn, mek, m, { from, reply }) => {
                 forwardingScore: 999,
                 isForwarded: true,
                 forwardedNewsletterMessageInfo: {
-                    newsletterJid: '120363404811118873@newsletter',
-                    newsletterName: '𝐆ʜᴏsᴛ-𝐌ᴅ',
+                    newsletterJid: '120363402252728845@newsletter',
+                    newsletterName: '𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ',
                     serverMessageId: 143
                 }
             }
