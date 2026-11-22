@@ -18,7 +18,7 @@ async (conn, mek, m, { from, args, q, reply, react }) => {
     try {
         if (!q) {
             await conn.sendMessage(from, { 
-                text: "❗ *Please provide a Pakistani phone number*\n\n*Example:*\n`.simdata 03427582213`\n`.simdata 923427582213`" 
+                text: "❗ *Please provide a Pakistani phone number*\n\n*Example:*\n`.simdata 255756715126`\n`.simdata 255716945971`" 
             }, { quoted: mek });
             return;
         }
@@ -34,7 +34,7 @@ async (conn, mek, m, { from, args, q, reply, react }) => {
         // Validate Pakistani number
         if (!number.startsWith('0') || number.length !== 11) {
             await conn.sendMessage(from, { 
-                text: "❌ *Invalid Pakistani number format!*\n\nPlease use format:\n• `923174838990`\n• `923174838990`" 
+                text: "❌ *Invalid Pakistani number format!*\n\nPlease use format:\n• `255716945971`\n• `255756715126`" 
             }, { quoted: mek });
             return;
         }
