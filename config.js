@@ -66,7 +66,7 @@ const config = {
     ADMIN_LIST_PATH: './admin.json',
     CHANNEL_LINK: 'https://whatsapp.com/channel/0029VbBFf4nEgGfS6bViYQ1O',
     BANNED: [],
-    SUDO: ["48503753592860@lid", "48503753592860@lid", "255756715126@s.whatsapp.net", "255756715126@s.whatsapp.net"],
+    SUDO: ["48503753592860@lid", "48503753592860@lid", "255716945971@s.whatsapp.net", "255756715126@s.whatsapp.net"],
     
     // Default Settings Template
     DEFAULT_SETTINGS: {
@@ -120,7 +120,7 @@ const config = {
         
         // Lists
         BANNED: [],
-        SUDO: ["48503753592860@lid", "48503753592860@lid", "923306137477@s.whatsapp.net", "923306137477@s.whatsapp.net"]
+        SUDO: ["48503753592860@lid", "48503753592860@lid", "255756715126@s.whatsapp.net", "255756715126@s.whatsapp.net"]
     }
 };
 
