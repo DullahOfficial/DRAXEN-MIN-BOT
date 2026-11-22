@@ -23,7 +23,7 @@ const toFancy = (text) => {
     return text.split('').map(c => map[c] || c).join('');
 };
 
-const botName = "𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀";
+const botName = "𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ";
 
 // ─── Badmashi Poetry Lines ───
 const poetryLines = [
@@ -109,7 +109,7 @@ async (conn, mek, m, { from, quoted, sender, pushname, reply }) => {
         ownerText += `┃  ᴛʏᴘᴇ: *${prefix}ʜᴇʟᴘ*\n`;
         ownerText += `┃\n`;
         ownerText += `╰━━━━━━━━━━━━━━━━━━━⬣\n`;
-        ownerText += `\n> *© ᴘᴏᴡᴇʀᴇᴅ ʙʏ Dullahxmd*`;
+        ownerText += `\n> *© ᴘᴏᴡᴇʀᴇᴅ 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ*`;
 
         const end = new Date().getTime();
 
