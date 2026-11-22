@@ -1,4 +1,4 @@
-// 𝐀𝐃𝐄𝐄𝐋-𝐌𝐃💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 import { fileURLToPath } from 'url';
 import path from 'path';
 import axios from 'axios';
@@ -58,7 +58,7 @@ cmd({
         if (urls.length < 1) return reply('✧ No images found.')
         
         const medias = urls.slice(0, 10).map(url => ({ image: { url } }))
-        const caption = `> 𝐆ʜᴏsᴛ-𝐌ᴅ💀🚩`
+        const caption = `> 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀`
         
         for (let media of medias) {
             await conn.sendMessage(from, media, { quoted: m })
