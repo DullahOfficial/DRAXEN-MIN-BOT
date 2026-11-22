@@ -44,7 +44,7 @@ cmd({
 
         const { title, thumbnail, high } = data.data;
 
-        const caption = `🎬 *Facebook Video Downloader*\n\n📖 *Title:* ${title}\n\n🔰 *${userConfig?.CAPTION || "Powered by 𝐌ᴀғɪᴀ 𝐀ᴅᴇᴇʟ"}*`;
+        const caption = `🎬 *Facebook Video Downloader*\n\n📖 *Title:* ${title}\n\n🔰 *${userConfig?.CAPTION || "Powered by 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀"}*`;
 
         await conn.sendMessage(from, { 
             video: { url: high }, 
