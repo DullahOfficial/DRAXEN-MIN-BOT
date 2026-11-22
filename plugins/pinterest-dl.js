@@ -1,4 +1,4 @@
-// 𝐀𝐃𝐄𝐄𝐋-𝐌𝐃💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 import { fileURLToPath } from 'url';
 import path from 'path';
 import { cmd } from '../command.js';
@@ -39,7 +39,7 @@ cmd({
         const mediaUrl = isVideo ? pinData.video : pinData.thumbnail;
 
         // 📌 Send media with stylish caption
-        const caption = `╭━━━〔 *𝐆ʜᴏsᴛ-𝐌ᴅ* 〕━━━┈⊷
+        const caption = `╭━━━〔 *𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ* 〕━━━┈⊷
 ┃▸╭───────────
 ┃▸┃๏ *PINS DOWNLOADING*
 ┃▸└───────────···๏
@@ -51,7 +51,7 @@ cmd({
 ┇๏ *Platform:* Pinterest
 ┇๏ *Quality:* HD Ultra
 ╰━━❑━⪼
-> *𝐌ᴀғɪᴀ 𝐀ᴅᴇᴇʟ💀🚩*`;
+> *𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀*`;
 
         if (isVideo) {
             // Send video directly (not as document)
