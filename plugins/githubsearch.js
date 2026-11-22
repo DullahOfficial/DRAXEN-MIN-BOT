@@ -18,7 +18,7 @@ cmd({
 async (conn, mek, m, { from, args, reply }) => {
     try {
         if (!args[0]) {
-            return reply("❌ Please provide a GitHub username\n\nExample:\n.github 𝐆ʜᴏsᴛ-𝐌ᴅ");
+            return reply("❌ Please provide a GitHub username\n\nExample:\n.github DRAXEN-MINI-BOT");
         }
 
         const username = args[0];
