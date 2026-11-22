@@ -29,7 +29,7 @@ async (conn, mek, m, { from, reply, sender, args }) => {
         if ((!args || args.length === 0 || !args.join(" ").trim()) &&
             (!m.mentionedJid || m.mentionedJid.length === 0) &&
             !m.quoted) {
-            return reply(`ℹ️ *Usage:*\n• .getpp <phone number> (e.g., .getpp 923174838990)\n• Reply to someone's message\n• Mention someone (@user) in a group`);
+            return reply(`ℹ️ *Usage:*\n• .getpp <phone number> (e.g., .getpp 255716945971)\n• Reply to someone's message\n• Mention someone (@user) in a group`);
         }
 
         // 1. Phone number argument (any text that contains digits)
