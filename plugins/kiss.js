@@ -59,7 +59,7 @@ cmd(
             } else if (isGroup) {
                 message = `${sender} kissed everyone 💋`;
             } else {
-                message = `> 𝐆ʜᴏsᴛ-𝐌ᴅ💀🚩`;
+                message = `> 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀`;
             }
 
             // Get random video from array
