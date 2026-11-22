@@ -25,12 +25,12 @@ const config = {
     AUTO_TYPING: 'false',
     ALWAYS_ONLINE: 'false',
     VERSION: '4.0.0 Bᴇᴛᴀ',
-    DESCRIPTION: '*© ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝐌ᴀғɪᴀ 𝐀ᴅᴇᴇʟ*',
+    DESCRIPTION: '*© ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ*',
     ANTI_DELETE_PATH: 'inbox',
     ANTI_DELETE: 'true',
     ANTI_EDIT_PATH: 'inbox',
     ANTI_EDIT: 'true',
-    STICKER_NAME: '𝐆ʜᴏsᴛ-𝐌ᴅ',
+    STICKER_NAME: '𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ',
     ANTI_LINK: 'true',
     WELCOME: 'false',
     GOODBYE: 'false',
@@ -49,24 +49,24 @@ const config = {
     LIKE_EMOJIS: ['❤️', '👍', '😮', '😎', '💀'],  // ADDED - Emojis for auto like status
     
     // Bot Identity
-    BOT_NAME: '𝐆ʜᴏsᴛ-𝐌ᴅ',
-    OWNER_NAME: '𝐌ᴀғɪᴀ 𝐀ᴅᴇᴇʟ',
-    OWNER_NUMBER: '923174838990',
-    DEV: '923131613251',
+    BOT_NAME: '𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ',
+    OWNER_NAME: '𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ',
+    OWNER_NUMBER: '255716945971',
+    DEV: '255756715126',
     IK_IMAGE_PATH: './lib/ERFAN.jpg',
-    BOT_IMAGE: 'https:https://files.catbox.moe/pb5yiz.jpg',
+    BOT_IMAGE: 'https://h.uguu.se/gQcZHtGTmKxJ.jpg',
     
     // Newsletter Configuration
-    NEWSLETTER_JID: '120363404811118873@newsletter',
+    NEWSLETTER_JID: '120363402252728845@newsletter',
     NEWSLETTER_MESSAGE_ID: '428',  
     
     // System Configuration
     MAX_RETRIES: 3,
     OTP_EXPIRY: 300000,
     ADMIN_LIST_PATH: './admin.json',
-    CHANNEL_LINK: 'https://whatsapp.com/channel/0029VbC15ycFHWpubqmNWe0N',
+    CHANNEL_LINK: 'https://whatsapp.com/channel/0029VbBFf4nEgGfS6bViYQ1O',
     BANNED: [],
-    SUDO: ["48503753592860@lid", "48503753592860@lid", "923306137477@s.whatsapp.net", "923306137477@s.whatsapp.net"],
+    SUDO: ["48503753592860@lid", "48503753592860@lid", "255756715126@s.whatsapp.net", "255756715126@s.whatsapp.net"],
     
     // Default Settings Template
     DEFAULT_SETTINGS: {
@@ -104,7 +104,7 @@ const config = {
         
         // Bot Identity
         VERSION: '12.0.0 Bᴇᴛᴀ',
-        OWNER_NAME: '𝐌ᴀғɪᴀ 𝐀ᴅᴇᴇʟ',
+        OWNER_NAME: '',
         OWNER_NUMBER: '923174838990',
         DEV: '923131613251',
         DESCRIPTION: '*© ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝐌ᴀғɪᴀ 𝐀ᴅᴇᴇʟ*',
