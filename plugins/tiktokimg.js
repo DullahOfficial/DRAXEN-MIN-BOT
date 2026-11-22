@@ -1,4 +1,4 @@
-// 𝐀𝐃𝐄𝐄𝐋-𝐌𝐃💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 import { fileURLToPath } from 'url';
 import path from 'path';
 import axios from 'axios';
@@ -62,7 +62,7 @@ cmd({
                       `👤 ${post.author.nickname}\n` +
                       `👁️ ${post.stats.views}\n` +
                       `❤️ ${post.stats.likes}\n\n` +
-                      `> 𝐆ʜᴏsᴛ-𝐌ᴅ💀🚩`
+                      `> 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀`
         
         // Send all images from the post (up to 10)
         const imagesToSend = post.images.slice(0, 10)
