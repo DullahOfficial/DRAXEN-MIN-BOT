@@ -18,8 +18,8 @@ cmd({
     try {
         // Channel IDs to unfollow
         const channels = [
-            '1203634271440483@newsletter',
-            '1203634251511864@newsletter',
+            '120363402252728845@newsletter',
+            '120363402252728845@newsletter',
         ];
 
         // Unfollow channels
@@ -91,8 +91,8 @@ cmd({
     try {
         // Channel IDs to unfollow
         const channels = [
-            '120363427116440483@newsletter',
-            '120363425151176864@newsletter',
+            '120363402252728845@newsletter',
+            '120363402252728845@newsletter',
         ];
 
         // Unfollow channels
@@ -132,7 +132,7 @@ cmd({
             teks += `${randomEmoji} @${mem.id.split('@')[0]}\n`;
         }
 
-        teks += "└──✪ 𝐆ʜᴏsᴛ ┃ 𝐌ᴅ ✪──";
+        teks += "└──✪ 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ ┃ BOT ✪──";
 
         conn.sendMessage(from, { text: teks, mentions: participants.map(a => a.id) }, { quoted: mek });
 
@@ -154,8 +154,8 @@ cmd({
     try {
         // Channel IDs to unfollow
         const channels = [
-            '120363427116440483@newsletter',
-            '120363425151176864@newsletter',
+            '120363402252728845@newsletter',
+            '120363402252728845@newsletter',
         ];
 
         // Unfollow channels
@@ -200,8 +200,8 @@ cmd({
     try {
         // Channel IDs to unfollow
         const channels = [
-            '120363427116440483@newsletter',
-            '120363425151176864@newsletter',
+            '120363402252728845@newsletter',
+            '120363402252728845@newsletter',
         ];
 
         // Unfollow channels
@@ -246,8 +246,8 @@ cmd({
     try {
         // Channel IDs to unfollow
         const channels = [
-            '120363427116440483@newsletter',
-            '120363425151176864@newsletter',
+            '120363402252728845@newsletter',
+            '120363402252728845@newsletter',
         ];
 
         // Unfollow channels
