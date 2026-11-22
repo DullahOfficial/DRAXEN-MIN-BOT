@@ -1,4 +1,4 @@
-// 𝐀𝐃𝐄𝐄𝐋-𝐌𝐃💀🚩 - BLOCK/UNBLOCK/BLOCKLIST COMMANDS
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀 - BLOCK/UNBLOCK/BLOCKLIST COMMANDS
 import { fileURLToPath } from 'url';
 import path from 'path';
 import { cmd } from '../command.js';
