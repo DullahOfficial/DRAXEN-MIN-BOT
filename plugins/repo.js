@@ -20,7 +20,7 @@ const toFancy = (text) => {
     return text.split('').map(c => map[c] || c).join('');
 };
 
-const botName = "𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀";
+const botName = "𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ";
 
 cmd({
     pattern: "repo",
