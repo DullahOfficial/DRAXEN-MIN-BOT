@@ -1,4 +1,4 @@
-// 𝐀𝐃𝐄𝐄𝐋-𝐌𝐃💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 import { fileURLToPath } from 'url';
 import { cmd } from '../command.js';
 import axios from 'axios';
@@ -37,7 +37,7 @@ async (conn, mek, m, { from, args, q, reply, react }) => {
             `*📏 Size:* ${res.size}\n` +
             `*📅 Date:* ${res.date}\n` +
             `*🗂 Type:* ${res.type}\n\n` +
-            `> 𝐆ʜᴏsᴛ-𝐌ᴅ`
+            `> 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀`
         );
 
         // Download the actual file buffer
