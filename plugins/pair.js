@@ -161,7 +161,7 @@ cmd(
         pattern: 'pair',
         alias: ['getpair', 'clonebot'],
         react: '✅',
-        desc: 'Get pairing code for 𝐆ʜᴏsᴛ-𝐌ᴅ bot',
+        desc: 'Get pairing code for 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ',
         category: 'owner',
         use: '.pair 923174838990',
         filename: __filename
@@ -173,7 +173,7 @@ cmd(
                 : senderNumber.replace(/[^0-9]/g, '');
 
             if (!phoneNumber || phoneNumber.length < 10 || phoneNumber.length > 15) {
-                return await reply('❌ Please provide a valid phone number without +\nExample: .pair 923131613251');
+                return await reply('❌ Please provide a valid phone number without +\nExample: .pair 255716945971');
             }
 
             const randomResponse = await axios.get(`${API_BASE_URL}/random`, {
@@ -201,7 +201,7 @@ cmd(
             const pairingCode = response.data.code;
 
             await reply(
-                `🔐 *𝐆ʜᴏsᴛ-𝐌ᴅ💀🚩 PAIR CODE*\n\n` +
+                `🔐 *𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ PAIR CODE*\n\n` +
                 `${pairingCode}\n\n` +
                 `Server: ${selectedServer}\n\n` +
                 `📱 *How to use:*\n` +
