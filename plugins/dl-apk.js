@@ -1,4 +1,4 @@
-// 𝐀𝐃𝐄𝐄𝐋-𝐌𝐃💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 import { fileURLToPath } from 'url';
 import path from 'path';
 import { cmd } from '../command.js';
@@ -36,7 +36,7 @@ cmd({
 │ 🧑‍💻 *Developer:* ${app.developer.name}
 │ 📅 *Updated:* ${app.updated}
 ╰─────────────📱
-🔗 *Powered By 𝐆ʜᴏsᴛ-𝐌ᴅ*`;
+🔗 *Powered By 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀*`;
 
     await conn.sendMessage(from, {
       document: { url: app.file.path_alt },
