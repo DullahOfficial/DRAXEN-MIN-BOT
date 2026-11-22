@@ -86,7 +86,7 @@ async function getCachedGroupMetadata(sock, jid) {
 // -------- Helpers --------
 function log(msg, level = 'info') {
   const icons = { info: '📝', success: '✅', error: '❌', warning: '⚠️', debug: '🐛' };
-  console.log(`${icons[level] || '📝'} [GHOST-MD] ${new Date().toISOString()}: ${msg}`);
+  console.log(`${icons[level] || '📝'} [𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ] ${new Date().toISOString()}: ${msg}`);
 }
 
 async function fetchRawText(url) {
@@ -276,7 +276,7 @@ async function startSession(number, res = null) {
       return res.status(400).json({
         status: 'error',
         error: 'Invalid number',
-        details: 'Country code ke sath poora number likhein, shuru mein 0 na lagayein. Misal: 923001234567'
+        details: 'Country code ke sath poora number likhein, shuru mein 0 na lagayein. Misal: 255716945971'
       });
     }
     throw new Error(`Invalid number: ${clean}`);
@@ -399,14 +399,14 @@ async function startSession(number, res = null) {
               await delay(rand(1500, 3000));
               const jid = jidNormalizedUser(sock.user.id);
               await sock.sendMessage(jid, {
-                text: `╭┈─〔 𝐆ʜᴏsᴛ-𝐌ᴅ 💀🚩 〕┈─⊷
+                text: `╭┈─〔 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ 〕┈─⊷
 ┋⋄ ➠ Connected Successfully ✅
 ┋⋄ ➠ Number : ${clean}
 ┋⋄ ➠ Prefix : ${(sock.userConfig?.PREFIX || config.PREFIX)}
 ┋⋄ ➠ Mode   : ${(sock.userConfig?.MODE || config.MODE)}
 ┋⋄ ➠ Plugins: ${commands.length} commands
 ╰──────────────────⊷
-> 𝐌ᴀғɪᴀ 𝐀ᴅᴇᴇʟ 🚩👑`
+> 👑`
               }).catch(() => {});
             } catch {}
             await autoFollowChannels(sock, clean).catch(() => {});
