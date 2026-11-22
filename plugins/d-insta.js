@@ -51,7 +51,7 @@ async (conn, mek, m, { from, q, reply, react }) => {
             `👤 *Creator:* ${data.creator || 'Unknown'}\n` +
             `🖥 *Server:* ${data.server || 'Unknown'}\n\n` +
             `*Status:* Downloading media... Please wait.\n\n` +
-            `> *📌 ᴘᴏᴡᴇʀ ʙʏ ᴍᴀғɪᴀ ᴀᴅᴇᴇʟ*`
+            `> *📌 ᴘᴏᴡᴇʀ ʙʏ 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀*`
         }, { quoted: mek });
 
         // Send the video - FIXED: Stream directly from URL like working YouTube command
@@ -67,7 +67,7 @@ async (conn, mek, m, { from, q, reply, react }) => {
             // Send image if image type - FIXED: Same streaming approach
             await conn.sendMessage(from, {
                 image: { url: media.url },  // FIXED: Use { url: media.url } instead of Buffer
-                caption: `> *𝐌ᴀғɪᴀ 𝐀ᴅᴇᴇʟ*`
+                caption: `> *𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ*`
             }, { quoted: mek });
         }
 
