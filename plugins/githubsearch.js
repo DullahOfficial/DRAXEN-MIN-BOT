@@ -1,4 +1,4 @@
-// 𝐀𝐃𝐄𝐄𝐋-𝐌𝐃💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 import { fileURLToPath } from 'url';
 import path from 'path';
 import axios from 'axios';
@@ -53,7 +53,7 @@ async (conn, mek, m, { from, args, reply }) => {
 🛡️ *Admin:* ${data.admin ? "Yes" : "No"}
 
 ━━━━━━━━━━━━━━━
-⚡ Powered by *𝐆ʜᴏsᴛ-𝐌ᴅ🚩*
+⚡ Powered by *𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ*
         `.trim();
 
         await conn.sendMessage(
