@@ -1,4 +1,4 @@
-// 𝐀𝐃𝐄𝐄𝐋-𝐌𝐃💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 import { fileURLToPath } from 'url';
 import path from 'path';
 import axios from 'axios';
@@ -29,7 +29,7 @@ async (conn, mek, m, { from, reply }) => {
 ⚠️ _${article.description}_
 🔗 _${article.url}_
 
-ADEEL-MD 
+DRAXEN-MIN 
             `;
 
             console.log('Article URL:', article.urlToImage); // Log image URL for debugging
