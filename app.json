@@ -1,8 +1,8 @@
 {
-  "name": "GHOST-MD",
-  "description": "Javascript WhatsApp bot made by GHOST-TechXD",
-  "logo": "https://i.ibb.co/9H7mDQ7n/MAFIA-ADEEL.jpg",
-  "keywords": ["GHOST-BOT"],
+  "name": "𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ",
+  "description": "Javascript WhatsApp bot made by dullah xmd",
+  "logo": "https://h.uguu.se/gQcZHtGTmKxJ.jpg",
+  "keywords": ["𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ"],
   "success_url": "/",
   "stack": "container",
   
@@ -12,9 +12,9 @@
       "required": false
     },
     "DB_NAME": {
-      "description": "Database name for MongoDB (default: GHOST-MD)",
+      "description": "Database name for MongoDB (default: 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ)",
       "required": false,
-      "value": "GHOST-MD"
+      "value": "𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ"
     }
   },
 
