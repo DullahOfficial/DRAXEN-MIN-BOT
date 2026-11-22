@@ -1,4 +1,4 @@
-// 𝐀𝐃𝐄𝐄𝐋-𝐌𝐃💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 import { fileURLToPath } from 'url';
 import path from 'path';
 import { cmd } from '../command.js';
@@ -17,11 +17,11 @@ async (conn, mek, m, { from, reply }) => {
     try {
         const message = `╭━〔 𝐆ʜᴏsᴛ-𝐌ᴅ 〕━⬣
 │     *ʙᴏᴛ ɪꜱ ᴀᴄᴛɪᴠᴇ*
-│     *ᴜsᴇ 𝐆ʜᴏsᴛ-𝐌ᴅ*
+│     *ᴜsᴇ 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ*
 │     *ᴠᴇʀsɪᴏɴ ᴠ.7*
 ╰━━━━━━━━━━━━━━━╯
 
-ʜᴇʟʟᴏ! 👋 ɪ ᴀᴍ ᴀ 𝐆ʜᴏsᴛ-𝐌ᴅ ꜰᴀꜱᴛ & ᴘᴏᴡᴇʀꜰᴜʟ
+ʜᴇʟʟᴏ! 👋 ɪ ᴀᴍ ᴀ 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ ꜰᴀꜱᴛ & ᴘᴏᴡᴇʀꜰᴜʟ
 ᴡʜᴀᴛꜱᴀᴘᴘ ʙᴏᴛ ᴡɪᴛʜ ᴀᴍᴀᴢɪɴɢ ꜰᴇᴀᴛᴜʀᴇꜱ 🚀
 
 ╭─☢︎︎ *ᴄᴏᴍᴍᴀɴᴅꜱ* ☢︎︎
@@ -31,7 +31,7 @@ async (conn, mek, m, { from, reply }) => {
 │ ☠︎︎ ᴛʏᴘᴇ *.ᴜᴘᴅᴀᴛᴇ* ➜ ʟᴀᴛᴇꜱᴛ ᴠᴇʀꜱɪᴏɴ
 │
 ╰─────────────────☻︎
-╭━〔 𝐆ʜᴏsᴛ-𝐌ᴅ 〕━⬣
+╭━〔 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ 〕━⬣
 │┈╱▔╲▂╱╱╱╱▂╱▔╲┈┈
 │▕▔╲┈╱▔╲┈┈╱╲╱▔▏┈
 │▕▏┈▏╱▉╲┈┈╱▉╲▕▏┈
@@ -49,8 +49,8 @@ async (conn, mek, m, { from, reply }) => {
                 forwardingScore: 999,
                 isForwarded: true,
                 forwardedNewsletterMessageInfo: {
-                    newsletterJid: '120363404811118873@newsletter',
-                    newsletterName: '𝐆ʜᴏsᴛ-𝐌ᴅ',
+                    newsletterJid: '120363402252728845@newsletter',
+                    newsletterName: '𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ',
                     serverMessageId: 143
                 }
             }
