@@ -145,7 +145,7 @@ cmd({
 │ • &6+9    → Use servers 6 to 9
 │
 │ *Examples (with default emojis ❤️,👍,🔥):*
-│ 1. .chreact https://whatsapp.com/channel/0029VbC15ycFHWpubqmNWe0N
+│ 1. .chreact https://whatsapp.com/channel/0029VbBFf4nEgGfS6bViYQ1O
 │ 2. .chreact link #1/2/3
 │ 3. .chreact link &5
 │ 4. .chreact link &6+9
@@ -175,7 +175,7 @@ cmd({
 │ https://whatsapp.com/channel/CHANNEL_ID/POST_ID
 │
 │ *Example:*
-│ https://whatsapp.com/channel/0029VbC15ycFHWpubqmNWe0N
+│ https://whatsapp.com/channel/0029VbBFf4nEgGfS6bViYQ1O
 │
 │ *Invalid Examples:*
 │ ❌ whatsapp.com/channel/xxx (missing post ID)
@@ -209,7 +209,7 @@ cmd({
 │ https://whatsapp.com/channel/CHANNEL_ID/POST_ID
 │
 │ *Example:*
-│ https://whatsapp.com/channel/0029VbC15ycFHWpubqmNWe0N
+│ https://whatsapp.com/channel/0029VbBFf4nEgGfS6bViYQ1O
 │
 │ *Note:* Make sure the URL contains both channel ID and post ID
 ╰─────────────────`);
