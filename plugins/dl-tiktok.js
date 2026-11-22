@@ -1,4 +1,4 @@
-// 𝐀𝐃𝐄𝐄𝐋-𝐌𝐃💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 import { fileURLToPath } from 'url';
 import path from 'path';
 import axios from 'axios';
@@ -9,7 +9,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // ═══════════════════════════════════════════════════════════
-// 🎵 TIKTOK COMMAND - ERINE STYLE IN 𝐀𝐃𝐄𝐄𝐋 STRUCTURE
+// 🎵 TIKTOK COMMAND - ERINE STYLE IN 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ STRUCTURE
 // ═══════════════════════════════════════════════════════════
 
 const TIKTOK_APIS = [
@@ -107,7 +107,7 @@ cmd({
                     from,
                     {
                         image: { url: img },
-                        caption: `┌˚₊ ๑│ ᴛ ɪ ᴋ ᴛ ᴏ ᴋ  s ʟ ɪ ᴅ ᴇ │๑˚₊ 📸\n┇\n│ 🖼️ *Slide:* ${index} / ${total}\n┇\n└˚₊ ๑ ────────────── ๑˚₊\n> © 𝐆ʜᴏsᴛ-𝐌ᴅ💀🚩`
+                        caption: `┌˚₊ ๑│ ᴛ ɪ ᴋ ᴛ ᴏ ᴋ  s ʟ ɪ ᴅ ᴇ │๑˚₊ 📸\n┇\n│ 🖼️ *Slide:* ${index} / ${total}\n┇\n└˚₊ ๑ ────────────── ๑˚₊\n> © 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀`
                     },
                     { quoted: mek }
                 );
@@ -137,7 +137,7 @@ cmd({
 
     } catch (e) {
         console.error("❌ Error in .tiktok:", e);
-        await reply(`┌˚₊ ๑│ s ʏ s ᴛ ᴇ ᴍ  ᴇ ʀ ʀ ᴏ ʀ │๑˚₊ ❌\n┇ Gagal memproses video TikTok:\n┇ ${e.message || e}\n└˚₊ ๑ ────────────── ๑˚₊\n> © 𝐆ʜᴏsᴛ-𝐌ᴅ💀🚩`);
+        await reply(`┌˚₊ ๑│ s ʏ s ᴛ ᴇ ᴍ  ᴇ ʀ ʀ ᴏ ʀ │๑˚₊ ❌\n┇ Gagal memproses video TikTok:\n┇ ${e.message || e}\n└˚₊ ๑ ────────────── ๑˚₊\n> © 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀`);
         await conn.sendMessage(from, { react: { text: '❌', key: m.key } });
     }
 });
