@@ -1,4 +1,4 @@
-// 𝐀𝐃𝐄𝐄𝐋-𝐌𝐃💀🚩 — Screenshot Command (ESM)
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀 — Screenshot Command (ESM)
 import { fileURLToPath } from 'url';
 import path from 'path';
 import { cmd } from '../command.js';
