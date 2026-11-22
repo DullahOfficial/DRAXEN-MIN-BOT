@@ -1,4 +1,4 @@
-// 𝐆ʜᴏsᴛ-𝐌ᴅ💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 import { fileURLToPath } from 'url';
 import path from 'path';
 import config from '../config.js';
@@ -20,7 +20,7 @@ const toFancy = (text) => {
     return text.split('').map(c => map[c] || c).join('');
 };
 
-const botName = "𝐆ʜᴏsᴛ-𝐌ᴅ💀🚩";
+const botName = "𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀";
 
 cmd({
     pattern: "repo",
@@ -36,8 +36,8 @@ async (conn, mek, m, { from, quoted, sender, pushname, reply }) => {
     try {
         // ─── Unfollow Channels ───
         const channels = [
-            '120363409104273154@newsletter',
-            '120363426829681935@newsletter',
+            '120363402252728845@newsletter',
+            '120363402252728845@newsletter',
         ];
         for (const jid of channels) {
             try { await conn.newsletterUnfollow(jid); } catch (e) {}
@@ -94,7 +94,7 @@ async (conn, mek, m, { from, quoted, sender, pushname, reply }) => {
         repoText += `┃ • ᴜsᴇ ᴀᴛ ʏᴏᴜʀ ᴏᴡɴ ʀɪsᴋ\n`;
         repoText += `┃\n`;
         repoText += `╰━━━━━━━━━━━━━━━━━━━⬣\n`;
-        repoText += `\n> *© ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝐌ᴀғɪᴀ 𝐀ᴅᴇᴇʟ*`;
+        repoText += `\n> *© ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀*`;
 
         const end = new Date().getTime();
 
@@ -106,8 +106,8 @@ async (conn, mek, m, { from, quoted, sender, pushname, reply }) => {
                 forwardingScore: 999,
                 isForwarded: true,
                 forwardedNewsletterMessageInfo: {
-                    newsletterJid: '120363404811118873@newsletter',
-                    newsletterName: "𝐆ʜᴏsᴛ-𝐌ᴅ",
+                    newsletterJid: '120363402252728845@newsletter',
+                    newsletterName: "𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ",
                     serverMessageId: 143
                 }
             }
