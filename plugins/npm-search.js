@@ -1,4 +1,4 @@
-// 𝐀𝐃𝐄𝐄𝐋-𝐌𝐃💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 import { fileURLToPath } from 'url';
 import path from 'path';
 import axios from 'axios';
@@ -38,7 +38,7 @@ cmd({
 
     // Create the response message
     const message = `
-*𝐆ʜᴏsᴛ-𝐌ᴅ NPM SEARCH*
+*𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀 NPM SEARCH*
 
 *🔰 NPM PACKAGE:* ${packageName}
 *📄 DESCRIPTION:* ${description}
