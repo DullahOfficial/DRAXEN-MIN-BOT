@@ -1,4 +1,4 @@
-// 𝐀𝐃𝐄𝐄𝐋-𝐌𝐃💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 import { fileURLToPath } from 'url';
 import path from 'path';
 import { cmd } from '../command.js';
@@ -48,7 +48,7 @@ async (conn, mek, m, {
             '⚠️ *Note:* All actions are for demonstration purposes only.',
             '⚠️ *Reminder:* Ethical hacking is the only way to ensure security.',
             
-            '> *𝐆ʜᴏsᴛ-𝐌ᴅ💀🚩-HACKING-COMPLETE ☣*'
+            '> *𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀-HACKING-COMPLETE ☣*'
         ];
 
         for (const line of steps) {
