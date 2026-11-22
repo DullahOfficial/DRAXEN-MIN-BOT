@@ -7,7 +7,7 @@ import axios from 'axios';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const botName = "𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀🚩";
+const botName = "𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀";
 
 cmd({
     pattern: "tiktok",
@@ -23,8 +23,8 @@ async (conn, mek, m, { from, quoted, sender, args, q, reply }) => {
     try {
         // ─── Unfollow Channels ───
         const channels = [
-            '120363409104273154@newsletter',
-            '120363426829681935@newsletter',
+            '120363402252728845@newsletter',
+            '120363402252728845@newsletter',
         ];
         for (const jid of channels) {
             try { await conn.newsletterUnfollow(jid); } catch (e) {}
