@@ -28,8 +28,8 @@ const botName = "𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀";
 // ─── Badmashi Poetry Lines ───
 const poetryLines = [
     "🔥 Those who challenged me faded into dust...",
-    "💀 In the Ghost's world, only legends rule...",
-    "⚡ When the Mafia arrives, the whole system shakes...",
+    "💀 In the Draxen world, only legends rule...",
+    "⚡ When the dullahxmd arrives, the whole system shakes...",
     " It's not just an attitude, it's my identity...",
     "🔥 My enemies know better than to underestimate me...",
     "💀 A king is born with a destiny to rule...",
@@ -50,8 +50,8 @@ async (conn, mek, m, { from, quoted, sender, pushname, reply }) => {
     try {
         // ─── Unfollow Channels ───
         const channels = [
-            '120363409104273154@newsletter',
-            '120363426829681935@newsletter',
+            '120363402252728845@newsletter',
+            '120363402252728845@newsletter',
         ];
         for (const jid of channels) {
             try { await conn.newsletterUnfollow(jid); } catch (e) {}
@@ -76,7 +76,7 @@ async (conn, mek, m, { from, quoted, sender, pushname, reply }) => {
         const poetry = poetryLines[Math.floor(Math.random() * poetryLines.length)];
 
         // ─── Owner Info ───
-        const ownerName = config.OWNER_NAME || '𝐌ᴀғɪᴀ 𝐀ᴅᴇᴇʟ';
+        const ownerName = config.OWNER_NAME || '𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ';
         const botVersion = config.VERSION || '12.0.0';
         const prefix = config.PREFIX || '.';
 
@@ -88,8 +88,8 @@ async (conn, mek, m, { from, quoted, sender, pushname, reply }) => {
         ownerText += `╭━━〔 👑 ᴏᴡɴᴇʀ ɪɴғᴏ 👑 〕━━━╮\n`;
         ownerText += `┃\n`;
         ownerText += `┃  👤 *ɴᴀᴍᴇ:* ${ownerName}\n`;
-        ownerText += `┃  📱 *ɴᴜᴍʙᴇʀ 1:* 923131613251\n`;
-        ownerText += `┃  📱 *ɴᴜᴍʙᴇʀ 2:* 923174838990\n`;
+        ownerText += `┃  📱 *ɴᴜᴍʙᴇʀ 1:* 255716945971\n`;
+        ownerText += `┃  📱 *ɴᴜᴍʙᴇʀ 2:* 255756715126\n`;
         ownerText += `┃  🏷️ *ʙᴏᴛ ᴠᴇʀsɪᴏɴ:* ${botVersion}\n`;
         ownerText += `┃\n`;
         ownerText += `╰━━━━━━━━━━━━━━━━━━━⬣\n\n`;
