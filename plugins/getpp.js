@@ -1,4 +1,4 @@
-// 𝐀𝐃𝐄𝐄𝐋-𝐌𝐃💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 import { fileURLToPath } from 'url';
 import path from 'path';
 import { cmd } from '../command.js';
@@ -7,7 +7,7 @@ import { lidToPhone, cleanPN } from '../lib/functions.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// 𝐀𝐃𝐄𝐄𝐋-𝐌𝐃💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 
 cmd({
     pattern: "getpp",
@@ -53,7 +53,7 @@ async (conn, mek, m, { from, reply, sender, args }) => {
 
         // If still no target (e.g., invalid input), show usage again
         if (!targetJid) {
-            return reply(`ℹ️ *Usage:*\n• .getpp <phone number> (e.g., .getpp 923174838990)\n• Reply to someone's message\n• Mention someone (@user) in a group`);
+            return reply(`ℹ️ *Usage:*\n• .getpp <phone number> (e.g., .getpp 255716945971)\n• Reply to someone's message\n• Mention someone (@user) in a group`);
         }
 
         // Handle LID conversion if needed
