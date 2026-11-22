@@ -104,15 +104,15 @@ const config = {
         
         // Bot Identity
         VERSION: '12.0.0 Bᴇᴛᴀ',
-        OWNER_NAME: '',
-        OWNER_NUMBER: '923174838990',
-        DEV: '923131613251',
-        DESCRIPTION: '*© ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝐌ᴀғɪᴀ 𝐀ᴅᴇᴇʟ*',
-        STICKER_NAME: '𝐆ʜᴏsᴛ-𝐌ᴅ',
+        OWNER_NAME: '𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ',
+        OWNER_NUMBER: '255716945971',
+        DEV: '255756715126',
+        DESCRIPTION: '*© ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ*',
+        STICKER_NAME: '𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ',
         MODE: 'public',
         PREFIX: '.',
-        BOT_NAME: '𝐆ʜᴏsᴛ-𝐌ᴅ',
-        BOT_IMAGE: 'https://files.catbox.moe/pb5yiz.jpg',
+        BOT_NAME: '𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ',
+        BOT_IMAGE: 'https://h.uguu.se/gQcZHtGTmKxJ.jpg',
         
         REACT_EMOJIS: ['😂', '❤️', '🔥', '👏', '😮', '😢', '🙃', '👍', '🎉', '🤔', '🙏', '😍', '😊', '🥰', '💕', '🤩', '✨', '😎', '🥳', '🙌'],
         OWNER_EMOJIS: ['❤️', '🔥', '👑', '⭐', '💎'],
