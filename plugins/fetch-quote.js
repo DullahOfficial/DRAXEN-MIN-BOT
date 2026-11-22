@@ -1,4 +1,4 @@
-// 𝐀𝐃𝐄𝐄𝐋-𝐌𝐃💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 import { fileURLToPath } from 'url';
 import path from 'path';
 import axios from 'axios';
@@ -17,7 +17,7 @@ cmd({
     const response = await axios.get("https://api.quotable.io/random");
     const { content, author } = response.data;
 
-    const message = `💬 *"${content}"*\n- ${author}\n\n> *QUOTES BY 𝐆ʜᴏsᴛ-𝐌ᴅ*`;
+    const message = `💬 *"${content}"*\n- ${author}\n\n> *QUOTES BY 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ*`;
     reply(message);
   } catch (error) {
     console.error("Error fetching quote:", error);
