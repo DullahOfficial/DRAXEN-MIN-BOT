@@ -1,4 +1,4 @@
-// 𝐀𝐃𝐄𝐄𝐋-𝐌𝐃💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 import { fileURLToPath } from 'url';
 import path from 'path';
 import { cmd } from '../command.js';
@@ -29,7 +29,7 @@ cmd({
 
         if (!imageUrl) {
             return await reply(`
-✂️ *REMOVE BACKGROUND – 𝐆ʜᴏsᴛ-𝐌ᴅ🚩* ✂️
+✂️ *REMOVE BACKGROUND – 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀* ✂️
 
 📸 Reply to an image OR provide an image URL.
 
@@ -81,7 +81,7 @@ cmd({
 📥 Downloaded & re-sent  
 
 🖤 Powered By  
-『𝐌ᴀғɪᴀ 𝐀ᴅᴇᴇʟ🚩』
+『𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ』
             `
         }, { quoted: mek });
 
