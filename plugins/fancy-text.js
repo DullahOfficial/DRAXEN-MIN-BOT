@@ -1,4 +1,4 @@
-// 𝐀𝐃𝐄𝐄𝐋-𝐌𝐃💀🚩
+// 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀
 import { fileURLToPath } from 'url';
 import path from 'path';
 import axios from 'axios';
@@ -55,7 +55,7 @@ cmd({
         })
         
         message += `━━━━━━━━━━━━━━━━━━\n\n`
-        message += `> 𝐆ʜᴏsᴛ-𝐌ᴅ💀🚩 FANCY TEXT\n`
+        message += `> 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀 FANCY TEXT\n`
         message += `> ᴘᴏᴡᴇʀ ʙʏ ᴍᴀғɪᴀ ᴀᴅᴇᴇʟ🚩`
         
         await conn.sendMessage(from, { 
