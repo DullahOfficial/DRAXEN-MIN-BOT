@@ -15,18 +15,20 @@ const VIDEO_API = "https://xjawadtech.vercel.app";
 
 const toSmallCaps = (text) => {
     const map = {
-        'a': 'ᴀ', 'b': 'ʙ', 'c': 'ᴄ', 'd': 'ᴅ', 'e': 'ᴇ',
-        'f': 'ғ', 'g': 'ɢ', 'h': 'ʜ', 'i': 'ɪ', 'j': 'ᴊ',
-        'k': 'ᴋ', 'l': 'ʟ', 'm': 'ᴍ', 'n': 'ɴ', 'o': 'ᴏ',
-        'p': 'ᴘ', 'q': 'ǫ', 'r': 'ʀ', 's': 's', 't': 'ᴛ',
-        'u': 'ᴜ', 'v': 'ᴠ', 'w': 'ᴡ', 'x': 'x', 'y': 'ʏ', 'z': 'ᴢ'
+        'a': 'ᴀ', 'b': 'ʙ', 'c': 'ᴄ', 'd': 'ᴅ',
+        'e': 'ᴇ', 'f': 'ғ', 'g': 'ɢ', 'h': 'ʜ',
+        'i': 'ɪ', 'j': 'ᴊ', 'k': 'ᴋ', 'l': 'ʟ',
+        'm': 'ᴍ', 'n': 'ɴ', 'o': 'ᴏ', 'p': 'ᴘ',
+        'q': 'ǫ', 'r': 'ʀ', 's': 's', 't': 'ᴛ',
+        'u': 'ᴜ', 'v': 'ᴠ', 'w': 'ᴡ', 'x': 'x',
+        'y': 'ʏ', 'z': 'ᴢ'
     };
 
     return text.split('').map(c => map[c.toLowerCase()] || c).join('');
 };
 
 // ============================================
-// GET YOUTUBE VIDEO ID
+// YOUTUBE VIDEO ID
 // ============================================
 
 function getVideoId(url) {
@@ -45,6 +47,7 @@ async function searchYouTube(text) {
     const { default: yts } = await import('yt-search');
 
     if (text.startsWith('http://') || text.startsWith('https://')) {
+
         if (!text.includes('youtube.com') && !text.includes('youtu.be')) {
             throw new Error('Please provide a valid YouTube URL!');
         }
@@ -80,54 +83,107 @@ async function searchYouTube(text) {
 // ============================================
 
 async function getAudio(url) {
-    const response = await axios.get(AUDIO_API, {
-        params: {
-            url: url
-        },
-        timeout: 30000
-    });
+    try {
+        console.log('[MAKLUX] Requesting audio API...');
 
-    const data = response.data;
+        const response = await axios.get(AUDIO_API, {
+            params: {
+                url: url
+            },
+            timeout: 60000,
+            headers: {
+                'User-Agent': 'Mozilla/5.0',
+                'Accept': 'application/json'
+            }
+        });
 
-    if (!data?.status || !data?.result?.audio?.url) {
-        throw new Error('Audio API failed to return a download link!');
+        console.log('[MAKLUX] HTTP STATUS:', response.status);
+
+        const data = response.data;
+
+        if (!data?.status || !data?.result?.audio?.url) {
+            console.log('[MAKLUX] INVALID RESPONSE:', data);
+            throw new Error('Maklux returned no audio download URL!');
+        }
+
+        console.log('[MAKLUX] Audio URL received successfully.');
+
+        return {
+            url: data.result.audio.url,
+            title: data.result.title,
+            thumbnail: data.result.thumbnail,
+            duration: data.result.duration
+        };
+
+    } catch (error) {
+        console.error('[MAKLUX API ERROR]');
+        console.error('Status:', error.response?.status);
+        console.error('Message:', error.message);
+        console.error('Response:', error.response?.data);
+
+        throw new Error(
+            `Maklux API failed: ${error.response?.status || error.message}`
+        );
     }
-
-    return {
-        url: data.result.audio.url,
-        title: data.result.title,
-        thumbnail: data.result.thumbnail,
-        duration: data.result.duration
-    };
 }
 
 // ============================================
-// DOWNLOAD AUDIO AND SEND BUFFER
+// DOWNLOAD AUDIO
+// ============================================
+
+async function downloadAudio(audioUrl) {
+    try {
+        console.log('[AUDIO] Downloading Googlevideo stream...');
+
+        const response = await axios.get(audioUrl, {
+            responseType: 'arraybuffer',
+            timeout: 120000,
+            maxRedirects: 5,
+            headers: {
+                'User-Agent': 'Mozilla/5.0',
+                'Accept': '*/*'
+            }
+        });
+
+        console.log('[AUDIO] HTTP STATUS:', response.status);
+
+        const buffer = Buffer.from(response.data);
+
+        if (!buffer.length) {
+            throw new Error('Downloaded audio is empty!');
+        }
+
+        console.log('[AUDIO] Download completed.');
+        console.log('[AUDIO] Buffer size:', buffer.length);
+
+        return buffer;
+
+    } catch (error) {
+        console.error('[GOOGLEVIDEO DOWNLOAD ERROR]');
+        console.error('Status:', error.response?.status);
+        console.error('Message:', error.message);
+        console.error('Response:', error.response?.data);
+
+        throw new Error(
+            `Googlevideo download failed: ${error.response?.status || error.message}`
+        );
+    }
+}
+
+// ============================================
+// SEND AUDIO
 // ============================================
 
 async function sendAudio(conn, from, mek, url, title) {
     const audio = await getAudio(url);
 
-    // Download audio using Axios
-    const response = await axios.get(audio.url, {
-        responseType: 'arraybuffer',
-        timeout: 60000,
-        maxRedirects: 5,
-        headers: {
-            'User-Agent': 'Mozilla/5.0'
-        }
-    });
-
-    const buffer = Buffer.from(response.data);
-
-    if (!buffer.length) {
-        throw new Error('Downloaded audio is empty!');
-    }
+    const buffer = await downloadAudio(audio.url);
 
     const cleanTitle = (audio.title || title || 'Draxen-Audio')
         .replace(/[\\/:*?"<>|]/g, '');
 
-    // Send audio buffer to WhatsApp
+    console.log('[AUDIO] Sending audio to WhatsApp...');
+
     await conn.sendMessage(from, {
         audio: buffer,
         mimetype: 'audio/webm; codecs=opus',
@@ -136,6 +192,8 @@ async function sendAudio(conn, from, mek, url, title) {
     }, {
         quoted: mek
     });
+
+    console.log('[AUDIO] Audio sent successfully.');
 }
 
 // ============================================
@@ -152,8 +210,10 @@ async function getVideo(url) {
 
     for (const apiUrl of videoAPIs) {
         try {
+            console.log('[VIDEO] Trying:', apiUrl);
+
             const response = await axios.get(apiUrl, {
-                timeout: 20000
+                timeout: 30000
             });
 
             const videoUrl = response.data?.status
@@ -161,11 +221,12 @@ async function getVideo(url) {
                 : null;
 
             if (videoUrl) {
+                console.log('[VIDEO] Download URL received.');
                 return videoUrl;
             }
 
         } catch (error) {
-            console.log('VIDEO API ERROR:', error.message);
+            console.log('[VIDEO API ERROR]:', error.response?.status || error.message);
         }
     }
 
@@ -183,6 +244,8 @@ async function sendVideo(conn, from, mek, url, title) {
         throw new Error('All video sources failed!');
     }
 
+    console.log('[VIDEO] Sending video to WhatsApp...');
+
     await conn.sendMessage(from, {
         video: {
             url: videoUrl
@@ -193,10 +256,12 @@ async function sendVideo(conn, from, mek, url, title) {
     }, {
         quoted: mek
     });
+
+    console.log('[VIDEO] Video sent successfully.');
 }
 
 // ============================================
-// COMMAND: PLAY
+// COMMAND: PLAY - AUDIO
 // ============================================
 
 cmd({
@@ -207,6 +272,7 @@ cmd({
     react: "🎧",
     filename: __filename
 }, async (conn, mek, m, { from, text, reply }) => {
+
     try {
         if (!text) {
             return reply(
@@ -247,7 +313,7 @@ cmd({
         });
 
     } catch (err) {
-        console.error("PLAY ERROR:", err);
+        console.error('[PLAY ERROR]:', err);
 
         await reply(`❌ ${err.message || 'Audio download failed!'}`);
 
@@ -272,6 +338,7 @@ cmd({
     react: "📹",
     filename: __filename
 }, async (conn, mek, m, { from, text, reply }) => {
+
     try {
         if (!text) {
             return reply(
@@ -312,7 +379,7 @@ cmd({
         });
 
     } catch (err) {
-        console.error("VIDEO ERROR:", err);
+        console.error('[VIDEO ERROR]:', err);
 
         await reply(`❌ ${err.message || 'Video download failed!'}`);
 
@@ -337,6 +404,9 @@ cmd({
     react: "🎧",
     filename: __filename
 }, async (conn, mek, m, { from, text, reply }) => {
+
+    let songListener;
+
     try {
         if (!text) {
             return reply(
@@ -374,9 +444,9 @@ cmd({
 
         const msgId = sent.key.id;
 
-        const songListener = async (msgData) => {
+        songListener = async (msgData) => {
             try {
-                const received = msgData.messages[0];
+                const received = msgData.messages?.[0];
 
                 if (!received?.message) return;
 
@@ -440,7 +510,7 @@ Please reply with:
                 });
 
             } catch (error) {
-                console.error("SONG LISTENER ERROR:", error);
+                console.error('[SONG LISTENER ERROR]:', error);
 
                 await conn.sendMessage(from, {
                     text: `❌ ${error.message || 'Download failed!'}`
@@ -453,11 +523,13 @@ Please reply with:
         conn.ev.on("messages.upsert", songListener);
 
         setTimeout(() => {
-            conn.ev.off("messages.upsert", songListener);
+            if (songListener) {
+                conn.ev.off("messages.upsert", songListener);
+            }
         }, 20000);
 
     } catch (err) {
-        console.error("SONG ERROR:", err);
+        console.error('[SONG ERROR]:', err);
 
         reply(`❌ ${err.message || 'An error occurred!'}`);
 
