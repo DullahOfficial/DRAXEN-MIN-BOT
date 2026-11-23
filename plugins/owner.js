@@ -7,7 +7,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // ─── Owner Image URL ───
-const OWNER_IMAGE_URL = 'https://d.uguu.se/MGbQUSXPrNBt.jpg';
+const OWNER_IMAGE_URL = 'https://i.ibb.co/dsQcQTmG/MAFIA-ADEEL.jpg';
 
 // ─── Fancy Text Helper ───
 const toFancy = (text) => {
