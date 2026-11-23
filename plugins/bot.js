@@ -15,7 +15,7 @@ cmd({
 },
 async (conn, mek, m, { from, reply }) => {
     try {
-        const message = `╭━〔 𝐆ʜᴏsᴛ-𝐌ᴅ 〕━⬣
+        const message = `╭━〔 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀 〕━⬣
 │     *ʙᴏᴛ ɪꜱ ᴀᴄᴛɪᴠᴇ*
 │     *ᴜsᴇ 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ*
 │     *ᴠᴇʀsɪᴏɴ ᴠ.7*
