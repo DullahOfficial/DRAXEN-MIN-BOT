@@ -6,7 +6,7 @@ import axios from 'axios';
 
 const __filename = fileURLToPath(import.meta.url);
 
-const AUDIO_API = "https://api.makluxnxx.my.id/v1/download/yt-mp3";
+const AUDIO_API = "https://api.makluxnxx.my.id/v1/download/yt-mp3?url=https%3A%2F%2Fyoutu.be%2FRpZRtX2mQdc%3Fsi%3DoNM0uF-PgoRcUjqT";
 const VIDEO_API = "https://xjawadtech.vercel.app";
 
 // ============================================
