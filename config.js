@@ -54,7 +54,7 @@ const config = {
     OWNER_NUMBER: '255716945971',
     DEV: '255756715126',
     IK_IMAGE_PATH: './lib/ERFAN.jpg',
-    BOT_IMAGE: 'https://h.uguu.se/gQcZHtGTmKxJ.jpg',
+    BOT_IMAGE: 'https://i.ibb.co/dsQcQTmG/MAFIA-ADEEL.jpg',
     
     // Newsletter Configuration
     NEWSLETTER_JID: '120363402252728845@newsletter',
@@ -112,7 +112,7 @@ const config = {
         MODE: 'public',
         PREFIX: '.',
         BOT_NAME: '𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ',
-        BOT_IMAGE: 'https://h.uguu.se/gQcZHtGTmKxJ.jpg',
+        BOT_IMAGE: 'https://i.ibb.co/dsQcQTmG/MAFIA-ADEEL.jpg',
         
         REACT_EMOJIS: ['😂', '❤️', '🔥', '👏', '😮', '😢', '🙃', '👍', '🎉', '🤔', '🙏', '😍', '😊', '🥰', '💕', '🤩', '✨', '😎', '🥳', '🙌'],
         OWNER_EMOJIS: ['❤️', '🔥', '👑', '⭐', '💎'],
