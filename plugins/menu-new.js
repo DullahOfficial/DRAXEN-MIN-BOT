@@ -9,7 +9,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // ─── Menu Image URL ───
-const MENU_IMAGE_URL = 'https://h.uguu.se/gQcZHtGTmKxJ.jpg';
+const MENU_IMAGE_URL = 'https://i.ibb.co/dsQcQTmG/MAFIA-ADEEL.jpg';
 
 // ─── Fancy Text Helper ───
 const toFancy = (text) => {
