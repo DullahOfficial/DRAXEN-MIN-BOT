@@ -138,7 +138,7 @@ async (conn, mek, m, { from, quoted, sender, pushname, reply }) => {
         caption += `┋ ➠ ᴛʏᴘᴇ ${prefix}help <cmd>\n`;
         caption += `┋⋄ ➠ ғᴏʀ ᴄᴏᴍᴍɴᴅ ᴅᴛᴀʟs\n`;
         caption += `╰───────────────────⊷\n`;
-        caption += `\n> *© ᴘᴏᴡᴇʀᴅ ʙʏ 𝐌ᴀғɪᴀ 𝐀ᴅᴇʟ*`;
+        caption += `\n> *© ᴘᴏᴡᴇʀᴅ ʙʏ 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀*`;
 
         // ─── Send Image + Caption First ───
         await conn.sendMessage(from, {
@@ -222,7 +222,7 @@ async (conn, mek, m, { from, quoted, sender, args, q, reply }) => {
         helpText += `┋⋄ ➠ *ᴅᴇsᴄʀɪᴛɪɴ:* ${foundCmd.desc || 'No description'}\n`;
         helpText += `┋⋄ ➠ *ᴜsᴀɢ:* ${foundCmd.use || `.${foundName}`}\n`;
         helpText += `╰───────────────────⊷\n`;
-        helpText += `\n> *© ᴘᴡᴇʀᴇ ʙʏ 𝐌ᴀғɪᴀ ᴅᴇᴇʟ*`;
+        helpText += `\n> *© ᴘᴡᴇʀᴇ ʙʏ 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀*`;
 
         await conn.sendMessage(from, { text: helpText }, { quoted: mek });
 
