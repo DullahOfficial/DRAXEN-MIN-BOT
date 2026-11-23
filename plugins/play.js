@@ -6,34 +6,62 @@ const __filename = fileURLToPath(import.meta.url);
 
 const API_BASE = 'https://qadeer-xtech-apis.vercel.app';
 
-// Small caps font helper
+// ============================================
+// SMALL CAPS
+// ============================================
+
 const toSmallCaps = (text) => {
 const map = {
-a:'ᴀ',b:'ʙ',c:'ᴄ',d:'ᴅ',e:'ᴇ',f:'ғ',g:'ɢ',h:'ʜ',
-i:'ɪ',j:'ᴊ',k:'ᴋ',l:'ʟ',m:'ᴍ',n:'ɴ',o:'ᴏ',p:'ᴘ',
-q:'ǫ',r:'ʀ',s:'s',t:'ᴛ',u:'ᴜ',v:'ᴠ',w:'ᴡ',x:'x',
-y:'ʏ',z:'ᴢ'
+a:'ᴀ', b:'ʙ', c:'ᴄ', d:'ᴅ', e:'ᴇ',
+f:'ғ', g:'ɢ', h:'ʜ', i:'ɪ', j:'ᴊ',
+k:'ᴋ', l:'ʟ', m:'ᴍ', n:'ɴ', o:'ᴏ',
+p:'ᴘ', q:'ǫ', r:'ʀ', s:'s', t:'ᴛ',
+u:'ᴜ', v:'ᴠ', w:'ᴡ', x:'x', y:'ʏ', z:'ᴢ'
 };
 
-return text.split('').map(c => map[c.toLowerCase()] || c).join('');
+return String(text).split('').map(c => map[c.toLowerCase()] || c).join('');
 
 };
 
-// Extract YouTube ID
+// ============================================
+// YOUTUBE VIDEO ID
+// ============================================
+
 function getVideoId(url) {
-const match = url.match(
-/(?:youtube.com/(?:[^/]+/.+/|(?:v|e(?:mbed)?)/|.*[?&]v=)|youtu.be/)([^"&?/\s]{11})/
-);
+try {
+const parsed = new URL(url);
 
-return match ? match[1] : null;
+    if (parsed.hostname.includes('youtu.be')) {
+        return parsed.pathname.split('/').filter(Boolean)[0] || null;
+    }
+
+    if (parsed.hostname.includes('youtube.com')) {
+        const id = parsed.searchParams.get('v');
+
+        if (id) return id;
+
+        const parts = parsed.pathname.split('/').filter(Boolean);
+
+        if (['shorts', 'embed', 'live', 'v'].includes(parts[0])) {
+            return parts[1] || null;
+        }
+    }
+
+    return null;
+} catch {
+    return null;
+}
 
 }
 
-// Search YouTube
+// ============================================
+// SEARCH YOUTUBE
+// ============================================
+
 async function searchVideo(text) {
 const { default: yts } = await import('yt-search');
 
-if (text.startsWith('http://') || text.startsWith('https://')) {
+if (/^https?:\/\//i.test(text)) {
     if (!text.includes('youtube.com') && !text.includes('youtu.be')) {
         throw new Error('Please provide a valid YouTube URL!');
     }
@@ -46,11 +74,13 @@ if (text.startsWith('http://') || text.startsWith('https://')) {
 
     const result = await yts({ videoId });
 
-    if (!result || !result.title) {
+    const video = result?.videos?.[0] || result;
+
+    if (!video?.title || !video?.url) {
         throw new Error('YouTube video not found!');
     }
 
-    return result;
+    return video;
 }
 
 const search = await yts(text);
@@ -63,7 +93,10 @@ return search.videos[0];
 
 }
 
-// Qadeer Audio API
+// ============================================
+// AUDIO API
+// ============================================
+
 async function getAudio(url) {
 const response = await axios.get(
 "${API_BASE}/media/ytmp3",
@@ -76,37 +109,22 @@ timeout: 120000
 const data = response.data;
 
 if (!data?.status || !data?.downloadUrl) {
-    throw new Error('Audio download failed!');
+    throw new Error('Audio API failed to return a download link!');
 }
 
 return data;
 
 }
 
-// Qadeer Video API
+// ============================================
+// VIDEO API
+// ============================================
+
 async function getVideo(url) {
 let data = null;
 
-// Try URL parameter first
+// First try query parameter
 try {
-    const response = await axios.get(
-        `${API_BASE}/media/video`,
-        {
-            params: {
-                url,
-                quality: 360
-            },
-            timeout: 120000
-        }
-    );
-
-    data = response.data;
-} catch (error) {
-    console.log('Video URL parameter failed:', error.message);
-}
-
-// Fallback to query parameter
-if (!data?.status || !data?.downloadUrl) {
     const response = await axios.get(
         `${API_BASE}/media/video`,
         {
@@ -119,13 +137,37 @@ if (!data?.status || !data?.downloadUrl) {
     );
 
     data = response.data;
+
+} catch (error) {
+    console.log('Video query request failed:', error.message);
+}
+
+// Fallback to URL parameter
+if (!data?.status || !data?.downloadUrl) {
+    try {
+        const response = await axios.get(
+            `${API_BASE}/media/video`,
+            {
+                params: {
+                    url,
+                    quality: 360
+                },
+                timeout: 120000
+            }
+        );
+
+        data = response.data;
+
+    } catch (error) {
+        console.log('Video URL request failed:', error.message);
+    }
 }
 
 if (!data?.status || !data?.downloadUrl) {
     throw new Error('Video API failed to return an MP4 link!');
 }
 
-// Download actual MP4 file as Buffer
+// Download actual MP4
 const videoResponse = await axios.get(data.downloadUrl, {
     responseType: 'arraybuffer',
     timeout: 180000,
@@ -136,12 +178,12 @@ const videoResponse = await axios.get(data.downloadUrl, {
 
 const buffer = Buffer.from(videoResponse.data);
 
-// Verify MP4 format
+// Check MP4 signature
 if (
     buffer.length < 12 ||
     buffer.toString('ascii', 4, 8) !== 'ftyp'
 ) {
-    throw new Error('The API did not return a valid MP4 video!');
+    throw new Error('Downloaded file is not a valid MP4 video!');
 }
 
 return {
@@ -149,6 +191,16 @@ return {
     buffer
 };
 
+}
+
+// ============================================
+// FILE NAME HELPER
+// ============================================
+
+function safeFileName(name) {
+return String(name || 'Draxen-Mini')
+.replace(/[<>:"/\|?*\x00-\x1F]/g, '')
+.substring(0, 100);
 }
 
 // ============================================
@@ -163,10 +215,13 @@ category: 'download',
 react: '🎧',
 filename: __filename
 }, async (conn, mek, m, { from, text, reply }) => {
+
 try {
-if (!text) {
-return reply('❌ Please provide song name.\nExample: .play Komasava');
-}
+    if (!text) {
+        return reply(
+            '❌ Please provide song name.\nExample: .play Komasava'
+        );
+    }
 
     await reply('🔎 Searching for your song...');
 
@@ -179,7 +234,7 @@ return reply('❌ Please provide song name.\nExample: .play Komasava');
             `- *AUDIO DOWNLOADER 🎧*\n` +
             `╭━━❐━⪼\n` +
             `┇๏ *Title* - ${vid.title}\n` +
-            `┇๏ *Duration* - ${vid.timestamp}\n` +
+            `┇๏ *Duration* - ${vid.timestamp || 'N/A'}\n` +
             `┇๏ *Views* - ${vid.views?.toLocaleString() || 'N/A'}\n` +
             `┇๏ *Author* - ${vid.author?.name || 'Unknown'}\n` +
             `┇๏ *Status* - Downloading...\n` +
@@ -190,7 +245,7 @@ return reply('❌ Please provide song name.\nExample: .play Komasava');
     await conn.sendMessage(from, {
         audio: { url: data.downloadUrl },
         mimetype: 'audio/mpeg',
-        fileName: `${vid.title}.mp3`,
+        fileName: `${safeFileName(vid.title)}.mp3`,
         ptt: false
     }, { quoted: mek });
 
@@ -200,7 +255,8 @@ return reply('❌ Please provide song name.\nExample: .play Komasava');
 
 } catch (err) {
     console.error('PLAY ERROR:', err);
-    reply(`❌ ${err.message || 'Download failed!'}`);
+
+    await reply(`❌ ${err.message || 'Audio download failed!'}`);
 
     await conn.sendMessage(from, {
         react: { text: '❌', key: m.key }
@@ -221,10 +277,13 @@ category: 'download',
 react: '📹',
 filename: __filename
 }, async (conn, mek, m, { from, text, reply }) => {
+
 try {
-if (!text) {
-return reply('🎥 Please provide video name or link!\nExample: .video Alone Marshmello');
-}
+    if (!text) {
+        return reply(
+            '🎥 Please provide video name or link!\nExample: .video Komasava'
+        );
+    }
 
     await reply('🔎 Searching for your video...');
 
@@ -234,11 +293,11 @@ return reply('🎥 Please provide video name or link!\nExample: .video Alone Mar
     await conn.sendMessage(from, {
         video: data.buffer,
         mimetype: 'video/mp4',
-        fileName: 'Draxen-Mini.mp4',
+        fileName: `${safeFileName(vid.title)}.mp4`,
         caption:
             `🎬 *${vid.title}*\n\n` +
             `📺 *Channel:* ${vid.author?.name || 'Unknown'}\n` +
-            `🕒 *Duration:* ${vid.timestamp}\n` +
+            `🕒 *Duration:* ${vid.timestamp || 'N/A'}\n` +
             `📹 *Quality:* ${data.quality || 360}p\n\n` +
             `> Powered by 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ 💀`
     }, { quoted: mek });
@@ -249,7 +308,8 @@ return reply('🎥 Please provide video name or link!\nExample: .video Alone Mar
 
 } catch (err) {
     console.error('VIDEO ERROR:', err);
-    reply(`❌ ${err.message || 'Video download failed!'}`);
+
+    await reply(`❌ ${err.message || 'Video download failed!'}`);
 
     await conn.sendMessage(from, {
         react: { text: '❌', key: m.key }
@@ -259,7 +319,7 @@ return reply('🎥 Please provide video name or link!\nExample: .video Alone Mar
 });
 
 // ============================================
-// COMMAND: SONG - INTERACTIVE AUDIO / VIDEO
+// COMMAND: SONG - AUDIO / VIDEO
 // ============================================
 
 cmd({
@@ -270,6 +330,7 @@ category: 'download',
 react: '🎧',
 filename: __filename
 }, async (conn, mek, m, { from, text, reply }) => {
+
 let songListener;
 let timeout;
 
@@ -286,7 +347,7 @@ try {
         `*╭┈───〔 ${toSmallCaps('YT Downloader')} 〕┈───⊷*\n` +
         `*├▢ 🎬 Title:* ${vid.title}\n` +
         `*├▢ 📺 Channel:* ${vid.author?.name || 'Unknown'}\n` +
-        `*├▢ ⏰ Duration:* ${vid.timestamp}\n` +
+        `*├▢ ⏰ Duration:* ${vid.timestamp || 'N/A'}\n` +
         `*├▢ 👀 Views:* ${vid.views?.toLocaleString() || 'N/A'}\n` +
         `*╰───────────────────⊷*\n` +
         `*╭───⬡ ${toSmallCaps('Select Format')} ⬡───*\n` +
@@ -309,54 +370,54 @@ try {
     const cleanup = () => {
         if (songListener) {
             conn.ev.off('messages.upsert', songListener);
+            songListener = null;
         }
 
         if (timeout) {
             clearTimeout(timeout);
+            timeout = null;
         }
     };
 
     songListener = async (msgData) => {
+
+        const received = msgData.messages?.[0];
+
+        if (!received?.message) return;
+        if (received.key.remoteJid !== from) return;
+
+        const context =
+            received.message.extendedTextMessage?.contextInfo;
+
+        if (context?.stanzaId !== msgId || processing) return;
+
+        const selected = (
+            received.message.conversation ||
+            received.message.extendedTextMessage?.text ||
+            ''
+        ).trim();
+
+        if (selected !== '1' && selected !== '2') {
+            await conn.sendMessage(from, {
+                text:
+                    `❌ *Invalid selection!*\n\n` +
+                    `Reply to the downloader message with:\n` +
+                    `1️⃣ for Audio (MP3)\n` +
+                    `2️⃣ for Video (MP4)`
+            }, { quoted: received });
+
+            return;
+        }
+
+        processing = true;
+        cleanup();
+
         try {
-            const received = msgData.messages?.[0];
-
-            if (!received?.message) return;
-            if (received.key.remoteJid !== from) return;
-
-            const context =
-                received.message.extendedTextMessage?.contextInfo;
-
-            const replyToBot = context?.stanzaId === msgId;
-
-            if (!replyToBot || processing) return;
-
-            const selected = (
-                received.message.conversation ||
-                received.message.extendedTextMessage?.text ||
-                ''
-            ).trim();
-
-            if (selected !== '1' && selected !== '2') {
-                await conn.sendMessage(from, {
-                    text:
-                        `❌ *Invalid selection!*\n\n` +
-                        `Reply to the downloader message with:\n` +
-                        `1️⃣ for Audio (MP3)\n` +
-                        `2️⃣ for Video (MP4)`
-                }, { quoted: received });
-
-                return;
-            }
-
-            processing = true;
-            cleanup();
-
             await conn.sendMessage(from, {
                 react: { text: '⬇️', key: received.key }
             });
 
             if (selected === '1') {
-                // AUDIO DOWNLOAD
 
                 await conn.sendMessage(from, {
                     text: '🎧 Downloading your audio...'
@@ -367,12 +428,11 @@ try {
                 await conn.sendMessage(from, {
                     audio: { url: data.downloadUrl },
                     mimetype: 'audio/mpeg',
-                    fileName: `${vid.title}.mp3`,
+                    fileName: `${safeFileName(vid.title)}.mp3`,
                     ptt: false
                 }, { quoted: received });
 
             } else {
-                // VIDEO DOWNLOAD
 
                 await conn.sendMessage(from, {
                     text: '🎬 Downloading your video...'
@@ -383,7 +443,7 @@ try {
                 await conn.sendMessage(from, {
                     video: data.buffer,
                     mimetype: 'video/mp4',
-                    fileName: 'Draxen-Mini.mp4',
+                    fileName: `${safeFileName(vid.title)}.mp4`,
                     caption:
                         `🎬 *${vid.title}*\n\n` +
                         `📹 Quality: ${data.quality || 360}p\n\n` +
@@ -400,10 +460,10 @@ try {
 
             await conn.sendMessage(from, {
                 text: `❌ ${error.message || 'Download failed! Please try again.'}`
-            }, { quoted: mek });
+            }, { quoted: received });
 
             await conn.sendMessage(from, {
-                react: { text: '❌', key: m.key }
+                react: { text: '❌', key: received.key }
             });
         }
     };
@@ -428,7 +488,7 @@ try {
 
     if (timeout) clearTimeout(timeout);
 
-    reply(`❌ ${err.message || 'Something went wrong!'}`);
+    await reply(`❌ ${err.message || 'Something went wrong!'}`);
 }
 
 });
