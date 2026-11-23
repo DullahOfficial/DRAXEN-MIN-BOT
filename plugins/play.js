@@ -5,118 +5,244 @@ import { cmd } from '../command.js';
 import axios from 'axios';
 
 const __filename = fileURLToPath(import.meta.url);
-const API_BASE = "https://xjawadtech.vercel.app";
 
-// Small caps font helper
+const AUDIO_API = "https://api.makluxnxx.my.id/v1/download/yt-mp3";
+const VIDEO_API = "https://xjawadtech.vercel.app";
+
+// ============================================
+// SMALL CAPS FONT
+// ============================================
+
 const toSmallCaps = (text) => {
     const map = {
-        'a': 'ᴀ', 'b': 'ʙ', 'c': 'ᴄ', 'd': 'ᴅ', 'e': 'ᴇ', 'f': 'ғ', 'g': 'ɢ', 'h': 'ʜ', 'i': 'ɪ', 'j': 'ᴊ',
-        'k': 'ᴋ', 'l': 'ʟ', 'm': 'ᴍ', 'n': 'ɴ', 'o': 'ᴏ', 'p': 'ᴘ', 'q': 'ǫ', 'r': 'ʀ', 's': 's', 't': 'ᴛ',
+        'a': 'ᴀ', 'b': 'ʙ', 'c': 'ᴄ', 'd': 'ᴅ', 'e': 'ᴇ',
+        'f': 'ғ', 'g': 'ɢ', 'h': 'ʜ', 'i': 'ɪ', 'j': 'ᴊ',
+        'k': 'ᴋ', 'l': 'ʟ', 'm': 'ᴍ', 'n': 'ɴ', 'o': 'ᴏ',
+        'p': 'ᴘ', 'q': 'ǫ', 'r': 'ʀ', 's': 's', 't': 'ᴛ',
         'u': 'ᴜ', 'v': 'ᴠ', 'w': 'ᴡ', 'x': 'x', 'y': 'ʏ', 'z': 'ᴢ'
     };
+
     return text.split('').map(c => map[c.toLowerCase()] || c).join('');
 };
 
-// Helper to extract YouTube video ID
+// ============================================
+// YOUTUBE VIDEO ID
+// ============================================
+
 function getVideoId(url) {
-    const match = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
+    const match = url.match(
+        /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/
+    );
+
     return match ? match[1] : null;
 }
 
 // ============================================
-// COMMAND: play (Audio Only) - With Fallback
+// YOUTUBE SEARCH
 // ============================================
+
+async function searchYouTube(text) {
+    const { default: yts } = await import('yt-search');
+
+    if (text.startsWith('http://') || text.startsWith('https://')) {
+        if (!text.includes('youtube.com') && !text.includes('youtu.be')) {
+            throw new Error('Please provide a valid YouTube URL!');
+        }
+
+        const videoId = getVideoId(text);
+
+        if (!videoId) {
+            throw new Error('Invalid YouTube URL!');
+        }
+
+        const result = await yts({ videoId });
+
+        return {
+            vid: result,
+            url: text
+        };
+    }
+
+    const search = await yts(text);
+
+    if (!search.videos || !search.videos.length) {
+        throw new Error('No results found!');
+    }
+
+    return {
+        vid: search.videos[0],
+        url: search.videos[0].url
+    };
+}
+
+// ============================================
+// NEW AUDIO API - MAKLUX
+// ============================================
+
+async function getAudio(url) {
+    const response = await axios.get(AUDIO_API, {
+        params: {
+            url: url
+        },
+        timeout: 30000
+    });
+
+    const data = response.data;
+
+    if (!data?.status || !data?.result?.audio?.url) {
+        throw new Error('Audio API did not return a download link.');
+    }
+
+    return {
+        url: data.result.audio.url,
+        title: data.result.title,
+        thumbnail: data.result.thumbnail,
+        duration: data.result.duration
+    };
+}
+
+// ============================================
+// VIDEO API FALLBACK
+// ============================================
+
+async function getVideo(url) {
+    const videoAPIs = [
+        `${VIDEO_API}/ytv1?url=${encodeURIComponent(url)}`,
+        `${VIDEO_API}/ytv2?url=${encodeURIComponent(url)}`,
+        `${VIDEO_API}/ytv3?url=${encodeURIComponent(url)}`,
+        `${VIDEO_API}/ytv4?url=${encodeURIComponent(url)}`
+    ];
+
+    for (const apiUrl of videoAPIs) {
+        try {
+            const response = await axios.get(apiUrl, {
+                timeout: 20000
+            });
+
+            const videoUrl = response.data?.status
+                ? response.data?.download?.url
+                : null;
+
+            if (videoUrl) {
+                return videoUrl;
+            }
+        } catch (error) {
+            console.log('Video API failed:', error.message);
+        }
+    }
+
+    return null;
+}
+
+// ============================================
+// SEND AUDIO
+// ============================================
+
+async function sendAudio(conn, from, mek, url, title) {
+    const audio = await getAudio(url);
+
+    await conn.sendMessage(from, {
+        audio: {
+            url: audio.url
+        },
+        mimetype: "audio/webm; codecs=opus",
+        fileName: `${(audio.title || title || 'Draxen-Audio').replace(/[\\/:*?"<>|]/g, '')}.webm`,
+        ptt: false
+    }, {
+        quoted: mek
+    });
+}
+
+// ============================================
+// SEND VIDEO
+// ============================================
+
+async function sendVideo(conn, from, mek, url, title) {
+    const videoUrl = await getVideo(url);
+
+    if (!videoUrl) {
+        throw new Error('All video sources failed!');
+    }
+
+    await conn.sendMessage(from, {
+        video: {
+            url: videoUrl
+        },
+        caption: `🎬 *${title}*\n\n> Powered by 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀`
+    }, {
+        quoted: mek
+    });
+}
+
+// ============================================
+// COMMAND: PLAY - AUDIO ONLY
+// ============================================
+
 cmd({
     pattern: "play",
-    alias: ["song", "music", "audio"],
+    alias: ["music", "audio"],
     desc: "Download YouTube audio",
     category: "download",
     react: "🎧",
     filename: __filename
 }, async (conn, mek, m, { from, text, reply }) => {
     try {
-        if (!text) return reply("❌ Please provide song name\nExample: .play Shape of You");
-
-        // YouTube search
-        const { default: yts } = await import('yt-search');
-        
-        let url = text;
-        let vid = null;
-
-        if (text.startsWith('http://') || text.startsWith('https://')) {
-            if (!text.includes("youtube.com") && !text.includes("youtu.be")) {
-                return reply("❌ Please provide a valid YouTube URL!");
-            }
-            const videoId = getVideoId(text);
-            if (!videoId) return reply("❌ Invalid YouTube URL!");
-            const searchFromUrl = await yts({ videoId: videoId });
-            vid = searchFromUrl;
-        } else {
-            const search = await yts(text);
-            if (!search.videos || !search.videos.length) {
-                return reply("❌ No song found!");
-            }
-            vid = search.videos[0];
-            url = vid.url;
+        if (!text) {
+            return reply(
+                "❌ Please provide song name\nExample: .play Shape of You"
+            );
         }
 
-        if (!vid) return reply("❌ No results found!");
+        const { vid, url } = await searchYouTube(text);
+
+        if (!vid) {
+            return reply("❌ No results found!");
+        }
 
         await conn.sendMessage(from, {
-            image: { url: vid.thumbnail },
-            caption: `- *AUDIO DOWNLOADER 🎧*\n╭━━❐━⪼\n┇๏ *Title* - ${vid.title}\n┇๏ *Duration* - ${vid.timestamp}\n┇๏ *Views* - ${vid.views?.toLocaleString() || 'N/A'}\n┇๏ *Author* - ${vid.author?.name || 'Unknown'}\n┇๏ *Status* - Downloading...\n╰━━❑━⪼\n> Powered by 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ`
-        }, { quoted: mek });
+            image: {
+                url: vid.thumbnail
+            },
+            caption: `- *AUDIO DOWNLOADER 🎧*
+╭━━❐━⪼
+┇๏ *Title* - ${vid.title}
+┇๏ *Duration* - ${vid.timestamp}
+┇๏ *Views* - ${vid.views?.toLocaleString() || 'N/A'}
+┇๏ *Author* - ${vid.author?.name || 'Unknown'}
+┇๏ *Status* - Downloading...
+╰━━❑━⪼
+> Powered by 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ`
+        }, {
+            quoted: mek
+        });
 
-        let audioUrl = null;
-        let success = false;
+        await sendAudio(conn, from, mek, url, vid.title);
 
-        const audioAPIs = [
-            `${API_BASE}/yta6?url=${encodeURIComponent(url)}`,
-            `${API_BASE}/yta7?url=${encodeURIComponent(url)}`,
-            `${API_BASE}/yta1?url=${encodeURIComponent(url)}`,
-            `${API_BASE}/yta2?url=${encodeURIComponent(url)}`,
-            `${API_BASE}/yta3?url=${encodeURIComponent(url)}`,
-            `${API_BASE}/yta4?url=${encodeURIComponent(url)}`,
-            `${API_BASE}/yta5?url=${encodeURIComponent(url)}`
-        ];
-
-        for (const apiUrl of audioAPIs) {
-            if (!success) {
-                try {
-                    const response = await axios.get(apiUrl, { timeout: 15000 });
-                    audioUrl = response.data?.status && response.data?.download?.url ? response.data.download.url : null;
-                    if (audioUrl) {
-                        await conn.sendMessage(from, {
-                            audio: { url: audioUrl },
-                            mimetype: "audio/mpeg",
-                            fileName: `${vid.title}.mp3`,
-                            ptt: false
-                        }, { quoted: mek });
-                        success = true;
-                        break;
-                    }
-                } catch (e) {
-                    continue;
-                }
+        await conn.sendMessage(from, {
+            react: {
+                text: '✅',
+                key: m.key
             }
-        }
-
-        if (!success) {
-            return reply("❌ All download sources failed! Try again later.");
-        }
-
-        await conn.sendMessage(from, { react: { text: '✅', key: m.key } });
+        });
 
     } catch (err) {
-        console.error("❌ PLAY ERROR:", err);
-        reply("❌ Error occurred! Please try again later.");
-        await conn.sendMessage(from, { react: { text: '❌', key: m.key } });
+        console.error("PLAY ERROR:", err);
+
+        await reply(`❌ ${err.message || 'Audio download failed!'}`);
+
+        await conn.sendMessage(from, {
+            react: {
+                text: '❌',
+                key: m.key
+            }
+        });
     }
 });
 
 // ============================================
-// COMMAND: video (Video Download) - With Fallback
+// COMMAND: VIDEO - VIDEO DOWNLOAD
 // ============================================
+
 cmd({
     pattern: "video",
     alias: ["ytv", "ytmp4", "vd"],
@@ -126,114 +252,82 @@ cmd({
     filename: __filename
 }, async (conn, mek, m, { from, text, reply }) => {
     try {
-        if (!text) return reply("🎥 Please provide a video name or link!\n\nExample: `.video Alone Marshmello`");
-
-        const { default: yts } = await import('yt-search');
-        
-        let url = text;
-        let vid = null;
-
-        if (text.startsWith('http://') || text.startsWith('https://')) {
-            if (!text.includes("youtube.com") && !text.includes("youtu.be")) {
-                return reply("❌ Please provide a valid YouTube URL!");
-            }
-            const videoId = getVideoId(text);
-            if (!videoId) return reply("❌ Invalid YouTube URL!");
-            const searchFromUrl = await yts({ videoId: videoId });
-            vid = searchFromUrl;
-        } else {
-            const search = await yts(text);
-            if (!search.videos || !search.videos.length) {
-                return reply("❌ No video results found!");
-            }
-            vid = search.videos[0];
-            url = vid.url;
+        if (!text) {
+            return reply(
+                "🎥 Please provide a video name or link!\n\nExample: `.video Alone Marshmello`"
+            );
         }
 
-        if (!vid) return reply("❌ No results found!");
+        const { vid, url } = await searchYouTube(text);
+
+        if (!vid) {
+            return reply("❌ No results found!");
+        }
 
         await conn.sendMessage(from, {
-            image: { url: vid.thumbnail },
-            caption: `*🎬 VIDEO DOWNLOADER*\n\n🎞️ *Title:* ${vid.title}\n📺 *Channel:* ${vid.author?.name || 'Unknown'}\n🕒 *Duration:* ${vid.timestamp}\n\n*Status:* Downloading Video...\n\n> Powered by 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ`
-        }, { quoted: mek });
+            image: {
+                url: vid.thumbnail
+            },
+            caption: `*🎬 VIDEO DOWNLOADER*
 
-        let videoUrl = null;
-        let success = false;
+🎞️ *Title:* ${vid.title}
+📺 *Channel:* ${vid.author?.name || 'Unknown'}
+🕒 *Duration:* ${vid.timestamp}
 
-        const videoAPIs = [
-            `${API_BASE}/ytv1?url=${encodeURIComponent(url)}`,
-            `${API_BASE}/ytv2?url=${encodeURIComponent(url)}`,
-            `${API_BASE}/ytv3?url=${encodeURIComponent(url)}`,
-            `${API_BASE}/ytv4?url=${encodeURIComponent(url)}`
-        ];
+*Status:* Downloading Video...
 
-        for (const apiUrl of videoAPIs) {
-            if (!success) {
-                try {
-                    const response = await axios.get(apiUrl, { timeout: 15000 });
-                    videoUrl = response.data?.status && response.data?.download?.url ? response.data.download.url : null;
-                    if (videoUrl) {
-                        await conn.sendMessage(from, {
-                            video: { url: videoUrl },
-                            caption: `🎬 *${vid.title}*\n\n> Powered by 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀`
-                        }, { quoted: mek });
-                        success = true;
-                        break;
-                    }
-                } catch (e) {
-                    continue;
-                }
+> Powered by 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ`
+        }, {
+            quoted: mek
+        });
+
+        await sendVideo(conn, from, mek, url, vid.title);
+
+        await conn.sendMessage(from, {
+            react: {
+                text: '✅',
+                key: m.key
             }
-        }
+        });
 
-        if (!success) {
-            return reply("❌ All video sources failed! Try again later.");
-        }
+    } catch (err) {
+        console.error("VIDEO ERROR:", err);
 
-        await conn.sendMessage(from, { react: { text: '✅', key: m.key } });
+        await reply(`❌ ${err.message || 'Video download failed!'}`);
 
-    } catch (e) {
-        console.error("Error in .video command:", e);
-        reply("❌ Error occurred, please try again later!");
-        await conn.sendMessage(from, { react: { text: '❌', key: m.key } });
+        await conn.sendMessage(from, {
+            react: {
+                text: '❌',
+                key: m.key
+            }
+        });
     }
 });
 
 // ============================================
-// COMMAND: song (Interactive - Choose Audio/Video)
+// COMMAND: SONG - INTERACTIVE AUDIO / VIDEO
 // ============================================
+
 cmd({
     pattern: "song",
-    alias: ["yt", "music", "ytdl"],
-    desc: "Download YouTube song or video (interactive)",
+    alias: ["yt", "ytdl"],
+    desc: "Download YouTube song or video",
     category: "download",
     react: "🎧",
     filename: __filename
 }, async (conn, mek, m, { from, text, reply }) => {
     try {
-        if (!text) return reply("🎶 Please provide a YouTube video name or link.\n\nExample: `.song Alone - Alan Walker`");
-
-        // YouTube search
-        const { default: yts } = await import('yt-search');
-        
-        let vid = null;
-
-        if (text.startsWith('http://') || text.startsWith('https://')) {
-            if (!text.includes("youtube.com") && !text.includes("youtu.be")) {
-                return reply("❌ Please provide a valid YouTube URL!");
-            }
-            const videoId = getVideoId(text);
-            if (!videoId) return reply("❌ Invalid YouTube URL!");
-            vid = await yts({ videoId: videoId });
-        } else {
-            const search = await yts(text);
-            if (!search.videos || !search.videos.length) {
-                return reply("❌ No results found!");
-            }
-            vid = search.videos[0];
+        if (!text) {
+            return reply(
+                "🎶 Please provide a YouTube video name or link.\n\nExample: `.song Alone - Alan Walker`"
+            );
         }
 
-        if (!vid) return reply("❌ No results found!");
+        const { vid, url } = await searchYouTube(text);
+
+        if (!vid) {
+            return reply("❌ No results found!");
+        }
 
         const caption = `*╭┈───〔 ${toSmallCaps('YT Downloader')} 〕┈───⊷*
 *├▢ 🎬 Title:* ${vid.title}
@@ -249,122 +343,108 @@ cmd({
 > Powered by 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ`;
 
         const sent = await conn.sendMessage(from, {
-            image: { url: vid.thumbnail },
+            image: {
+                url: vid.thumbnail
+            },
             caption
-        }, { quoted: mek });
+        }, {
+            quoted: mek
+        });
 
         const msgId = sent.key.id;
-        
+
         const songListener = async (msgData) => {
-            const received = msgData.messages[0];
-            if (!received.message) return;
+            try {
+                const received = msgData.messages[0];
 
-            const selected = received.message.conversation || received.message.extendedTextMessage?.text;
-            const replyToBot = received.message.extendedTextMessage?.contextInfo?.stanzaId === msgId;
+                if (!received?.message) return;
 
-            if (replyToBot) {
+                if (received.key.remoteJid !== from) return;
+
+                const selected =
+                    received.message.conversation ||
+                    received.message.extendedTextMessage?.text;
+
+                const replyToBot =
+                    received.message.extendedTextMessage?.contextInfo?.stanzaId === msgId;
+
+                if (!replyToBot) return;
+
                 conn.ev.off("messages.upsert", songListener);
-                await conn.sendMessage(from, { react: { text: '⬇️', key: received.key } });
 
-                if (selected === "1" || selected === "2") {
-                    const type = selected === "1" ? "mp3" : "mp4";
-
-                    if (type === "mp3") {
-                        let audioUrl = null;
-                        let success = false;
-
-                        const audioAPIs = [
-                            `${API_BASE}/yta6?url=${encodeURIComponent(vid.url)}`,
-                            `${API_BASE}/yta7?url=${encodeURIComponent(vid.url)}`,
-                            `${API_BASE}/yta1?url=${encodeURIComponent(vid.url)}`,
-                            `${API_BASE}/yta2?url=${encodeURIComponent(vid.url)}`,
-                            `${API_BASE}/yta3?url=${encodeURIComponent(vid.url)}`,
-                            `${API_BASE}/yta4?url=${encodeURIComponent(vid.url)}`,
-                            `${API_BASE}/yta5?url=${encodeURIComponent(vid.url)}`
-                        ];
-
-                        for (const apiUrl of audioAPIs) {
-                            if (!success) {
-                                try {
-                                    const response = await axios.get(apiUrl, { timeout: 15000 });
-                                    audioUrl = response.data?.status && response.data?.download?.url ? response.data.download.url : null;
-                                    if (audioUrl) {
-                                        await conn.sendMessage(from, {
-                                            audio: { url: audioUrl },
-                                            mimetype: "audio/mpeg",
-                                            fileName: `${vid.title}.mp3`,
-                                            ptt: false
-                                        }, { quoted: received });
-                                        success = true;
-                                        break;
-                                    }
-                                } catch (e) {
-                                    continue;
-                                }
-                            }
-                        }
-
-                        if (!success) {
-                            return await conn.sendMessage(from, { 
-                                text: "❌ All audio sources failed! Try again later." 
-                            }, { quoted: received });
-                        }
-
-                    } else {
-                        let videoUrl = null;
-                        let success = false;
-
-                        const videoAPIs = [
-                            `${API_BASE}/ytv1?url=${encodeURIComponent(vid.url)}`,
-                            `${API_BASE}/ytv2?url=${encodeURIComponent(vid.url)}`,
-                            `${API_BASE}/ytv3?url=${encodeURIComponent(vid.url)}`,
-                            `${API_BASE}/ytv4?url=${encodeURIComponent(vid.url)}`
-                        ];
-
-                        for (const apiUrl of videoAPIs) {
-                            if (!success) {
-                                try {
-                                    const response = await axios.get(apiUrl, { timeout: 15000 });
-                                    videoUrl = response.data?.status && response.data?.download?.url ? response.data.download.url : null;
-                                    if (videoUrl) {
-                                        await conn.sendMessage(from, {
-                                            video: { url: videoUrl },
-                                            caption: `🎬 *${vid.title}*\n\n> Powered by 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ`
-                                        }, { quoted: received });
-                                        success = true;
-                                        break;
-                                    }
-                                } catch (e) {
-                                    continue;
-                                }
-                            }
-                        }
-
-                        if (!success) {
-                            return await conn.sendMessage(from, { 
-                                text: "❌ All video sources failed! Try again later." 
-                            }, { quoted: received });
-                        }
+                await conn.sendMessage(from, {
+                    react: {
+                        text: '⬇️',
+                        key: received.key
                     }
+                });
 
-                    await conn.sendMessage(from, { react: { text: '✅', key: received.key } });
-                } else {
-                    await conn.sendMessage(from, {
-                        text: `❌ *Invalid selection!*\nPlease reply with:\n1️⃣ for Audio (MP3)\n2️⃣ for Video (MP4)`
-                    }, { quoted: received });
+                if (selected !== "1" && selected !== "2") {
+                    return await conn.sendMessage(from, {
+                        text: `❌ *Invalid selection!*
+
+Please reply with:
+1️⃣ for Audio
+2️⃣ for Video`
+                    }, {
+                        quoted: received
+                    });
                 }
+
+                if (selected === "1") {
+                    await sendAudio(
+                        conn,
+                        from,
+                        received,
+                        url,
+                        vid.title
+                    );
+                }
+
+                if (selected === "2") {
+                    await sendVideo(
+                        conn,
+                        from,
+                        received,
+                        url,
+                        vid.title
+                    );
+                }
+
+                await conn.sendMessage(from, {
+                    react: {
+                        text: '✅',
+                        key: received.key
+                    }
+                });
+
+            } catch (error) {
+                console.error("SONG LISTENER ERROR:", error);
+
+                await conn.sendMessage(from, {
+                    text: `❌ ${error.message || 'Download failed!'}`
+                }, {
+                    quoted: mek
+                });
             }
         };
-        
+
         conn.ev.on("messages.upsert", songListener);
-        
+
         setTimeout(() => {
             conn.ev.off("messages.upsert", songListener);
         }, 20000);
 
-    } catch (e) {
-        console.error(e);
-        reply(`❌ Error: ${e.message}`);
-        await conn.sendMessage(from, { react: { text: '❌', key: m.key } });
+    } catch (err) {
+        console.error("SONG ERROR:", err);
+
+        reply(`❌ ${err.message || 'An error occurred!'}`);
+
+        await conn.sendMessage(from, {
+            react: {
+                text: '❌',
+                key: m.key
+            }
+        });
     }
 });
