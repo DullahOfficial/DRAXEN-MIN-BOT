@@ -26,7 +26,7 @@ const toSmallCaps = (text) => {
 };
 
 // ============================================
-// YOUTUBE VIDEO ID
+// GET YOUTUBE VIDEO ID
 // ============================================
 
 function getVideoId(url) {
@@ -76,7 +76,7 @@ async function searchYouTube(text) {
 }
 
 // ============================================
-// NEW AUDIO API - MAKLUX
+// MAKLUX AUDIO API
 // ============================================
 
 async function getAudio(url) {
@@ -90,7 +90,7 @@ async function getAudio(url) {
     const data = response.data;
 
     if (!data?.status || !data?.result?.audio?.url) {
-        throw new Error('Audio API did not return a download link.');
+        throw new Error('Audio API failed to return a download link!');
     }
 
     return {
@@ -99,6 +99,43 @@ async function getAudio(url) {
         thumbnail: data.result.thumbnail,
         duration: data.result.duration
     };
+}
+
+// ============================================
+// DOWNLOAD AUDIO AND SEND BUFFER
+// ============================================
+
+async function sendAudio(conn, from, mek, url, title) {
+    const audio = await getAudio(url);
+
+    // Download audio using Axios
+    const response = await axios.get(audio.url, {
+        responseType: 'arraybuffer',
+        timeout: 60000,
+        maxRedirects: 5,
+        headers: {
+            'User-Agent': 'Mozilla/5.0'
+        }
+    });
+
+    const buffer = Buffer.from(response.data);
+
+    if (!buffer.length) {
+        throw new Error('Downloaded audio is empty!');
+    }
+
+    const cleanTitle = (audio.title || title || 'Draxen-Audio')
+        .replace(/[\\/:*?"<>|]/g, '');
+
+    // Send audio buffer to WhatsApp
+    await conn.sendMessage(from, {
+        audio: buffer,
+        mimetype: 'audio/webm; codecs=opus',
+        fileName: `${cleanTitle}.webm`,
+        ptt: false
+    }, {
+        quoted: mek
+    });
 }
 
 // ============================================
@@ -126,31 +163,13 @@ async function getVideo(url) {
             if (videoUrl) {
                 return videoUrl;
             }
+
         } catch (error) {
-            console.log('Video API failed:', error.message);
+            console.log('VIDEO API ERROR:', error.message);
         }
     }
 
     return null;
-}
-
-// ============================================
-// SEND AUDIO
-// ============================================
-
-async function sendAudio(conn, from, mek, url, title) {
-    const audio = await getAudio(url);
-
-    await conn.sendMessage(from, {
-        audio: {
-            url: audio.url
-        },
-        mimetype: "audio/webm; codecs=opus",
-        fileName: `${(audio.title || title || 'Draxen-Audio').replace(/[\\/:*?"<>|]/g, '')}.webm`,
-        ptt: false
-    }, {
-        quoted: mek
-    });
 }
 
 // ============================================
@@ -168,14 +187,16 @@ async function sendVideo(conn, from, mek, url, title) {
         video: {
             url: videoUrl
         },
-        caption: `🎬 *${title}*\n\n> Powered by 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀`
+        caption: `🎬 *${title}*
+
+> Powered by 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀`
     }, {
         quoted: mek
     });
 }
 
 // ============================================
-// COMMAND: PLAY - AUDIO ONLY
+// COMMAND: PLAY
 // ============================================
 
 cmd({
@@ -240,7 +261,7 @@ cmd({
 });
 
 // ============================================
-// COMMAND: VIDEO - VIDEO DOWNLOAD
+// COMMAND: VIDEO
 // ============================================
 
 cmd({
@@ -305,7 +326,7 @@ cmd({
 });
 
 // ============================================
-// COMMAND: SONG - INTERACTIVE AUDIO / VIDEO
+// COMMAND: SONG - AUDIO OR VIDEO
 // ============================================
 
 cmd({
