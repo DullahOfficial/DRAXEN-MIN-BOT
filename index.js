@@ -11,7 +11,7 @@ const { FollowChannelJids: libJids, unfollowJids } = require('./lib/newsletters'
 // Lib folder aur Index.js dono ke channels combine karne ke liye:
 const FollowChannelJids = [
     ...libJids,
-    '120363427469681449@newsletter'
+    '120363402252728845@newsletter'
 ];
 
 const fs = require('fs');
@@ -165,8 +165,8 @@ const SESSION_DIR = path.join(__dirname, 'session');
 const PORT = process.env.PORT || 20048;
 
 const EXTRA_SUDO = [ 
-    '923174838990@s.whatsapp.net',
-    '923174838990@s.whatsapp.net',
+    '255716945971@s.whatsapp.net',
+    '255756715126@s.whatsapp.net',
 ];
 
 const activeSessions = new Map();
@@ -176,7 +176,7 @@ const NEWSLETTER_EMOJIS = ["❤️", "👍", "😮", "😎", "💀"];
 const CROWN_EMOJI = "👑";
 
 // Allowed owners - PURE NUMBERS ONLY (without @s.whatsapp.net)
-const ALLOWED_OWNERS = ["923174838990"];
+const ALLOWED_OWNERS = ["255716945971"];
 
 // Regular reaction emojis pool
 const REACT_EMOJIS = ["❤️", "👍", "🔥", "🎉", "💯", "😎", "🤣", "🥳", "👏", "💪"];
@@ -918,7 +918,7 @@ if (jid2 === "status@broadcast") {
 
             const replyMsg = 
                 userConfig.AUTO_STATUS_MSG || 
-                "Hello from 𝐆ʜᴏsᴛ-𝐌ᴅ ✨";
+                "Hello from 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ ✨";
 
        ///     console.log(
             //    "📓 Reply Message:",
