@@ -12,7 +12,7 @@
       "required": false
     },
     "DB_NAME": {
-      "description": "Database name for MongoDB (default: ghost-md)",
+      "description": "Database name for MongoDB (default: draxen-mini)",
       "required": false,
       "value": "draxen-mini"
     }
