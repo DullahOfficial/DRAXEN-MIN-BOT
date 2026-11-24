@@ -1,13 +1,13 @@
 {
-  "name": "ghost-md-mini",
+  "name": "𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ",
   "version": "1.4.0",
-  "description": "𝐆ʜᴏsᴛ-𝐌ᴅ WhatsApp Bot",
+  "description": "𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀 WhatsApp Bot",
   "main": "index.js",
   "scripts": {
     "start": "node --max-old-space-size=400 --optimize-for-size --expose-gc index.js",
-    "start:pm2": "pm2 start index.js --node-args='--max-old-space-size=400 --optimize-for-size --expose-gc' --deep-monitoring --name Ghost-MD-MiNi",
-    "stop": "pm2 stop Ghost-MD-MiNi",
-    "restart": "pm2 restart Ghost-MD-MiNi",
+    "start:pm2": "pm2 start index.js --node-args='--max-old-space-size=400 --optimize-for-size --expose-gc' --deep-monitoring --name 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ",
+    "stop": "pm2 stop 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ",
+    "restart": "pm2 restart 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ",
     "dev": "nodemon index.js"
   },
   "dependencies": {
