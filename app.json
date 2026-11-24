@@ -1,8 +1,8 @@
 {
-  "name": "Ghost-MD-MiNi",
-  "description": "Javascript WhatsApp bot 𝐆ʜᴏsᴛ-𝐌ᴅ",
+  "name": "𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀",
+  "description": "Javascript WhatsApp bot 𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀",
   "logo": "https://files.catbox.moe/0eylom.jpg",
-  "keywords": ["GHOST-BOT", "GHOST-MD"],
+  "keywords": ["𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ💀", "𝐃ʀᴀxᴇɴ-𝐌ɪɴɪ"],
   "success_url": "/",
   "stack": "container",
   
@@ -14,7 +14,7 @@
     "DB_NAME": {
       "description": "Database name for MongoDB (default: ghost-md)",
       "required": false,
-      "value": "ghost-md"
+      "value": "draxen-mini"
     }
   },
 
