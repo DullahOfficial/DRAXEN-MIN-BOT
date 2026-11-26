@@ -3,10 +3,10 @@ require('dotenv').config();
 
 const config = {
     // MongoDB Configuration (only this is from process.env)
-    MONGODB_URL: process.env.DATABASE_URL || process.env.MONGODB_URL || 'mongodb+srv://jawadmd:irfanmd@cluster0.cqcxhti.mongodb.net/?appName=Cluster0',
+    MONGODB_URL: process.env.DATABASE_URL || process.env.MONGODB_URL || 'mongodb+srv://dullahxmd:dazdiiiiii7@cluster0.gkykmqo.mongodb.net/?appName=Cluster0',
     
     // Fixed Database Name
-    DB_NAME: process.env.DB_NAME || 'ghost-md',
+    DB_NAME: process.env.DB_NAME || 'draxen-mini',
     
     // Collections Configuration
     COLLECTIONS: {
