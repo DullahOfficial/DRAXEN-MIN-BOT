@@ -7,7 +7,7 @@ const { toPTT } = require('../../utils/converter');
 const { resolveQuoted } = require('../../utils/quotedMedia');
 const ffmpegPath = require('../../utils/ffmpegPath');
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 
 const TEMP_DIR = path.join(os.tmpdir(), 'falcon-xd-audio');
 if (!fs.existsSync(TEMP_DIR)) fs.mkdirSync(TEMP_DIR, { recursive: true });
