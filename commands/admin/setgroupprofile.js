@@ -5,7 +5,7 @@
 const { downloadMediaMessage } = require('@whiskeysockets/baileys');
 
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 module.exports = {
     name: 'setgroupprofile',
     aliases: ['sgp', 'setgrouppp', 'setgrouppic'],
