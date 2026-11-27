@@ -58,7 +58,7 @@ async function generateTigerVideo(text) {
 }
 
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 module.exports = {
   name: 'tigervideo',
   aliases: ['tigerlogo', 'tigertext', 'tigervid', 'tigeranimation'],
@@ -74,7 +74,7 @@ module.exports = {
     try {
       const text = args.join(' ').trim();
       if (!text) {
-        return await sock.sendMessage(jid, { text: stylishMessage('Digital Tiger Logo Video', [{ label: 'Usage', value: `${prefix}tigervideo <text> — Maximum: 30 characters — Examples: ${prefix}tigervideo FALCON XD | ${prefix}tigervideo TIGER KING` }], XD_FOOTER) }, { quoted: msg });
+        return await sock.sendMessage(jid, { text: stylishMessage('Digital Tiger Logo Video', [{ label: 'Usage', value: `${prefix}tigervideo <text> — Maximum: 30 characters — Examples: ${prefix}tigervideo 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 | ${prefix}tigervideo TIGER KING` }], XD_FOOTER) }, { quoted: msg });
       }
       if (text.length > 30) {
         return await sock.sendMessage(jid, { text: stylishMessage('Digital Tiger Logo Video', [{ label: 'Error', value: 'Text is too long! Please use maximum 30 characters.' }], XD_FOOTER) }, { quoted: msg });
