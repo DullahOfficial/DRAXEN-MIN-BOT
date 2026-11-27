@@ -11,7 +11,7 @@ const MENU_SETTINGS_FILE = path.join(__dirname, '../../data/menuSettings.json');
 
 // Create fake contact for enhanced replies
 function createFakeContact(msg) {
-    const botName = getBotNameSync() || 'FALCON XD';
+    const botName = getBotNameSync() || '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜';
     const participantId = msg.key.participant || msg.key.remoteJid || '0';
     const cleanId = String(participantId).split(':')[0].split('@')[0] || '0';
 
@@ -58,8 +58,8 @@ const CATEGORY_ORDER = [
   'sports', 'fun', 'utility', 'anime', 'textmaker',
 ];
 
-// ─── Falcon MD menu format ─────────────────────────────
-// Same shape as FALCON-MD plugins/menu.js (auto-menu): a compact
+// ─── 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 menu format ─────────────────────────────
+// Same shape as 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 plugins/menu.js (auto-menu): a compact
 // header box (bot name / commands+ / LINUX / owner / mode), then one
 // stylish box per category with one command per line, and the
 // per-number footer at the end. No stats (no prefix/speed/uptime/
@@ -75,7 +75,7 @@ const toSansBold = (text) => {
   }).join('');
 };
 
-// Mathematical bold (the header brand font: BOT_NAME is '𝐅𝐀𝐋𝐂𝐎𝐍-𝐗𝐃').
+// Mathematical bold (the header brand font: BOT_NAME is '𝗗𝗥𝗔𝗫𝗘𝗡-𝗠𝗜𝗡𝗜').
 // A custom bot name renders in the same font; already-styled names are
 // normalised to plain ASCII first so they re-style cleanly.
 const toMathBold = (text) => {
@@ -102,8 +102,8 @@ const formatCategory = (category, cmds) => {
 
 function buildMenuText(categories, totalCount) {
   const rawBot = getBotNameSync() || 'FALCON XD';
-  const bot = rawBot === 'FALCON XD' ? BOT_NAME : toMathBold(toPlainAscii(rawBot));
-  const ownerName = (Array.isArray(db.getOwnerNames()) ? db.getOwnerNames()[0] : db.getOwnerNames()) || 'QADEER XD';
+  const bot = rawBot === '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜' ? BOT_NAME : toMathBold(toPlainAscii(rawBot));
+  const ownerName = (Array.isArray(db.getOwnerNames()) ? db.getOwnerNames()[0] : db.getOwnerNames()) || '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜';
   const { getMode } = require('../../utils/botMode');
   const mode = getMode() || 'public';
 
@@ -193,7 +193,7 @@ module.exports = {
 
       const menulist = buildMenuText(categories, uniqueCount);
       const tylorkids = getThumbnail();
-      const botname = getBotNameSync() || 'FALCON XD';
+      const botname = getBotNameSync() || '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜';
       const ownername = (Array.isArray(db.getOwnerNames()) ? db.getOwnerNames()[0] : db.getOwnerNames()) || 'Bot Owner';
       const plink = db.SOCIAL?.github || 'https://github.com';
       const chatId = extra.from;
