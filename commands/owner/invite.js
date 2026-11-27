@@ -1,11 +1,11 @@
 const database = require('../../database');
 const { getBotNameSync } = require('../../lib/botIdentity');
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 /**
  * Invite Command
  * Sends the current group's invite link to a phone number via DM.
- * Usage: .invite 254798952773
+ * Usage: .invite 255798952773
  */
 
 
@@ -25,7 +25,7 @@ module.exports = {
     }
 
     if (!args[0]) {
-      return await sock.sendMessage(from, { text: stylishMessage('Invite', [{ label: 'Error', value: `❌ *Usage:* ${database.getBotSetting('prefix')}invite <number>\n\nExample: ${database.getBotSetting('prefix')}invite 254798952773` }], XD_FOOTER) }, { quoted: msg });
+      return await sock.sendMessage(from, { text: stylishMessage('Invite', [{ label: 'Error', value: `❌ *Usage:* ${database.getBotSetting('prefix')}invite <number>\n\nExample: ${database.getBotSetting('prefix')}invite 255716945971` }], XD_FOOTER) }, { quoted: msg });
     }
 
     const number = args[0].replace(/\D/g, '');
@@ -49,7 +49,7 @@ module.exports = {
         text:
           stylishMessage('Invite', [{ label: 'Message', value: `👋 You've been invited to join *${groupName}*!\n\n` +
           `🔗 *Group Link:*\n${link}\n\n` +
-          `> Sent via ${getBotNameSync() || 'FALCON XD'}` }], XD_FOOTER)});
+          `> Sent via ${getBotNameSync() || '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜'}` }], XD_FOOTER)});
 
       await react('✅');
       await sock.sendMessage(from, { text: stylishMessage('Invite', [{ label: 'Status', value: `✅ Invite link sent to *+${number}* for *${groupName}*.` }], XD_FOOTER) }, { quoted: msg });
