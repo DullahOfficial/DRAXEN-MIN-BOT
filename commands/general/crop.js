@@ -76,7 +76,7 @@ module.exports = {
       if (!mediaInfo) {
         return sock.sendMessage(extra.from, { text: stylishMessage('Crop', [
           { label: 'Usage', value: 'Reply to a sticker, image, or video that you want to crop.' },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
       }
 
       const { type, media } = mediaInfo;
@@ -85,7 +85,7 @@ module.exports = {
       if (!mediaMessage) {
         return sock.sendMessage(extra.from, { text: stylishMessage('Crop', [
           { label: 'Usage', value: 'Please reply to an image/video/sticker with .crop, or send an image/video/sticker with .crop as the caption.' },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
       }
 
       // Download media
@@ -99,14 +99,14 @@ module.exports = {
       if (!mediaBuffer) {
         return sock.sendMessage(extra.from, { text: stylishMessage('Error', [
           { label: 'Message', value: 'Failed to download media. Please try again.' },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
       }
 
       // Check file size
       if (mediaBuffer.length > MAX_FILE_SIZE) {
         return sock.sendMessage(extra.from, { text: stylishMessage('Error', [
           { label: 'Message', value: `File too large: ${(mediaBuffer.length / 1024 / 1024).toFixed(2)}MB (max: ${MAX_FILE_SIZE / 1024 / 1024}MB)` },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
       }
 
       // Write media to temp file
@@ -182,7 +182,7 @@ module.exports = {
       // Create metadata
       const json = {
         'sticker-pack-id': crypto.randomBytes(32).toString('hex'),
-        'sticker-pack-name': database.getBotSetting('packname') || 'FALCON XD',
+        'sticker-pack-name': database.getBotSetting('packname') || 'draxen mini',
         'emojis': ['✂️']
       };
 
@@ -207,7 +207,7 @@ module.exports = {
       console.error('Crop command error:', error);
       await sock.sendMessage(extra.from, { text: stylishMessage('Error', [
         { label: 'Message', value: 'Failed to crop sticker! Try with an image or video.' },
-      ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+      ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
     } finally {
       // Always cleanup temp files
       tempFiles.forEach(file => deleteTempFile(file));
