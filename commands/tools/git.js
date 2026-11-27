@@ -11,11 +11,11 @@ const path = require('path');
 const axios = require('axios');
 const { sendButtons } = require('gifted-btns');
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 const database = require('../../database');
 
-const GITHUB_USER = 'QadeerXTech';
-const GITHUB_REPO = 'FALCON-XD';
+const GITHUB_USER = 'abdallahsalimjuma';
+const GITHUB_REPO = 'DRAXEN-MINI-BOT';
 const SITE_URL = 'https://www.falconmd.cyou';
 const API_URL = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}`;
 const REQUEST_TIMEOUT_MS = 10_000;
@@ -100,14 +100,14 @@ module.exports = {
         const chatId = getQuotedChatId(message, context?.chat);
         if (!chatId) throw new Error('Could not determine the chat for the GitHub command.');
 
-        const botName = getSetting('botName', 'FALCON XD');
+        const botName = getSetting('botName', '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜');
 
         let branch = 'main';
         let text;
 
         try {
             const response = await axios.get(API_URL, {
-                headers: { 'User-Agent': 'FALCON-XD-GitHub-Command' },
+                headers: { 'User-Agent': 'DRAXEN-MINI-BOT-GitHub-Command' },
                 timeout: REQUEST_TIMEOUT_MS,
             });
             const repo = response.data || {};
