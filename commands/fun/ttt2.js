@@ -154,7 +154,7 @@ async function sendCard(sock, msg, chatId, html, fallbackText) {
         console.error('[ttt2] card unavailable:', error.message);
         await sock.sendMessage(chatId, { text: stylishMessage('Tic-Tac-Toe 2', [
             { label: 'Info', value: fallbackText },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg }).catch(() => {});
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg }).catch(() => {});
     }
 }
 
@@ -288,7 +288,7 @@ module.exports = {
             console.error('Error in ttt2 command:', error);
             await sock.sendMessage(chatId, { text: stylishMessage('Error', [
                 { label: 'Message', value: 'Error starting game. Please try again.' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
         }
     },
 };
