@@ -29,7 +29,7 @@ module.exports = {
         for (const group of groups) {
           try {
             await sock.sendMessage(group.id, {
-              text: stylishMessage('Broadcast', [{ label: 'Message', value: `\n${message}\n\n> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*` }], XD_FOOTER)});
+              text: stylishMessage('Broadcast', [{ label: 'Message', value: `\n${message}\n\n> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*` }], XD_FOOTER)});
             success++;
           } catch (e) {
             failed++;
