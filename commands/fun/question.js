@@ -18,7 +18,7 @@ module.exports = {
       if (data.response_code !== 0 || !data.results?.length) {
         return sock.sendMessage(extra.from, { text: stylishMessage('Error', [
         { label: 'Message', value: 'Could not fetch a question. Try again.' },
-      ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+      ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
       }
 
       const q = data.results[0];
@@ -47,11 +47,11 @@ module.exports = {
         { label: 'Question', value: question },
         { label: 'Options', value: optionList },
         { label: 'Answer', value: `||✅ Answer: ${correctLabel} ${correct}||` },
-      ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+      ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
     } catch (e) {
       await sock.sendMessage(extra.from, { text: stylishMessage('Error', [
           { label: 'Message', value: e.message },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
     }
   }
 };
