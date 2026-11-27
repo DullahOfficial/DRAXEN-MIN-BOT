@@ -16,8 +16,8 @@ const {
 const { stylishMessage } = require('../../lib/stylish');
 const database = require('../../database');
 
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
-const FOOTER = '⚡ *Engineered by FALCON XD*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
+const FOOTER = '⚡ *Engineered by 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 const ALL_TYPES = [...database.AUTO_DOWNLOAD_STATUS_TYPES];
 const DEFAULT_CONFIG = () => ({
   ...database.AUTO_DOWNLOAD_STATUS_DEFAULTS,
