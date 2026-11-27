@@ -82,7 +82,7 @@ module.exports = {
                 { label: 'Auto React', value: `${database.getBotSetting('autoReact') ? '✅' : '❌'} (${database.getBotSetting('autoReactMode') || 'bot'})` },
                 { label: 'Auto Sticker', value: database.getBotSetting('autoSticker') ? '✅' : '❌' },
                 { label: 'Auto Download', value: autoDownloadStatus.enabled ? `✅ (${autoDownloadStatus.mode})` : '❌' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*');
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*');
 
             await sock.sendMessage(chatId, { text }, { quoted: msg });
 
@@ -90,7 +90,7 @@ module.exports = {
             console.error('[botstatus] error:', error);
             await sock.sendMessage(chatId, { text: stylishMessage('Error', [
                 { label: 'Message', value: error.message },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
         }
     }
 };
