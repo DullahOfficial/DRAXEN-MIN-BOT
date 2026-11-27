@@ -1,17 +1,17 @@
 /**
  * Add Command
  * Add a member to the group by phone number
- * Usage: .add 254798570132
+ * Usage: .add 255756715126
  */
 
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 module.exports = {
   name: 'add',
   aliases: [],
   category: 'admin',
   description: 'Add a member to the group by phone number',
-  usage: '.add <number>  e.g. .add 254798570132',
+  usage: '.add <number>  e.g. .add 255756715126',
   groupOnly: true,
   adminOnly: true,
   botAdminNeeded: true,
@@ -25,7 +25,7 @@ module.exports = {
       const raw = args[0].replace(/[^0-9]/g, '');
 
       if (!raw || raw.length < 7) {
-        return await sock.sendMessage(extra.from, { text: stylishMessage('Add Member', [{ label: 'Error', value: 'Invalid phone number. Example: .add 923001234567' }], XD_FOOTER) }, { quoted: msg });
+        return await sock.sendMessage(extra.from, { text: stylishMessage('Add Member', [{ label: 'Error', value: 'Invalid phone number. Example: .add 255716945971' }], XD_FOOTER) }, { quoted: msg });
       }
 
       const jid = `${raw}@s.whatsapp.net`;
