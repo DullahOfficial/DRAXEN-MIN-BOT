@@ -12,7 +12,7 @@ module.exports = {
       if (!extra.isOwner) {
         return sock.sendMessage(extra.from, { text: stylishMessage('Error', [
           { label: 'Message', value: 'This command is only available for the owner!' },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
       }
 
       await extra.react('⏳');
@@ -22,7 +22,7 @@ module.exports = {
         await extra.react('❌');
         return sock.sendMessage(extra.from, { text: stylishMessage('Error', [
           { label: 'Message', value: 'Could not determine bot JID.' },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
       }
 
       await sock.removeProfilePicture(botJid);
@@ -31,14 +31,14 @@ module.exports = {
       await sock.sendMessage(extra.from, {
         text: stylishMessage('Delete Profile Picture', [
           { label: 'Status', value: 'Successfully removed bot profile picture!' },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*'),
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*'),
       }, { quoted: msg });
     } catch (error) {
       console.error('Error in delpp command:', error);
       try { await extra.react('❌'); } catch (_) {}
       try { await sock.sendMessage(extra.from, { text: stylishMessage('Error', [
           { label: 'Message', value: `Failed to remove profile picture: ${error.message}` },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg }); } catch (_) {}
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg }); } catch (_) {}
     }
   },
 };
