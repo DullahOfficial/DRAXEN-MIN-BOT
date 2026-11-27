@@ -50,6 +50,6 @@ module.exports = {
             { label: 'Uptime', value: formatUptime(uptime) },
             { label: 'Running On', value: detectPlatform() },
             { label: 'Bot Memory', value: `${memUsed}MB / ${memTotal}MB` },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
     }
 };
