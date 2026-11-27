@@ -14,7 +14,7 @@ const path = require('path');
 const { execSync } = require('child_process');
 const database = require('../../database');
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 
 let ffmpegPath;
 try { ffmpegPath = require('ffmpeg-static'); } catch { ffmpegPath = 'ffmpeg'; }
@@ -22,7 +22,7 @@ try { ffmpegPath = require('ffmpeg-static'); } catch { ffmpegPath = 'ffmpeg'; }
 // Resolved per use, not at module load. loadCommands() requires this file
 // before SQLite is open, so a module-scope const would freeze the value and
 // .setpack author would never take effect until a restart.
-const stickerAuthor = () => database.getBotSetting('stickerAuthor') || database.getBotSetting('author') || getBotNameSync() || 'FALCON XD';
+const stickerAuthor = () => database.getBotSetting('stickerAuthor') || database.getBotSetting('author') || getBotNameSync() || '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜';
 
 async function injectExif(webpBuffer, packname, author) {
   const img = new webp.Image();
@@ -73,7 +73,7 @@ module.exports = [
   {
     name: 'take',
     aliases: ['steal'],
-    description: 'Retake/repack an image, short video, or sticker as a FALCON XD sticker.',
+    description: 'Retake/repack an image, short video, or sticker as a 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 sticker.',
     usage: '.take (reply to image/video/sticker)',
     category: 'general',
 
