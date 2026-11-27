@@ -15,7 +15,7 @@ const { getBotNameSync } = require('../../lib/botIdentity');
 const notes = require('../../utils/notes');
 const db = require('../../database');
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 
 const WA_MEDIA_TYPES = {
     imageMessage: 'image',
