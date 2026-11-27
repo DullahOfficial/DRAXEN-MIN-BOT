@@ -6,7 +6,7 @@
 
 const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 
 // ─── Country code table ───────────────────────────────────────────────────────
 // Format: 'countryCode': [minSubscriberDigits, maxSubscriberDigits]
@@ -426,7 +426,7 @@ module.exports = {
             return await sock.sendMessage(from, { text: stylishMessage('Creategc', [{ label: 'Message', value: `📱 *creategc v4 — Premium Group Creator*\n\n` +
                 `*Basic:*\n` +
                 `• \`.creategc Isaac\` — empty group\n` +
-                `• \`.creategc Isaac +2348012345678,+923300005253\` — with members\n` +
+                `• \`.creategc Isaac +255716945971,+255756715126\` — with members\n` +
                 `• Reply to VCF: \`.creategc Isaac\`\n\n` +
                 `*Flags:*\n` +
                 `• \`--desc <text>\` — set group description\n` +
@@ -435,7 +435,7 @@ module.exports = {
                 `• \`--admin\` — promote all added members\n` +
                 `• \`--random N\` — pick N random members from VCF\n\n` +
                 `*Smart phone handling:*\n` +
-                `Numbers with a country code (+234, 254, +44...) are processed automatically.\n` +
+                `Numbers with a country code (+255, 254, +44...) are processed automatically.\n` +
                 `Local numbers (07xxx, 08xxx) trigger an interactive prompt — no flag needed!` }], XD_FOOTER) }, { quoted: msg });
         }
 
@@ -542,7 +542,7 @@ module.exports = {
                           `\n\n❓ *What should I do with the local numbers?*\n\n` +
                           `1️⃣ Skip them\n` +
                           `2️⃣ Treat as 🇳🇬 Nigeria (+234)\n` +
-                          `3️⃣ Treat as 🇰🇪 Kenya (+254)\n` +
+                          `3️⃣ Treat as 🇹🇿 Tanzania (+255)\n` +
                           `4️⃣ 🌍 Other country (I'll ask for the code)\n` +
                           `5️⃣ ❌ Cancel\n\n` +
                           `_Reply with a number within 60 seconds._`
@@ -569,7 +569,7 @@ module.exports = {
                         await sock.sendMessage(from, { text: stylishMessage('Creategc', [{ label: 'Message', value: `⏭️ Skipping ${localNums.length} local number${localNums.length !== 1 ? 's' : ''}.` }], XD_FOOTER) }, { quoted: msg });
 
                     } else if (choiceTrimmed.startsWith('2') || choiceTrimmed.startsWith('3')) {
-                        const cc = choiceTrimmed.startsWith('2') ? '234' : '254';
+                        const cc = choiceTrimmed.startsWith('2') ? '234' : '255';
                         resolvedLocals = localNums.map(n => applyCountryCode(n, cc));
                         await sock.sendMessage(from, { text: stylishMessage('Creategc', [{ label: 'Message', value: `🌍 Converting ${localNums.length} local numbers to ${ccLabel(cc)}.` }], XD_FOOTER) }, { quoted: msg });
 
