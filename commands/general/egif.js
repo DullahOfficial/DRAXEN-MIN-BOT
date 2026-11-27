@@ -34,14 +34,14 @@ module.exports = {
         return sock.sendMessage(extra.from, { text: stylishMessage('Emoji GIF', [
           { label: 'Usage', value: '.egif <emoji>' },
           { label: 'Example', value: '.egif 😂' },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
       }
 
       const emojiMatch = q.match(/([\p{Emoji_Presentation}|\p{Extended_Pictographic}])/u);
       if (!emojiMatch) {
         return sock.sendMessage(extra.from, { text: stylishMessage('Error', [
           { label: 'Message', value: 'Please provide a valid emoji!' },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
       }
 
       const emoji = emojiMatch[0];
@@ -56,7 +56,7 @@ module.exports = {
       if (!response.data) {
         return sock.sendMessage(extra.from, { text: stylishMessage('Error', [
           { label: 'Message', value: 'Failed to fetch emoji GIF!' },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
       }
 
       // Write GIF to temp file
@@ -124,7 +124,7 @@ module.exports = {
       console.error('Egif command error:', error);
       await sock.sendMessage(extra.from, { text: stylishMessage('Error', [
         { label: 'Message', value: error.message },
-      ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+      ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
     } finally {
       tempFiles.forEach(file => deleteTempFile(file));
     }
