@@ -1,6 +1,6 @@
 const { downloadMediaMessage } = require('@whiskeysockets/baileys');
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 
 // ─── resolve quoted message ───────────────────────────────────────────────
 function resolveQuotedMsg(msg) {
@@ -50,7 +50,7 @@ module.exports = {
                     `*Reply* to any message to forward it to the given number.\n\n` +
                     `Examples:\n` +
                     `• .forward 923300005253\n` +
-                    `• .forward 923300005253 Hello check this out` }], XD_FOOTER) }, { quoted: msg });
+                    `• .forward 255756715126 Hello check this out` }], XD_FOOTER) }, { quoted: msg });
             }
 
             const targetJid = toJid(args[0]);
