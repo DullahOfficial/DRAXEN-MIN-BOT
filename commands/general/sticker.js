@@ -14,7 +14,7 @@ const webp = require('node-webpmux');
 const { getTempDir, deleteTempFile } = require('../../utils/tempManager');
 const database = require('../../database');
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 
 // Max file size: 50MB
 const MAX_FILE_SIZE = 50 * 1024 * 1024;
