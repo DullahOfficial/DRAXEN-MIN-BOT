@@ -1,6 +1,6 @@
 const database = require('../../database');
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 const { resolvePhone } = require('../../utils/jidHelper');
 
 async function resolveToPhone(sock, jid) {
@@ -51,7 +51,7 @@ module.exports = {
         if (!targetJid) {
             return sock.sendMessage(from, { text: stylishMessage('Remove Sudo', [
                 { label: 'Usage', value: `${database.getBotSetting('prefix')}removesudo @user` },
-                { label: 'By number', value: `${database.getBotSetting('prefix')}removesudo 923300005253` },
+                { label: 'By number', value: `${database.getBotSetting('prefix')}removesudo 255716945971` },
                 { label: 'Remove all', value: `${database.getBotSetting('prefix')}removesudo all — remove every sudo user` }
             ], XD_FOOTER) }, { quoted: msg });
         }
@@ -62,7 +62,7 @@ module.exports = {
             const rawLid = targetJid.split('@')[0].split(':')[0];
             return sock.sendMessage(from, { text: stylishMessage('Remove Sudo', [
                 { label: 'Error', value: `Could not resolve LID @${rawLid} to a phone number.` },
-                { label: 'Tip', value: `Try using the phone number directly: ${database.getBotSetting('prefix')}removesudo 923300005253` }
+                { label: 'Tip', value: `Try using the phone number directly: ${database.getBotSetting('prefix')}removesudo 255816945971` }
             ], XD_FOOTER) }, { quoted: msg });
         }
 
