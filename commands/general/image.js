@@ -63,7 +63,7 @@ module.exports = [
             if (!args.length) {
                 return sock.sendMessage(from, { text: stylishMessage('Image Search', [
                     { label: 'Usage', value: `.img zoo — search + send ${DEFAULT_LIMIT} images\n.img zoo 8 — search + send up to 8 images (max ${MAX_LIMIT})` },
-                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
             }
 
             let limit = DEFAULT_LIMIT;
@@ -78,13 +78,13 @@ module.exports = [
                 return sock.sendMessage(from, { text: stylishMessage('Image Search', [
                     { label: 'Usage', value: 'Provide a search term.' },
                     { label: 'Example', value: '.img zoo' },
-                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
             }
             if (query.length > 100) {
                 return sock.sendMessage(from, { text: stylishMessage('Error', [
                     { label: 'Message', value: 'Search term too long!' },
                     { label: 'Maximum', value: '100 characters' },
-                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
             }
 
             await react(sock, from, msg.key, '🖼️');
@@ -97,7 +97,7 @@ module.exports = [
                 await react(sock, from, msg.key, '❌');
                 return sock.sendMessage(from, { text: stylishMessage('Error', [
                     { label: 'Message', value: `Search failed: ${e.message}` },
-                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
             }
 
             const images = result.images.slice(0, limit);
@@ -129,7 +129,7 @@ module.exports = [
                 return await sock.sendMessage(from, {
                     text: stylishMessage('Error', [
                         { label: 'Message', value: 'Failed to download any images.' },
-                    ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*'),
+                    ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*'),
                 }, { quoted: msg });
             }
 
