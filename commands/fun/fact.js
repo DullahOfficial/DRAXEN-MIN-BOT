@@ -19,14 +19,14 @@ module.exports = {
 
       await sock.sendMessage(extra.from, { text: stylishMessage('Random Fact', [
         { label: 'Fact', value: data.result },
-      ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+      ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
 
       await extra.react('✅');
     } catch (e) {
       await extra.react('❌');
       await sock.sendMessage(extra.from, { text: stylishMessage('Error', [
         { label: 'Message', value: e.message },
-      ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+      ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
     }
   }
 };
