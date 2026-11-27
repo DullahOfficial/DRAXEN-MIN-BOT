@@ -7,7 +7,7 @@
 
 const { normalizeJidWithLid } = require('../../utils/jidHelper');
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 
 function phoneToJid(raw) {
   const digits = String(raw).replace(/[\s\-().+,]/g, '').replace(/^0+/, '');
@@ -32,7 +32,7 @@ module.exports = {
   aliases: ['unblockuser'],
   category: 'owner',
   description: 'Unblock one or more users (mention, reply, or phone number)',
-  usage: '.unblock @user | .unblock 254140480956 | reply to a user with .unblock',
+  usage: '.unblock @user | .unblock 255716945971 | reply to a user with .unblock',
   ownerOnly: true,
 
   async execute(sock, msg, args, extra) {
@@ -61,7 +61,7 @@ module.exports = {
       if (targets.size === 0) {
         return sock.sendMessage(extra.from, { text: stylishMessage('Unblock', [
           { label: 'Error', value: 'Please mention a user, reply to a user, or provide a phone number.' },
-          { label: 'Examples', value: '.unblock @user, .unblock 254140480956, or reply to a user with .unblock' }
+          { label: 'Examples', value: '.unblock @user, .unblock 255140480956, or reply to a user with .unblock' }
         ], XD_FOOTER) }, { quoted: msg });
       }
 
