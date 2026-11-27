@@ -1,7 +1,7 @@
 const database = require('../../database');
 const { getBotNameSync } = require('../../lib/botIdentity');
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 /**
  * Call Link — sock.createCallLink('audio' | 'video', event?)
  * Creates a WhatsApp call link on the connected account.
@@ -177,7 +177,7 @@ module.exports = {
                 const { sendButtons } = require('gifted-btns');
                 await sendButtons(sock, extra.from, {
                     text,
-                    footer: `> Powered by ${getBotNameSync() || 'FALCON XD'}`,
+                    footer: `> Powered by ${getBotNameSync() || '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜'}`,
                     buttons: [
                         {
                             name: 'cta_url',
