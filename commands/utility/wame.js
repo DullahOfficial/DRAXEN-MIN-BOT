@@ -276,7 +276,7 @@ module.exports = {
                 }
             }
 
-            // ── 3. Args fallback: .wame 923300005253 ─────────────────────────
+            // ── 3. Args fallback: .wame 255716945971 ─────────────────────────
             if (!rawNumber && args.length > 0) {
                 rawNumber = args.join('').replace(/\D/g, '');
                 source    = 'provided number';
@@ -287,7 +287,7 @@ module.exports = {
                 return sock.sendMessage(extra.from, { text: stylishMessage('🔗 WhatsApp Link', [
                     { label: 'Error', value: 'No phone number found.' },
                     { label: 'Usage', value: 'Reply to any message → .wame' },
-                    { label: 'Direct number', value: '.wame 923300005253' }
+                    { label: 'Direct number', value: '.wame 255756715126' }
                 ], XD_FOOTER) }, { quoted: msg });
             }
 
