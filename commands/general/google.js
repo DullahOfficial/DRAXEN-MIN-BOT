@@ -33,12 +33,12 @@ module.exports = [
             if (!query) return sock.sendMessage(extra.from, { text: stylishMessage('Google Search', [
                 { label: 'Usage', value: '.google <query>' },
                 { label: 'Example', value: '.google How to learn JavaScript' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
 
             await react(sock, msg, '🔍');
             await sock.sendMessage(extra.from, { text: stylishMessage('Google Search', [
                 { label: 'Status', value: 'Searching Google...' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
 
             try {
                 const data = await fetchJSON(`${BASE}${encodeURIComponent(query)}`);
@@ -47,7 +47,7 @@ module.exports = [
                     await react(sock, msg, '❌');
                     return sock.sendMessage(extra.from, { text: stylishMessage('Error', [
                 { label: 'Message', value: `No results found for \"${query}\"` },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
                 }
 
                 const results = data.results.slice(0, 5);
@@ -56,14 +56,14 @@ module.exports = [
                     fields.push({ label: `${i + 1}. ${r.title || 'No Title'}`, value: `${r.description || r.snippet || 'No description available.'}\n${r.url || r.link || 'N/A'}` });
                 });
 
-                await sock.sendMessage(extra.from, { text: stylishMessage('Google Search', fields, '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+                await sock.sendMessage(extra.from, { text: stylishMessage('Google Search', fields, '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
                 await react(sock, msg, '✅');
             } catch (err) {
                 console.error('[google]', err.message);
                 await react(sock, msg, '❌');
                 sock.sendMessage(extra.from, { text: stylishMessage('Error', [
                 { label: 'Message', value: 'Search failed. Please try again later.' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
             }
         },
     },
@@ -80,12 +80,12 @@ module.exports = [
             if (!query) return sock.sendMessage(extra.from, { text: stylishMessage('Google Images', [
                 { label: 'Usage', value: '.image <query>' },
                 { label: 'Example', value: '.image sunset over mountains' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
 
             await react(sock, msg, '🖼️');
             await sock.sendMessage(extra.from, { text: stylishMessage('Google Images', [
                 { label: 'Status', value: 'Searching Google Images...' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
 
             try {
                 const data = await fetchJSON(
@@ -96,7 +96,7 @@ module.exports = [
                     await react(sock, msg, '❌');
                     return sock.sendMessage(extra.from, { text: stylishMessage('Error', [
                 { label: 'Message', value: `No images found for \"${query}\"` },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
                 }
 
                 const images  = data.results.slice(0, 4);
@@ -127,7 +127,7 @@ module.exports = [
                     await react(sock, msg, '❌');
                     return sock.sendMessage(extra.from, { text: stylishMessage('Error', [
                 { label: 'Message', value: 'Could not load any images. Please try again.' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
                 }
 
                 await react(sock, msg, '✅');
@@ -136,7 +136,7 @@ module.exports = [
                 await react(sock, msg, '❌');
                 sock.sendMessage(extra.from, { text: stylishMessage('Error', [
                 { label: 'Message', value: 'Image search failed. Please try again later.' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
             }
         },
     },
@@ -153,7 +153,7 @@ module.exports = [
             if (!word) return sock.sendMessage(extra.from, { text: stylishMessage('Define', [
                 { label: 'Usage', value: '.define <word>' },
                 { label: 'Example', value: '.define photosynthesis' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
 
             await react(sock, msg, '📖');
 
@@ -167,7 +167,7 @@ module.exports = [
                     await react(sock, msg, '❌');
                     return sock.sendMessage(extra.from, { text: stylishMessage('Error', [
                 { label: 'Message', value: `No definition found for \"${word}\"` },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
                 }
 
                 const entry    = data[0];
@@ -185,14 +185,14 @@ module.exports = [
                     fields.push({ label: m.partOfSpeech || 'Meaning', value: value.trim() });
                 });
 
-                await sock.sendMessage(extra.from, { text: stylishMessage('Define', fields, '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+                await sock.sendMessage(extra.from, { text: stylishMessage('Define', fields, '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
                 await react(sock, msg, '✅');
             } catch (err) {
                 console.error('[define]', err.message);
                 await react(sock, msg, '❌');
                 sock.sendMessage(extra.from, { text: stylishMessage('Error', [
                 { label: 'Message', value: 'Definition lookup failed. Please try again later.' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
             }
         },
     },
@@ -209,12 +209,12 @@ module.exports = [
             if (!query) return sock.sendMessage(extra.from, { text: stylishMessage('Google News', [
                 { label: 'Usage', value: '.news <topic>' },
                 { label: 'Example', value: '.news Kenya elections' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
 
             await react(sock, msg, '📰');
             await sock.sendMessage(extra.from, { text: stylishMessage('Google News', [
                 { label: 'Status', value: 'Fetching latest news...' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
 
             try {
                 const data = await fetchJSON(
@@ -225,7 +225,7 @@ module.exports = [
                     await react(sock, msg, '❌');
                     return sock.sendMessage(extra.from, { text: stylishMessage('Error', [
                 { label: 'Message', value: `No news found for \"${query}\"` },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
                 }
 
                 const articles = data.results.slice(0, 5);
@@ -234,14 +234,14 @@ module.exports = [
                     fields.push({ label: `${i + 1}. ${a.title || 'No Title'}`, value: `${a.source || 'Unknown Source'}\n${a.date || a.published || 'N/A'}\n${a.url || a.link || 'N/A'}` });
                 });
 
-                await sock.sendMessage(extra.from, { text: stylishMessage('Google News', fields, '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+                await sock.sendMessage(extra.from, { text: stylishMessage('Google News', fields, '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
                 await react(sock, msg, '✅');
             } catch (err) {
                 console.error('[news]', err.message);
                 await react(sock, msg, '❌');
                 sock.sendMessage(extra.from, { text: stylishMessage('Error', [
                 { label: 'Message', value: 'News search failed. Please try again later.' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
             }
         },
     },
