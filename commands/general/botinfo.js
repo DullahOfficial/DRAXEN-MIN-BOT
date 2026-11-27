@@ -145,7 +145,7 @@ module.exports = {
             { label: 'Postgres', value: dbInfo.postgres },
             { label: 'Mongo', value: dbInfo.mongo },
             { label: 'Session', value: dbInfo.session },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*');
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*');
 
         await sock.sendMessage(chatId, { text }, { quoted: msg });
     }
