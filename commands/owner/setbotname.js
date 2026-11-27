@@ -1,5 +1,5 @@
 /**
- * Set Bot Name Command — PER-NUMBER (FALCON XD).
+ * Set Bot Name Command — PER-NUMBER (𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜).
  * Each number keeps its own bot name (bot_settings `botName_<digits>`),
  * so one number's .setbotname never changes another number's name.
  *   .setbotname <name>       — set THIS number's name
@@ -11,9 +11,9 @@
 const db = require('../../database');
 const { stylishMessage } = require('../../lib/stylish');
 const { getBotNameSync, resolveNumber, perNumberNameKey } = require('../../lib/botIdentity');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 
-const DEFAULT_BOT_NAME = 'FALCON XD';
+const DEFAULT_BOT_NAME = '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜';
 
 module.exports = {
   name: 'setbotname',
