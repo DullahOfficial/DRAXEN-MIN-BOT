@@ -34,7 +34,7 @@ module.exports = {
           const bombBox = game.array.find(v => v.emot === '💥');
           await sock.sendMessage(extra.from, { text: stylishMessage('Surrendered', [
             { label: 'Result', value: `You surrendered! The bomb was in box number ${bombBox.number}.` },
-          ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: game.msg });
+          ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: game.msg });
           clearTimeout(game.timeoutId);
           gameState.delete(sender);
           return;
@@ -65,7 +65,7 @@ module.exports = {
           await sock.sendMessage(extra.from, { text: stylishMessage('Bomb Exploded', [
             { label: 'Result', value: `You selected box number ${selectedBox.number} and... BOOM! Game Over! Points deducted.` },
             { label: 'Final Board', value: board.trim() },
-          ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: game.msg });
+          ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: game.msg });
           clearTimeout(game.timeoutId);
           gameState.delete(sender);
           return;
@@ -85,7 +85,7 @@ module.exports = {
             { label: 'Result', value: 'Congratulations! You successfully opened all safe boxes!' },
             { label: 'Final Board', value: board.trim() },
             { label: 'Points', value: 'Points added!' },
-          ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: game.msg });
+          ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: game.msg });
           clearTimeout(game.timeoutId);
           gameState.delete(sender);
           return;
@@ -101,7 +101,7 @@ module.exports = {
           { label: 'Board', value: board.trim() },
           { label: 'Timeout', value: `${((timeout / 1000) / 60)} minutes` },
           { label: 'Hint', value: 'Send a number 1-9 to open a box. Type suren to surrender.' },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: game.msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: game.msg });
         return;
       }
       
@@ -124,7 +124,7 @@ module.exports = {
           { label: 'Board', value: board.trim() },
           { label: 'Timeout', value: `${((timeout / 1000) / 60)} minutes` },
           { label: 'Hint', value: 'Send a number 1-9 to open a box. If you get the bomb, points will be deducted. Type suren to surrender.' },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*'),
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*'),
         contextInfo: {
           externalAdReply: {
             title: "Bomb Game",
@@ -145,7 +145,7 @@ module.exports = {
           sock.sendMessage(extra.from, {
             text: stylishMessage("Time's Up", [
               { label: 'Result', value: `The bomb was in box number ${bombBox.number}.` },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*'),
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*'),
           }, { quoted: game.msg });
           gameState.delete(sender);
         }
@@ -169,7 +169,7 @@ module.exports = {
       console.error('Error in bomb command:', error);
       return sock.sendMessage(extra.from, { text: stylishMessage('Error', [
         { label: 'Message', value: error.message || 'Unknown error occurred' },
-      ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+      ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
     }
   },
 };
