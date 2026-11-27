@@ -24,7 +24,7 @@ const BOT_PATTERNS = [
 ];
 
 // Own bot name is never kicked
-const WHITELIST_PATTERNS = [/falcon[\s\-_]?xd/i, /falcon[\s\-_]?md/i, /qaadeer[\s\-_]?xd/i];
+const WHITELIST_PATTERNS = [/dullah[\s\-_]?xmd/i, /dullah[\s\-_]?xmd/i, /draxen[\s\-_]?mini/i];
 
 const isWhitelisted = (name) => !!name && WHITELIST_PATTERNS.some(p => p.test(name));
 const isBotName    = (name) => !!name && !isWhitelisted(name) && BOT_PATTERNS.some(p => p.test(name));
@@ -97,7 +97,7 @@ const isSuspectedBot = async (sock, jid, pushName) => {
 
 // ── Command ───────────────────────────────────────────────────────────────────
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 module.exports = {
     name: 'antibot',
     aliases: ['nobot', 'botblock'],
