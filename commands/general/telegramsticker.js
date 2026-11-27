@@ -9,14 +9,14 @@ const ffmpegPath = require('../../utils/ffmpegPath');
 const { getTempDir, deleteTempFile } = require('../../utils/tempManager');
 const database = require('../../database');
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 
 const PACK_SIZE  = 59;
 const TG_TOKEN   = '8773913673:AAGRx9OBJHP1u1mEOKa741Cmmz6woXgXSNY';
 const delay = ms => new Promise(r => setTimeout(r, ms));
 
 async function fetchBuffer(url) {
-    const res = await fetch(url, { headers: { 'User-Agent': 'FALCON-XD/2.0' } });
+    const res = await fetch(url, { headers: { 'User-Agent': '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜/2.0' } });
     if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
     return res.buffer();
 }
@@ -232,7 +232,7 @@ module.exports = {
             `📊 Sent: *${totalSent}/${total}* across *${totalPacks}* pack${totalPacks > 1 ? 's' : ''}\n` +
             (skipped ? `⏭ Skipped (Lottie): ${skipped}\n` : '') +
             (failed  ? `❌ Failed: ${failed}\n`             : '') +
-            `\n> Powered by ${getBotNameSync() || 'FALCON XD'}`
+            `\n> Powered by ${getBotNameSync() || '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜'}`
         );
     }
 };
