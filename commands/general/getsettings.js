@@ -155,14 +155,14 @@ module.exports = {
             }
 
             await sock.sendMessage(chatId, {
-                text: stylishMessage('Current Bot Settings', fields, '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*'),
+                text: stylishMessage('Current Bot Settings', fields, '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*'),
             }, { quoted: msg });
 
         } catch (error) {
             console.error('getsettings error:', error);
             await sock.sendMessage(chatId, { text: stylishMessage('Error', [
                 { label: 'Message', value: error.message },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
         }
     }
 };
