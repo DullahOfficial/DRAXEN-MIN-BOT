@@ -41,14 +41,14 @@ module.exports = {
         return await sock.sendMessage(extra.from, { text: stylishMessage('Pies', [
           { label: 'Usage', value: '.pies <country>' },
           { label: 'Countries', value: VALID_COUNTRIES.join(', ') },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
       }
       
       if (!VALID_COUNTRIES.includes(country)) {
         return await sock.sendMessage(extra.from, { text: stylishMessage('Error', [
           { label: 'Message', value: `'Unsupported country: ' + country` },
           { label: 'Try One Of', value: VALID_COUNTRIES.join(', ') },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
       }
       
       // Fetch image from API
@@ -77,7 +77,7 @@ module.exports = {
       console.error('Error in pies command:', error);
       await sock.sendMessage(extra.from, { text: stylishMessage('Error', [
           { label: 'Message', value: 'Failed to fetch image: ' + error.message },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
     }
   }
 };
