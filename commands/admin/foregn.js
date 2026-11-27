@@ -6,7 +6,7 @@
  * ╚════════════════════════════════════════════════════════╝
  *
  * Usage:
- *   .antiforeign                   — scan group, list all non-254 numbers
+ *   .antiforeign                   — scan group, list all non-255 numbers
  *   .antiforeign <code>            — scan group, list all non-<code> numbers
  *   .antiforeign <code> on         — enable auto-kick on join
  *   .antiforeign <code> kick       — immediately kick all non-<code> members
@@ -63,7 +63,7 @@ async function getForeignParticipants(sock, participants, allowedCode, botJid) {
 }
 
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 module.exports = {
     name: 'antiforeign',
     aliases: ['foregn', 'foreignprotect', 'foreigners'],
@@ -110,7 +110,7 @@ module.exports = {
         // ── <code> must be digits only ────────────────────────────────────────
         const code = normaliseCode(first);
         if (!/^\d+$/.test(code)) {
-            return await sock.sendMessage(from, { text: stylishMessage('AntiForeign', [{ label: 'Error', value: 'Invalid country code.' }, { label: 'Usage', value: '.antiforeign 254 — scan only | .antiforeign 254 on — enable auto-kick | .antiforeign 254 kick — remove all non-254 now' }], XD_FOOTER) }, { quoted: msg });
+            return await sock.sendMessage(from, { text: stylishMessage('AntiForeign', [{ label: 'Error', value: 'Invalid country code.' }, { label: 'Usage', value: '.antiforeign 254 — scan only | .antiforeign 255 on — enable auto-kick | .antiforeign 255 kick — remove all non-254 now' }], XD_FOOTER) }, { quoted: msg });
         }
 
         // .antiforeign <code> on
