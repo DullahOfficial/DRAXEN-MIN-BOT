@@ -41,7 +41,7 @@ module.exports = {
         await sock.sendMessage(msg.key.remoteJid, {
           text: stylishMessage('Compliment', [
             { label: 'For You', value: randomCompliment },
-          ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*'),
+          ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*'),
           mentions: mentioned,
         }, { quoted: msg });
         
@@ -50,7 +50,7 @@ module.exports = {
         await sock.sendMessage(msg.key.remoteJid, {
           text: stylishMessage('Error', [
             { label: 'Message', value: error.message },
-          ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*'),
+          ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*'),
         }, { quoted: msg });
       }
     }
