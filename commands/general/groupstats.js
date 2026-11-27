@@ -19,7 +19,7 @@ module.exports = {
             if (!stats)
                 return sock.sendMessage(from, { text: stylishMessage('Group Stats', [
                 { label: 'Status', value: 'No activity recorded today.' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
 
             const { total, users } = stats;
 
@@ -37,7 +37,7 @@ module.exports = {
                     { label: 'Total Messages', value: String(total) },
                     { label: 'Top Active Members', value: topText },
                     { label: 'Tip', value: 'Type .myactivity to see your stats.' },
-                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*'),
+                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*'),
                 mentions: sortedUsers.map(u => u[0])
             }, { quoted: msg });
 
@@ -45,7 +45,7 @@ module.exports = {
             console.error('[groupstats cmd] error:', err);
             sock.sendMessage(from, { text: stylishMessage('Error', [
                 { label: 'Message', value: 'Error loading stats.' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
         }
     }
 };
