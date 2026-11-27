@@ -9,10 +9,10 @@ function getVideoFile(video) {
 }
 
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 module.exports = {
   name: 'videogen',
-  // `video` is already used by an existing FALCON XD command; keep that trigger intact.
+  // `video` is already used by an existing 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 command; keep that trigger intact.
   aliases: ['vgen'],
   category: 'aivideo',
   description: 'Fetch a short video from a keyword',
@@ -30,7 +30,7 @@ module.exports = {
 
     const apiKey = process.env.PEXELS_API_KEY?.trim();
     if (!apiKey) {
-      return await sock.sendMessage(jid, { text: stylishMessage('Video Generator', [{ label: 'Error', value: 'Video search is not configured. Add PEXELS_API_KEY to the FALCON XD environment before using this command.' }], XD_FOOTER) }, { quoted: msg });
+      return await sock.sendMessage(jid, { text: stylishMessage('Video Generator', [{ label: 'Error', value: 'Video search is not configured. Add PEXELS_API_KEY to the 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 environment before using this command.' }], XD_FOOTER) }, { quoted: msg });
     }
 
     try {
