@@ -19,7 +19,7 @@ module.exports = {
       { label: 'Dark & Gothic', value: list(['shadowlogo', 'smokelogo', 'bloodlogo']) },
       { label: 'Glow & Neon', value: list(['neonlogo', 'glowlogo', 'gradientlogo', 'matrixlogo', 'aqualogo']) },
       { label: 'How to Use', value: `Use ${prefix}<command> followed by your text.` },
-    ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*');
+    ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*');
 
     await sock.sendMessage(jid, { text }, { quoted: msg });
   },
