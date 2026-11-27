@@ -53,13 +53,13 @@ module.exports = {
       let link = (args && args.length > 0) ? args.join(' ').trim() : '';
 
       if (!link) {
-        return await sock.sendMessage(extra.from, { text: stylishMessage('Newsletter', [{ label: 'Error', value: '❌ Please provide a WhatsApp channel link!\n\nExample: .newsletter https://whatsapp.com/channel/0029VaAbCdEfGhIJkL' }], XD_FOOTER) }, { quoted: msg });
+        return await sock.sendMessage(extra.from, { text: stylishMessage('Newsletter', [{ label: 'Error', value: '❌ Please provide a WhatsApp channel link!\n\nExample: .newsletter https://whatsapp.com/channel/0029VbBFf4nEgGfS6bViYQ1O' }], XD_FOOTER) }, { quoted: msg });
       }
 
       const inviteCode = getChannelInviteCode(link);
 
       if (!inviteCode) {
-        return await sock.sendMessage(extra.from, { text: stylishMessage('Newsletter', [{ label: 'Error', value: '❌ Could not extract invite code from the link!\n\nPlease provide a valid WhatsApp channel link.\nExample: https://whatsapp.com/channel/0029VaAbCdEfGhIJkL\n\nOr just the invite code: .newsletter 0029VaAbCdEfGhIJkL' }], XD_FOOTER) }, { quoted: msg });
+        return await sock.sendMessage(extra.from, { text: stylishMessage('Newsletter', [{ label: 'Error', value: '❌ Could not extract invite code from the link!\n\nPlease provide a valid WhatsApp channel link.\nExample: https://whatsapp.com/channel/0029VbBFf4nEgGfS6bViYQ1O\n\nOr just the invite code: .newsletter 0029VaAbCdEfGhIJkL' }], XD_FOOTER) }, { quoted: msg });
       }
 
       link = inviteCode;
