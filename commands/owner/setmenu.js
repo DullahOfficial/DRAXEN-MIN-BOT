@@ -8,13 +8,13 @@
 
 const database = require('../../database');
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 
 const MENU_STYLES = {
   '1': 'Document with thumbnail ad reply',
   '2': 'Simple text reply',
   '3': 'Text with external ad reply',
-  '4': 'FALCON XD branded image menu',
+  '4': '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 branded image menu',
   '5': 'Interactive native flow message',
   '6': 'Payment request style',
 };
