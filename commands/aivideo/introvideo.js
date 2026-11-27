@@ -8,7 +8,7 @@ const EFFECT_URLS = [
 ];
 
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 module.exports = {
   name: 'introvideo',
   aliases: ['intro', 'logointro', 'introanimation', 'videointro'],
@@ -24,7 +24,7 @@ module.exports = {
     try {
       const text = args.join(' ').trim();
       if (!text) {
-        return await sock.sendMessage(jid, { text: stylishMessage('Logo Intro Video', [{ label: 'Usage', value: `${prefix}introvideo <text> — Maximum: 30 characters — Example: ${prefix}introvideo FALCON XD` }], XD_FOOTER) }, { quoted: msg });
+        return await sock.sendMessage(jid, { text: stylishMessage('Logo Intro Video', [{ label: 'Usage', value: `${prefix}introvideo <text> — Maximum: 30 characters — Example: ${prefix}introvideo 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜` }], XD_FOOTER) }, { quoted: msg });
       }
 
       if (text.length > 30) {
