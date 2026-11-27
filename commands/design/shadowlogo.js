@@ -4,7 +4,7 @@ const { stylishMessage } = require('../../lib/stylish');
 const database = require('../../database');
 
 function getBotName() {
-  return getBotNameSync() || 'FALCON XD';
+  return getBotNameSync() || '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜';
 }
 
 function getFooter() {
@@ -41,7 +41,7 @@ module.exports = {
   text: stylishMessage('Shadow Logo', [
     { label: 'Usage', value: 'shadowlogo <text>' },
     { label: 'Example', value: 'shadowlogo WOLF\nshadowlogo SHADOW\nshadowlogo DARK' },
-  ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*')
+  ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*')
         }, { quoted: m });
         return;
       }
@@ -54,7 +54,7 @@ module.exports = {
     { label: 'Message', value: 'Text too long!' },
     { label: 'Maximum', value: '12 characters' },
     { label: 'Your Text', value: `"${text}" (${text.length} chars)` },
-  ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*')
+  ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*')
         }, { quoted: m });
         return;
       }
@@ -77,7 +77,7 @@ module.exports = {
       await sock.sendMessage(jid, {
   text: stylishMessage('Error', [
     { label: 'Message', value: error.message },
-  ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*')
+  ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*')
         }, { quoted: m });
     }
   },
