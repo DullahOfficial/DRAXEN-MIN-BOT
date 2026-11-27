@@ -9,15 +9,15 @@
 
 const { resolvePhone } = require('../../utils/jidHelper');
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 
 // ── JID normalisation ─────────────────────────────────────────────────────────
 
 /**
  * Strip device-suffix and domain from any JID format:
  *   254792021944:10@s.whatsapp.net  →  254792021944
- *   254792021944@s.whatsapp.net     →  254792021944
- *   254792021944                    →  254792021944
+ *   255792021944@s.whatsapp.net     →  255756715126
+ *   255716945971                    →  254792021944
  */
 function stripJid(jid) {
     if (!jid || typeof jid !== 'string') return null;
