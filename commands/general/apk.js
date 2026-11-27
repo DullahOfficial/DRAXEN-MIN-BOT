@@ -24,7 +24,7 @@ module.exports = {
       if (!query || query.length < 2) {
         return sock.sendMessage(chatId, { text: stylishMessage('APK', [
           { label: 'Usage', value: '.apk <app name>' },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
       }
 
       const last = downloadRequests.get(chatId);
@@ -32,7 +32,7 @@ module.exports = {
         const wait = Math.ceil((COOLDOWN_MS - (Date.now() - last)) / 1000);
         return sock.sendMessage(chatId, { text: stylishMessage('APK', [
           { label: 'Status', value: `Wait ${wait}s` },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
       }
       downloadRequests.set(chatId, Date.now());
 
@@ -48,7 +48,7 @@ module.exports = {
       if (!app?.file?.path_alt) {
         return sock.sendMessage(chatId, { text: stylishMessage('Error', [
           { label: 'Message', value: 'App not found.' },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
       }
 
       const sizeMB = app.size ? (app.size / (1024 * 1024)).toFixed(1) : null;
@@ -61,7 +61,7 @@ module.exports = {
         if (len && parseInt(len) > 100 * 1024 * 1024) {
           return sock.sendMessage(chatId, { text: stylishMessage('Error', [
           { label: 'Message', value: `Too large (${sizeMB}MB, max 100MB)` },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
         }
       } catch {
         // proceed if size check fails
@@ -83,7 +83,7 @@ module.exports = {
       downloadRequests.delete(chatId);
       await sock.sendMessage(chatId, { text: stylishMessage('Error', [
         { label: 'Message', value: 'Download failed.' },
-      ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+      ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
       await sock.sendMessage(chatId, { react: { text: '❌', key: msg.key } });
     }
   }
