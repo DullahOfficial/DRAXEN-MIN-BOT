@@ -115,10 +115,10 @@ module.exports = {
                 ? 'That mention is a LID and the phone number is not cached yet. Try the number itself.'
                 : '';
             return sock.sendMessage(extra.from, { text: stylishMessage('WhatsApp Check', [
-                { label: 'Usage', value: '.checkwa 2348072642047\n.checkwa 234xxx, 254xxx\n.checkwa @user\n.checkwa (reply to a message)' },
+                { label: 'Usage', value: '.checkwa 255756715126\n.checkwa 255xxx, 255xxx\n.checkwa @user\n.checkwa (reply to a message)' },
                 { label: 'Note', value: `Use the full country code. Max ${MAX_NUMBERS} numbers.` },
                 ...(lidHint ? [{ label: 'LID', value: lidHint }] : []),
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
         }
 
         const limited = targets.slice(0, MAX_NUMBERS);
@@ -152,13 +152,13 @@ module.exports = {
             }
 
             if (extra.react) await extra.react('✅').catch(() => {});
-            await sock.sendMessage(extra.from, { text: stylishMessage('WhatsApp Check', fields, '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            await sock.sendMessage(extra.from, { text: stylishMessage('WhatsApp Check', fields, '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
         } catch (error) {
             console.error('[checkwa]', error.message);
             if (extra.react) await extra.react('❌').catch(() => {});
             await sock.sendMessage(extra.from, { text: stylishMessage('Error', [
                 { label: 'Message', value: `Check failed: ${error.message}` },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
         }
     },
 };
