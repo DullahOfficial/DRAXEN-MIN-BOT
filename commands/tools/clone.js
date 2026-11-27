@@ -1,5 +1,5 @@
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 const axios  = require('axios');
 const fs     = require('fs');
 const path   = require('path');
@@ -58,7 +58,7 @@ module.exports = {
         try {
             const { data: repoData } = await axios.get(
                 `https://api.github.com/repos/${owner}/${repo}`,
-                { headers: { 'User-Agent': 'FALCON-XD' }, timeout: 10000 }
+                { headers: { 'User-Agent': '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜' }, timeout: 10000 }
             );
             defaultBranch = repoData.default_branch || 'main';
             repoName      = repoData.name || repo;
