@@ -261,14 +261,14 @@ module.exports = {
             return sock.sendMessage(extra.from, { text: stylishMessage('LID Resolver', [
                 { label: 'Message', value: 'Provide a target to resolve.' },
                 { label: 'Usage', value: '.lid @user\n.lid 2348072642047\n.lid 233256100331525@lid\nreply + .lid' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
         }
 
         if (input.hint === 'arg-unknown') {
             return sock.sendMessage(extra.from, { text: stylishMessage('LID Resolver', [
                 { label: 'Message', value: `Could not parse: ${input.raw}` },
                 { label: 'Usage', value: '.lid @user\n.lid 2348072642047\n.lid 233256100331525@lid\nreply + .lid' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
         }
 
         try {
@@ -289,13 +289,13 @@ module.exports = {
             }
 
             if (extra.react) await extra.react(pair.pn || pair.lid ? '✅' : '⚠️').catch(() => {});
-            await sock.sendMessage(extra.from, { text: stylishMessage('LID Map', fields, '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            await sock.sendMessage(extra.from, { text: stylishMessage('LID Map', fields, '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
         } catch (error) {
             console.error('[lid]', error.message);
             if (extra.react) await extra.react('❌').catch(() => {});
             await sock.sendMessage(extra.from, { text: stylishMessage('Error', [
                 { label: 'Message', value: `LID lookup failed: ${error.message}` },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
         }
     },
 };
