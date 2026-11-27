@@ -69,7 +69,7 @@ function makeEphotoCmd(name, aliases, url, description) {
                     text: stylishMessage(description, [
                         { label: 'Usage', value: `${prefix}${name} <text>` },
                         { label: 'Example', value: `${prefix}${name} vin` },
-                    ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*'),
+                    ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*'),
                 }, { quoted: msg });
             }
             try {
@@ -83,7 +83,7 @@ function makeEphotoCmd(name, aliases, url, description) {
                 await sock.sendMessage(chatId, {
                     text: stylishMessage('Error', [
                         { label: 'Message', value: 'An error occurred while generating the effect.' },
-                    ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*'),
+                    ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*'),
                 }, { quoted: msg });
             }
         },
@@ -106,13 +106,13 @@ function makeApiCmd(name, aliases, buildUrl, description, waitMsg) {
                 text: stylishMessage(description, [
                     { label: 'Usage', value: `${prefix}${name} <text>` },
                     { label: 'Example', value: `${prefix}${name} vin` },
-                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*'),
+                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*'),
             }, { quoted: msg });
             try {
                 await sock.sendMessage(chatId, {
                     text: stylishMessage(description, [
                         { label: 'Status', value: waitMsg },
-                    ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*'),
+                    ], '> **𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*'),
                 }, { quoted: msg });
                 const apiUrl = buildUrl(encodeURIComponent(text));
                 await sock.sendMessage(chatId, {
@@ -124,7 +124,7 @@ function makeApiCmd(name, aliases, buildUrl, description, waitMsg) {
                 await sock.sendMessage(chatId, {
                     text: stylishMessage('Error', [
                         { label: 'Message', value: 'Error generating effect. Please try again later.' },
-                    ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*'),
+                    ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*'),
                 }, { quoted: msg });
             }
         },
