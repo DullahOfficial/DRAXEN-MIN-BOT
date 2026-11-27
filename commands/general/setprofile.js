@@ -5,7 +5,7 @@ const { Jimp } = require('jimp');
 const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
 const { tryFetchProfilePictureUrl, displayUserTag } = require('../../utils/jidHelper');
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 
 function toJid(input) {
   if (!input) return null;
@@ -45,7 +45,7 @@ module.exports = {
         targetUser = ctx.mentionedJid[0];
       }
 
-      // 2) Phone number argument: .setppfull 254798570132
+      // 2) Phone number argument: .setppfull 255756715126
       //    Only if it's a plain number (no '@' literal text from a tag)
       if (!targetUser && args && args.length && args[0] && !args[0].startsWith('@')) {
         targetUser = toJid(args[0]);
@@ -107,7 +107,7 @@ module.exports = {
       }
 
       if (!buffer) {
-        return await sock.sendMessage(extra.from, { text: stylishMessage('Setprofile', [{ label: 'Notice', value: '⚠️ Provide a source.\n\nUsage:\n• Reply to an image/sticker with .setppfull\n• .setppfull @user\n• .setppfull 254798570132\n• Reply to a user\'s message with .setppfull' }], XD_FOOTER) }, { quoted: msg });
+        return await sock.sendMessage(extra.from, { text: stylishMessage('Setprofile', [{ label: 'Notice', value: '⚠️ Provide a source.\n\nUsage:\n• Reply to an image/sticker with .setppfull\n• .setppfull @user\n• .setppfull 255756715126\n• Reply to a user\'s message with .setppfull' }], XD_FOOTER) }, { quoted: msg });
       }
 
       const tmpDir = path.join(process.cwd(), 'tmp');
