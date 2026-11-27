@@ -74,7 +74,7 @@ module.exports = {
         return sock.sendMessage(extra.from, { text: stylishMessage('Get Profile Picture', [
           { label: 'Message', value: 'Could not identify target user.' },
           { label: 'Usage', value: '.getpp 254798570132\n.getpp @user\nReply to a message with .getpp' },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
       }
 
       const from = extra.from || msg.key.remoteJid;
@@ -95,17 +95,17 @@ module.exports = {
         if (code === 404 || code === 500 || m.includes('not found') || m.includes('item-not-found')) {
           return sock.sendMessage(extra.from, { text: stylishMessage('Error', [
           { label: 'Message', value: `No profile picture set for @${tag}.` },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
         }
         return sock.sendMessage(extra.from, { text: stylishMessage('Error', [
           { label: 'Message', value: `Could not fetch profile picture for @${tag}.` },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
       }
 
       if (!result || !result.url) {
         return sock.sendMessage(extra.from, { text: stylishMessage('Error', [
           { label: 'Message', value: `No profile picture found for @${tag}.` },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
       }
 
       let buffer;
@@ -114,7 +114,7 @@ module.exports = {
       } catch (dlErr) {
         return sock.sendMessage(extra.from, { text: stylishMessage('Error', [
           { label: 'Message', value: `Failed to download profile picture for @${tag}. Try again later.` },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
       }
 
       await sock.sendMessage(from, {
@@ -126,7 +126,7 @@ module.exports = {
     } catch (error) {
       try { await sock.sendMessage(extra.from, { text: stylishMessage('Error', [
           { label: 'Message', value: 'Profile picture not found for this user.' },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg }); } catch (_) {}
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg }); } catch (_) {}
     }
   },
 };
