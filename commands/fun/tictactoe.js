@@ -100,7 +100,7 @@ module.exports = {
                     { label: 'Vs Bot', value: '.ttt bot — play against the bot' },
                     { label: 'Cancel', value: '.ttt cancel — cancel your waiting/active game' },
                     { label: 'How to Play', value: 'During a game: type 1-9 to move, or surrender to give up.' },
-                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
             }
 
             // Find any existing room this sender is in
@@ -113,22 +113,22 @@ module.exports = {
             if (sub === 'cancel') {
                 if (!existingRoom) return sock.sendMessage(from, { text: stylishMessage('Error', [
                     { label: 'Message', value: 'You are not in any game.' },
-                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
                 delete games[existingRoom.id];
                 return sock.sendMessage(from, { text: stylishMessage('Tic-Tac-Toe', [
                     { label: 'Status', value: 'Your tic-tac-toe game has been cancelled.' },
-                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
             }
 
             if (existingRoom && existingRoom.state === 'PLAYING') {
                 return sock.sendMessage(from, { text: stylishMessage('Error', [
                     { label: 'Message', value: 'You are still in a game. Type surrender to quit, or .ttt cancel.' },
-                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
             }
             if (existingRoom && existingRoom.state === 'WAITING') {
                 return sock.sendMessage(from, { text: stylishMessage('Tic-Tac-Toe', [
                     { label: 'Status', value: 'You already have a room waiting. Type .ttt cancel to drop it.' },
-                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
             }
 
             // ── play vs bot ───────────────────────────────────────────
@@ -149,7 +149,7 @@ module.exports = {
                         { label: 'Players', value: 'You: ❎  |  Bot: ⭕' },
                         { label: 'Turn', value: 'Your move first — type 1-9' },
                         { label: 'Hint', value: 'Type surrender to give up.' },
-                    ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*'),
+                    ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*'),
                     mentions: mentionsOf(sender),
                 }, { quoted: msg });
                 return;
@@ -179,7 +179,7 @@ module.exports = {
                         { label: 'O', value: playerLabel(waiting.game.playerO) },
                         { label: 'Turn', value: playerLabel(waiting.game.currentTurn) },
                         { label: 'Hint', value: 'Type 1-9 to play, surrender to give up.' },
-                    ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*'),
+                    ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*'),
                     mentions: mentionsOf(waiting.game.playerX, waiting.game.playerO),
                 });
                 return;
@@ -199,12 +199,12 @@ module.exports = {
             await sock.sendMessage(from, { text: stylishMessage('Waiting for Opponent', [
                 { label: 'Status', value: `Have someone type .ttt start${roomName ? ' ' + roomName : ''} to join.` },
                 { label: 'Hint', value: 'Or type .ttt cancel to drop the room.' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
         } catch (error) {
             console.error('Error in tictactoe command:', error);
             await sock.sendMessage(from, { text: stylishMessage('Error', [
                 { label: 'Message', value: 'Error starting game. Please try again.' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
         }
     },
 };
@@ -230,7 +230,7 @@ async function handleTicTacToeMove(sock, msg, extra) {
         if (sender !== room.game.currentTurn && !isSurrender) {
             await sock.sendMessage(from, { text: stylishMessage('Error', [
                 { label: 'Message', value: 'Not your turn!' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') });
             return true;
         }
 
@@ -239,7 +239,7 @@ async function handleTicTacToeMove(sock, msg, extra) {
             await sock.sendMessage(from, {
                 text: stylishMessage('Surrender', [
                     { label: 'Result', value: `${playerLabel(sender)} surrendered! ${playerLabel(winner)} wins!` },
-                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*'),
+                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*'),
                 mentions: mentionsOf(sender, winner),
             });
             delete games[room.id];
@@ -251,7 +251,7 @@ async function handleTicTacToeMove(sock, msg, extra) {
         if (!ok) {
             await sock.sendMessage(from, { text: stylishMessage('Error', [
                 { label: 'Message', value: 'Invalid move! That position is already taken.' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') });
             return true;
         }
 
@@ -300,7 +300,7 @@ async function sendBoard(sock, room) {
         { label: 'X', value: playerLabel(room.game.playerX) },
         { label: 'O', value: playerLabel(room.game.playerO) },
         ...(!winner && !isTie ? [{ label: 'Hint', value: 'Type 1-9 to move. Type surrender to give up.' }] : []),
-    ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*');
+    ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*');
 
     const mentions = mentionsOf(
         room.game.playerX,
