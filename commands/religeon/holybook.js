@@ -6,7 +6,7 @@
 
 const axios = require('axios');
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 
 // ── Helpers ────────────────────────────────────────────────────────────────
 
@@ -111,7 +111,7 @@ module.exports = [
       ], XD_FOOTER);
       try {
         await sock.sendMessage(from, {
-          image: { url: 'https://files.catbox.moe/ptpl5c.jpeg' },
+          image: { url: 'https://i.ibb.co/wNh63MtQ/c8b717c0caae.jpg' },
           caption
         }, { quoted: msg });
       } catch {
