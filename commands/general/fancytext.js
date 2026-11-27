@@ -129,7 +129,7 @@ module.exports = {
                 const hint = maxStyle > 0 ? ` Pick a number between 1 and ${maxStyle}.` : '';
                 return sock.sendMessage(extra.from, { text: stylishMessage('Error', [
                 { label: 'Message', value: `Style #${pick} not found.${hint}` },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
             }
 
             const clean = extractStyledText(targetLine);
@@ -146,7 +146,7 @@ module.exports = {
             { label: 'Usage', value: '.fancy <text>' },
             { label: 'Example', value: '.fancy Hello World' },
             { label: 'Tip', value: 'Or reply to any message with .fancy, then reply to the result with .fancy <number> to pick one style.' },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
 
         await extra.react('✨');
 
