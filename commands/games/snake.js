@@ -1,6 +1,6 @@
 /**
  * .snake — live Snake mini-app on the in-chat canvas (same channel as .tetris).
- * FALCON XD skinned: dark card, green neon. Start on first control tap; swipe the
+ * 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 skinned: dark card, green neon. Start on first control tap; swipe the
  * board or use the buttons / arrow keys. Session best score per card.
  */
 'use strict';
