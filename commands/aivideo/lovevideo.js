@@ -9,7 +9,7 @@ const EFFECT_URLS = [
 ];
 
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 module.exports = {
   name: 'lovevideo',
   aliases: ['lovecard', 'sweetlove', 'loveanimation', 'lovegreeting', 'romanticvideo'],
@@ -25,7 +25,7 @@ module.exports = {
     try {
       const text = args.join(' ').trim();
       if (!text) {
-        return await sock.sendMessage(jid, { text: stylishMessage('Love Video Card', [{ label: 'Usage', value: `${prefix}lovevideo <text> — Maximum: 50 characters — Example: ${prefix}lovevideo I love FALCON XD` }], XD_FOOTER) }, { quoted: msg });
+        return await sock.sendMessage(jid, { text: stylishMessage('Love Video Card', [{ label: 'Usage', value: `${prefix}lovevideo <text> — Maximum: 50 characters — Example: ${prefix}lovevideo I love 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜` }], XD_FOOTER) }, { quoted: msg });
       }
       if (text.length > 50) {
         return await sock.sendMessage(jid, { text: stylishMessage('Love Video Card', [{ label: 'Error', value: 'Text is too long! Please use maximum 50 characters.' }], XD_FOOTER) }, { quoted: msg });
