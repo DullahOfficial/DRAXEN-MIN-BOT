@@ -78,7 +78,7 @@ module.exports = {
                 { label: 'Usage', value: '.inviteinfo https://chat.whatsapp.com/XXXX' },
                 { label: 'Tip', value: 'Or reply to a message that contains the link.' },
                 { label: 'Note', value: 'Does not join the group.' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
         }
 
         try {
@@ -115,7 +115,7 @@ module.exports = {
 
             const mentions = [ownerJid, subjectOwner].filter(Boolean);
             await sock.sendMessage(extra.from, {
-                text: stylishMessage('Invite Info', fields, '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*'),
+                text: stylishMessage('Invite Info', fields, '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*'),
                 mentions,
             }, { quoted: msg });
 
@@ -126,7 +126,7 @@ module.exports = {
             const expired = /404|not-found|gone|invalid|item-not-found/i.test(error.message || '');
             await sock.sendMessage(extra.from, { text: stylishMessage('Error', [
                 { label: 'Message', value: expired ? 'That invite link is invalid or has been reset.' : `Could not read invite: ${error.message}` },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
         }
     },
 };
