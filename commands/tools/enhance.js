@@ -1,6 +1,6 @@
 const axios = require('axios');
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 
 module.exports = {
   name: 'enhance',
@@ -65,7 +65,7 @@ module.exports = {
         msg.key.remoteJid,
         {
           image: { url: data.result },
-          caption: '✨ *AI Enhanced Image*\n\n_Powered by Shizo AI_',
+          caption: '✨ *AI Enhanced Image*\n\n_Powered by draxen mini_',
         },
         { quoted: msg }
       );
