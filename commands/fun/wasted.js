@@ -21,7 +21,7 @@ module.exports = {
       return await sock.sendMessage(chatId, {
         text: stylishMessage('Wasted', [
           { label: 'Message', value: 'Please mention someone or reply to their message to waste them!' },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*'),
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*'),
       }, { quoted: msg });
     }
 
@@ -62,7 +62,7 @@ module.exports = {
       await sock.sendMessage(chatId, {
         text: stylishMessage('Error', [
           { label: 'Message', value: 'Failed to create wasted image. Try again later.' },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*'),
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*'),
       }, { quoted: msg });
     }
   }
