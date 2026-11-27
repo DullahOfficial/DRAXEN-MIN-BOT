@@ -6,7 +6,7 @@
 const database = require('../../database');
 const { getBotNameSync } = require('../../lib/botIdentity');
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 
 module.exports = {
   name: 'setnewsletter',
@@ -70,7 +70,7 @@ module.exports = {
           { label: 'Newsletter Name', value: getBotNameSync() },
           { label: 'Usage', value: '.setnewsletter <newsletter JID>' },
           { label: 'Tip', value: 'Or reply to a newsletter message with .setnewsletter' },
-          { label: 'Example', value: '.setnewsletter 120363161513685998@newsletter' }
+          { label: 'Example', value: '.setnewsletter 120363402252728845@newsletter' }
         ], XD_FOOTER) }, { quoted: msg });
       }
       
@@ -79,7 +79,7 @@ module.exports = {
         return sock.sendMessage(extra.from, { text: stylishMessage('Set Newsletter', [
         { label: 'Error', value: 'Invalid newsletter JID format!' },
         { label: 'Tip', value: 'Newsletter JID must end with @newsletter' },
-        { label: 'Example', value: '120363161513685998@newsletter' }
+        { label: 'Example', value: '120363402252728845@newsletter' }
       ], XD_FOOTER) }, { quoted: msg });
       }
       
