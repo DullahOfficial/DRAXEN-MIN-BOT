@@ -1,8 +1,8 @@
 /**
- * TEDDY-XMD-ULTRA Ultra Chatbot — fresh build.
+ * 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜-𝗧𝗜𝗧𝗔𝗡 Titan Chatbot — fresh build.
  * architecture (public-facing AI assistant for
- * groups + DMs) and adapted to the Teddy X Ultra runtime (CommonJS, Baileys,
- * SQLite-backed database, Teddy X api.js / helpers.js).
+ * groups + DMs) and adapted to the Draxen mini Titan runtime (CommonJS, Baileys,
+ * SQLite-backed database, DRAXEN api.js / helpers.js).
  *
  * Features carried over from W.O.L.F:
  *   • Multi-turn conversation memory (last 20 messages, 24h expiry)
@@ -12,7 +12,7 @@
  *     and wait for the follow-up (2-minute timeout)
  *   • Automatic fallback through the registered AI models in priority order
  *   • Full identity scrubbing (GPT / Claude / Gemini → bot name) so the bot
- *     always identifies as TEDDY-XMD-ULTRA (no leaked model/company names)
+ *     always identifies as 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜-𝗧𝗜𝗧𝗔𝗡
  *   • Multimodal image analysis (NVIDIA Nemotron VL) + image generation
  *     (NVIDIA FLUX with a free Pollinations fallback)
  *   • Per-group user filters (allow-only / block-user), group & DM whitelists,
@@ -20,7 +20,7 @@
  *
  * Config:  data/chatbot/chatbot_config_<botId>.json
  * History: data/chatbot/conversations/<botId>/<userId>.json
- * Profiles: persisted in the Teddy X SQLite database (chat_profiles table).
+ * Profiles: persisted in the SQLite database (chat_profiles table).
  */
 
 'use strict';
@@ -40,17 +40,17 @@ const {
 const { loadProfile, saveProfile, learnFromMessage, buildProfileContext, getPersonalizedGreeting } = require('../../database');
 const getjid = require('../owner/getjid');
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 const resolveJid = getjid.resolveJid || getjid;
 
-// ── Bot identity (Teddy X Ultra) ──────────────────────────────
+// ── Bot identity (Draxen mini bot) ──────────────────────────────
 const EMOTE = '🤖';
 function defaultBotName() {
-  return getBotNameSync() || 'FALCON XD';
+  return getBotNameSync() || '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜';
 }
 function defaultTechName() {
   const owner = (Array.isArray(database.getOwnerNames()) && database.getOwnerNames()[0]) || '';
-  return owner || 'QADEER XD';
+  return owner || '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜';
 }
 
 // ── Data directory paths ──────────────────────────────────────────────────
@@ -309,7 +309,7 @@ async function askOpenRouterVision(prompt, imageBuffer) {
             Authorization: 'Bearer ' + apiKey,
             'Content-Type': 'application/json',
             'HTTP-Referer': process.env.OPENROUTER_SITE_URL || 'https://replit.com',
-            'X-Title': process.env.OPENROUTER_APP_NAME || 'FALCON_XD',
+            'X-Title': process.env.OPENROUTER_APP_NAME || '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜',
           },
           timeout: 90000,
         }
@@ -544,7 +544,7 @@ async function executeMediaCommand(sock, msg, commandName, query, commandsMap) {
     };
 
     const silentSock = createSilentSock(sock, chatId, msg);
-    // Teddy X commands expect `execute(sock, msg, args, extra)`, where extra
+    // Draxen mini commands expect `execute(sock, msg, args, extra)`, where extra
     // carries from/sender/prefix. Provide a minimal but sufficient extra.
     await command.execute(silentSock, fakeMsg, args, {
       from: chatId,
@@ -1003,8 +1003,8 @@ function buildStatusCard(cfg, prefix, groupCount) {
           : cfg.mode === 'dms' ? 'DMs' : cfg.mode)
     : 'off';
   const modelLabel = String(cfg.preferredModel || 'nvidia-chat').toUpperCase();
-  const name = cfg.chatbotName || 'FALCON XD';
-  const tech = cfg.techName || 'FALCON_XD';
+  const name = cfg.chatbotName || '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜';
+  const tech = cfg.techName || '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜';
 
   return (
     '╭─⌈ ⚡ *' + name + ' Chatbot ⌋\n' +
@@ -1024,14 +1024,14 @@ function buildStatusCard(cfg, prefix, groupCount) {
 
 function buildHelpMenu(cfg, prefix) {
   const on = cfg.mode !== 'off' ? '🟢 ON' : '🔴 OFF';
-  const name = cfg.chatbotName || 'FALCON XD';
+  const name = cfg.chatbotName || '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜';
   return (
     '╭─⌈ ⚡ *' + name + ' CHATBOT* ⌋\n' +
     '│ ' + on + '\n' +
     '│ 🎯 Mode: ' + cfg.mode + '\n' +
     '│ 🤖 Model: ' + (cfg.preferredModel || 'nvidia-chat') + '\n' +
     '│ 🏷️ Name: ' + name + '\n' +
-    '│ 🏢 Tech: ' + (cfg.techName || 'FALCON_XD') + '\n' +
+    '│ 🏢 Tech: ' + (cfg.techName || '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜') + '\n' +
     '├─⊷ *' + prefix + 'chatbot on*\n│  └⊷ Enable everywhere\n' +
     '├─⊷ *' + prefix + 'chatbot off*\n│  └⊷ Disable chatbot\n' +
     '├─⊷ *' + prefix + 'chatbot groups*\n│  └⊷ Groups only\n' +
@@ -1191,7 +1191,7 @@ async function execute(sock, m, args, extra) {
       }
     }
 
-    statsText += `\n⚡ ${(database.getOwnerNames() && database.getOwnerNames()[0]) || 'FALCON XD'}`;
+    statsText += `\n⚡ ${(database.getOwnerNames() && database.getOwnerNames()[0]) || '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜'}`;
     return sock.sendMessage(jid, { text: stylishMessage('Chatbot', [{ label: 'Stats', value: statsText }], XD_FOOTER) }, { quoted: m });
   }
 
@@ -1230,7 +1230,7 @@ async function execute(sock, m, args, extra) {
       filterSection + `\n` +
       `🤖 *Models (${Object.keys(AI_MODELS).length}):*\n` +
       Object.entries(AI_MODELS).map(([k, v]) => `  ${v.icon} ${v.name} (\`${k}\`)`).join('\n') +
-      `\n\n⚡ ${(database.getOwnerNames() && database.getOwnerNames()[0]) || 'FALCON XD'}`;
+      `\n\n⚡ ${(database.getOwnerNames() && database.getOwnerNames()[0]) || '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜'}`;
     return sock.sendMessage(jid, { text: stylishMessage('Chatbot', [{ label: 'Settings', value: settingsText }], XD_FOOTER) }, { quoted: m });
   }
 
@@ -1337,7 +1337,7 @@ async function execute(sock, m, args, extra) {
   if (subCommand === 'adddm') {
     const number = (args[1] || '').replace(/[^0-9]/g, '');
     if (!number || number.length < 7) {
-      return sock.sendMessage(jid, { text: stylishMessage('Chatbot', [{ label: 'Error', value: 'Provide a valid number.' }, { label: 'Usage', value: `\`${prefix}chatbot adddm 2547xxxxxxxx\`` }], XD_FOOTER) }, { quoted: m });
+      return sock.sendMessage(jid, { text: stylishMessage('Chatbot', [{ label: 'Error', value: 'Provide a valid number.' }, { label: 'Usage', value: `\`${prefix}chatbot adddm 2557xxxxxxxx\`` }], XD_FOOTER) }, { quoted: m });
     }
     if (!cfg.allowedDMs) cfg.allowedDMs = [];
     const dmJid = `${number}@s.whatsapp.net`;
@@ -1356,7 +1356,7 @@ async function execute(sock, m, args, extra) {
   if (subCommand === 'removedm') {
     const number = (args[1] || '').replace(/[^0-9]/g, '');
     if (!number || number.length < 7) {
-      return sock.sendMessage(jid, { text: stylishMessage('Chatbot', [{ label: 'Error', value: 'Provide a valid number.' }, { label: 'Usage', value: `\`${prefix}chatbot removedm 2547xxxxxxxx\`` }], XD_FOOTER) }, { quoted: m });
+      return sock.sendMessage(jid, { text: stylishMessage('Chatbot', [{ label: 'Error', value: 'Provide a valid number.' }, { label: 'Usage', value: `\`${prefix}chatbot removedm 2557xxxxxxxx\`` }], XD_FOOTER) }, { quoted: m });
     }
     if (!cfg.allowedDMs) cfg.allowedDMs = [];
     const idx = cfg.allowedDMs.findIndex(dm => dm.split('@')[0].split(':')[0] === number);
@@ -1391,7 +1391,7 @@ async function execute(sock, m, args, extra) {
   if (subCommand === 'blockdm') {
     const number = (args[1] || '').replace(/[^0-9]/g, '');
     if (!number || number.length < 7) {
-      return sock.sendMessage(jid, { text: stylishMessage('Chatbot', [{ label: 'Error', value: 'Provide a valid number.' }, { label: 'Usage', value: `\`${prefix}chatbot blockdm 2547xxxxxxxx\`` }], XD_FOOTER) }, { quoted: m });
+      return sock.sendMessage(jid, { text: stylishMessage('Chatbot', [{ label: 'Error', value: 'Provide a valid number.' }, { label: 'Usage', value: `\`${prefix}chatbot blockdm 2557xxxxxxxx\`` }], XD_FOOTER) }, { quoted: m });
     }
     if (!cfg.blockedDMs) cfg.blockedDMs = [];
     const exists = cfg.blockedDMs.some(dm => dm.split('@')[0].split(':')[0] === number);
@@ -1406,7 +1406,7 @@ async function execute(sock, m, args, extra) {
   if (subCommand === 'unblockdm') {
     const number = (args[1] || '').replace(/[^0-9]/g, '');
     if (!number || number.length < 7) {
-      return sock.sendMessage(jid, { text: stylishMessage('Chatbot', [{ label: 'Error', value: 'Provide a valid number.' }, { label: 'Usage', value: `\`${prefix}chatbot unblockdm 2547xxxxxxxx\`` }], XD_FOOTER) }, { quoted: m });
+      return sock.sendMessage(jid, { text: stylishMessage('Chatbot', [{ label: 'Error', value: 'Provide a valid number.' }, { label: 'Usage', value: `\`${prefix}chatbot unblockdm 2557xxxxxxxx\`` }], XD_FOOTER) }, { quoted: m });
     }
     if (!cfg.blockedDMs) cfg.blockedDMs = [];
     const idx = cfg.blockedDMs.findIndex(dm => dm.split('@')[0].split(':')[0] === number);
@@ -1629,7 +1629,7 @@ async function handleAutoReply(sock, msg, { from, isGroup, commands }) {
 
 module.exports = {
   name: 'chatbot',
-  description: 'FALCON XD Ultra AI chatbot | intelligent replies, image/audio/video intents, per-user memory',
+  description: '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 Ultra AI chatbot | intelligent replies, image/audio/video intents, per-user memory',
   category: 'ai',
   aliases: ['aichat', 'ai-chat', 'teddy-xmd-ultra', 'teddyai'],
   usage: 'chatbot <on|off|groups|dms|both|model>',
