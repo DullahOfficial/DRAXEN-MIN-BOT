@@ -11,7 +11,7 @@ const { downloadMediaMessage } = require('@whiskeysockets/baileys');
 const ffmpegPath = require('../../utils/ffmpegPath');
 const { getTempDir, deleteTempFile } = require('../../utils/tempManager');
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 
 const MAX_DURATION = 60;   // seconds — WhatsApp PTV cap
 const SIZE         = 480;  // square edge in pixels
