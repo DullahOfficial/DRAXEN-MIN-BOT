@@ -1,13 +1,13 @@
 /**
  * Block Command — block one or more users
- * Accepts: .block @user, .block 254xxxxxxxxx, reply to a user, or any combo.
+ * Accepts: .block @user, .block 255xxxxxxxxx, reply to a user, or any combo.
  * Always normalises to "<digits>@s.whatsapp.net" before calling
  *   sock.updateBlockStatus(jid, 'block')
  */
 
 const { normalizeJidWithLid } = require('../../utils/jidHelper');
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 
 function phoneToJid(raw) {
   const digits = String(raw).replace(/[\s\-().+,]/g, '').replace(/^0+/, '');
