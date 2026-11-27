@@ -2,7 +2,7 @@
  * .tetris — live Tetris canvas mini-app.
  *
  * Restored from peace-amani/norah (commands/games/tetris.js) — that file was
- * string-obfuscated; this is the fully decoded, de-obfuscated port to FALCON XD
+ * string-obfuscated; this is the fully decoded, de-obfuscated port to 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜
  * Ultra's command shape (CommonJS + execute(sock, msg, args, extra)).
  *
  * HOW IT WORKS: the bot ships a small self-contained HTML5 Tetris game
