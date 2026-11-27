@@ -22,7 +22,7 @@ module.exports = {
         return sock.sendMessage(extra.from, { text: stylishMessage('ATTP', [
           { label: 'Usage', value: `${extra.prefix || '.'}attp <text>` },
           { label: 'Example', value: `${extra.prefix || '.'}attp Hello World` },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
       }
       
       const text = args.join(' ');
@@ -30,7 +30,7 @@ module.exports = {
         return sock.sendMessage(extra.from, { text: stylishMessage('Error', [
           { label: 'Message', value: 'Text is too long!' },
           { label: 'Maximum', value: '50 characters' },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
       }
       
       try {
@@ -41,13 +41,13 @@ module.exports = {
         console.error('Error generating attp sticker:', error);
         await sock.sendMessage(extra.from, { text: stylishMessage('Error', [
           { label: 'Message', value: 'Failed to generate the sticker.' },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
       }
     } catch (error) {
       console.error('ATTP command error:', error);
       await sock.sendMessage(extra.from, { text: stylishMessage('Error', [
           { label: 'Message', value: 'An error occurred while creating animated sticker!' },
-        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*') }, { quoted: msg });
+        ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
     }
   }
 };
