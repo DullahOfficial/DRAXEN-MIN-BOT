@@ -41,7 +41,7 @@ module.exports = {
   text: stylishMessage('Phoenix Logo', [
     { label: 'Usage', value: 'phoenixlogo <text>' },
     { label: 'Example', value: 'phoenixlogo PHOENIX\nphoenixlogo REBIRTH\nphoenixlogo FIREBIRD' },
-  ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*')
+  ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*')
         }, { quoted: m });
         return;
       }
@@ -54,7 +54,7 @@ module.exports = {
     { label: 'Message', value: 'Text too long!' },
     { label: 'Maximum', value: '10 characters' },
     { label: 'Your Text', value: `"${text}" (${text.length} chars)` },
-  ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*')
+  ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*')
         }, { quoted: m });
         return;
       }
@@ -79,7 +79,7 @@ module.exports = {
   text: stylishMessage('Error', [
     { label: 'Message', value: error.message },
     { label: 'Tip', value: 'Please try again with shorter text' },
-  ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*')
+  ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*')
         }, { quoted: m });
     }
   },
