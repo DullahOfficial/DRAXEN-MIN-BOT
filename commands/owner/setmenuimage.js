@@ -12,7 +12,7 @@ const https = require('https');
 const http = require('http');
 const db = require('../../database');
 const { stylishMessage } = require('../../lib/stylish');
-const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝙁𝘼𝙇𝘾𝙊𝙉 𝙓𝘿*';
+const XD_FOOTER = '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*';
 
 function applyMenuStyle3() {
   try {
@@ -74,7 +74,7 @@ module.exports = {
       if (args[0] && args[0].toLowerCase() === 'reset') {
         db.clearMenuImageData();
         return sock.sendMessage(extra.from, { text: stylishMessage('Set Menu Image', [
-          { label: 'Status', value: 'Custom menu image removed. FALCON XD will use a bundled default image.' }
+          { label: 'Status', value: 'Custom menu image removed. 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 will use a bundled default image.' }
         ], XD_FOOTER) }, { quoted: msg });
       }
 
