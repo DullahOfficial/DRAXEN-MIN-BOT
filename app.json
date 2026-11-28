@@ -37,7 +37,7 @@
     "DB_NAME": {
       "description": "MongoDB database name for this bot.",
       "required": false,
-      "value": "draxen-mini"
+      "value": "draxenmini"
     },
     "SERVER_ID": {
       "description": "This server's id (server affinity). Defaults to the Heroku app name.",
