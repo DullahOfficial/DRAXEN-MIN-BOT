@@ -18,7 +18,7 @@ const MANAGED_KEYS = ['prefix', 'botName', 'timezone', 'menuStyle', 'fontStyle']
 
 const DEFAULTS = {
   prefix:    '.',
-  botName:   'FALCON XD',
+  botName:   '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜',
   timezone:  'Asia/Karachi',
   menuStyle: '4',
   fontStyle: 'normal',
