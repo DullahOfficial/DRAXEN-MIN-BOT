@@ -1,10 +1,10 @@
 /**
- * Console Theme Engine — dual-look console for FALCON XD.
+ * Console Theme Engine — dual-look console for 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜.
  *
- * 🌙 DARK  (night) = FALCON XD's current log style:
- *      blue bold `[ FALCON XD ]` prefix, magenta [ CMD ] lines, the big
+ * 🌙 DARK  (night) = 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜's current log style:
+ *      blue bold `[ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 ]` prefix, magenta [ CMD ] lines, the big
  *      one-box startup report. Byte-identical to the classic output.
- * ☀️ LIGHT (day)   = FALCON XD's exact log style:
+ * ☀️ LIGHT (day)   = 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜's exact log style:
  *      gray bold `[HH:MM:SS]` timestamp + level icon (💡✅⚠️❌🔌🗄️) on every
  *      line, boxed `╭─╮ 🤖 Bot` message display, Lite-flavoured boot lines.
  *
@@ -28,7 +28,7 @@ const NIGHT_START_HOUR = 18; // …🌙 dark theme from 18:00 (inclusive)
 
 // ── Time zone — ONE source of truth: the bot's own timezone setting ────────
 // Priority: 1) bot setting 'timezone' (set with .settimezone, default from
-// database.js) → 2) TIMEZONE env (parity with FALCON XD) → 3) UTC fallback.
+// database.js) → 2) TIMEZONE env (parity with 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜) → 3) UTC fallback.
 // The theme clock and every themed timestamp follow the SAME clock as the
 // rest of the bot — no duplicate timezone.
 function _validTz(v) {
@@ -99,12 +99,12 @@ function ensureTheme() {
   if (t === 'light') {
     console.log(
       chalk.gray.bold(`[${time}]`) + ' ☀️ ' +
-      chalk.green.bold(`Console switched to white theme (FALCON XD style) — ${hh}`)
+      chalk.green.bold(`Console switched to white theme (𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 style) — ${hh}`)
     );
   } else {
     console.log(
-      chalk.blue.bold('[ FALCON XD ]') + ' ' +
-      chalk.yellow(`🌙 Console switched to dark theme (FALCON XD style) — ${hh}`)
+      chalk.blue.bold('[ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 ]') + ' ' +
+      chalk.yellow(`🌙 Console switched to dark theme (𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 style) — ${hh}`)
     );
   }
   _lastTheme = t;
@@ -112,9 +112,9 @@ function ensureTheme() {
 }
 setInterval(() => { try { ensureTheme(); } catch (_) {} }, 30_000).unref();
 
-// ── Dark logger — FALCON XD's classic log(), byte-identical output ────────
+// ── Dark logger — 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜's classic log(), byte-identical output ────────
 function darkLog(message, color, isError) {
-  const prefix = chalk.blue.bold('[ FALCON XD ]');
+  const prefix = chalk.blue.bold('[ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 ]');
   const logFunc = isError ? console.error : console.log;
   const coloredMessage = chalk[color] ? chalk[color](message) : message;
   if (String(message).includes('\n') || String(message).includes('════')) {
@@ -124,7 +124,7 @@ function darkLog(message, color, isError) {
   }
 }
 
-// ── Light logger — FALCON XD's printLog(): [HH:MM:SS] icon text ─────────────
+// ── Light logger — 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜's printLog(): [HH:MM:SS] icon text ─────────────
 const LIGHT_ICON_BY_COLOR = {
   red: '❌', yellow: '⚠️', green: '✅', cyan: '🔌', magenta: '🗄️',
 };
@@ -361,7 +361,7 @@ function bootBanner(data = {}) {
   try {
     ensureTheme();
     const { time } = nowParts();
-    const botName = (db.getBotSetting('botName') || 'FALCON XD');
+    const botName = (db.getBotSetting('botName') || '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜');
     const stamp = () => chalk.gray.bold(`[${nowParts().time}]`);
     const line = (icon, paint, text) => console.log(stamp(), icon, paint(text));
 
