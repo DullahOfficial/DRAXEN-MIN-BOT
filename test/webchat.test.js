@@ -223,7 +223,7 @@ test('web chat UI', async (t) => {
     await t.test('login page is public', async () => {
         const r = await fetch(`${base}/login`);
         assert.equal(r.status, 200);
-        assert.ok((await r.text()).includes('FALCON XD'));
+        assert.ok((await r.text()).includes('𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜'));
     });
 
     await t.test('login rejects a wrong password', async () => {
