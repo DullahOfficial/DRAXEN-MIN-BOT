@@ -1474,17 +1474,17 @@ const envChoice = (name, allowed, fallback) => {
 };
 
 const BOT_SETTINGS_DEFAULTS = {
-  // FALCON XD ships with Meer's number as the default owner (QADEER XD).
+  // 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 ships with Meer's number as the default owner (𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜).
   // A fresh install therefore has an owner from the first boot; the paired
   // account can still take over with .setownernumber if it ever changes.
-  owners: ['923300005253'],
+  owners: ['255716945971'],
   // How the owner list came to be: 'auto' when claimed from the paired
   // account at connection.open, 'command' when set with .setownernumber.
   // An auto-claimed owner may be refreshed on re-pair; a command-set one
   // must never be replaced silently.
   ownerSource: null,
 
-  botName: envString('BOT_NAME', 'FALCON XD'),
+  botName: envString('BOT_NAME', '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜'),
   prefix: envString('PREFIX', '.'),
   autoRead: envBool('AUTOREAD', true),
   autoReact: envBool('AUTOREACT', false),
@@ -1550,14 +1550,14 @@ const BOT_SETTINGS_DEFAULTS = {
   anticallNotify: true,
 
   // ── migrated from config.js (Stage 3) ──────────────────────────────
-  // Default owner display name for FALCON XD (QADEER XD).
+  // Default owner display name for 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 (𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜).
   // Change it with .setownername.
-  ownerName: ['QADEER XD'],
+  ownerName: ['𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜'],
   timezone: envString('TIMEZONE', 'Asia/Karachi'),
   maxWarnings: 3,
-  packname: "FALCON XD",
-  author: "FALCON XD",
-  stickerAuthor: "FALCON XD",
+  packname: "𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜",
+  author: "𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜",
+  stickerAuthor: "𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜",
   selfMode: envBool('SELF_MODE', false),
   autoBio: envBool('AUTO_BIO', false),
   autoSticker: envBool('AUTO_STICKER', false),
@@ -1724,7 +1724,7 @@ const updateBotSettings = (updates) => { for (const [key, value] of Object.entri
 // ONE source of truth for the bot's clock, used by every timestamp in the
 // bot (rainbow message log, theme console, .time, antidelete, etc.).
 // Priority: 1) stored 'timezone' setting (.settimezone) → 2) TIMEZONE env
-// (FALCON XD parity) → 3) shipped default (BOT_SETTINGS_DEFAULTS.timezone).
+// (𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 parity) → 3) shipped default (BOT_SETTINGS_DEFAULTS.timezone).
 const _isValidTimeZone = (v) => {
   if (!v || typeof v !== 'string') return false;
   try { new Intl.DateTimeFormat('en-US', { timeZone: v }).format(new Date()); return true; }
