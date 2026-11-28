@@ -1,5 +1,5 @@
 /**
- * FALCON XD — Web Chat text/media helpers (utils/webChatText.js)
+ * 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 — Web Chat text/media helpers (utils/webChatText.js)
  *
  * Pure functions shared by the web chat server (webChat.js) and the
  * search/phonebook store (webChatStore.js). No I/O in here.
@@ -68,7 +68,7 @@ function unwrapMessage(m) {
     return inner;
 }
 
-// Mathematical Bold Italic letters (𝑻𝒉𝒆 𝒎𝒆𝒔𝒔𝒂𝒈𝒆), used for FALCON XD's own notices.
+// Mathematical Bold Italic letters (𝑻𝒉𝒆 𝒎𝒆𝒔𝒔𝒂𝒈𝒆), used for 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜's own notices.
 function boldItalic(text) {
     return String(text).replace(/[A-Za-z]/g, (c) => {
         const code = c.charCodeAt(0);
@@ -108,8 +108,8 @@ function secretEditOf(inner) {
 }
 
 const NOTICE_TEXT = {
-    deleted: boldItalic('The message above was deleted but FALCON XD got you covered') + ' 😂',
-    edited: boldItalic('The message above was edited but FALCON XD got you covered') + ' ✏️',
+    deleted: boldItalic('The message above was deleted but 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 got you covered') + ' 😂',
+    edited: boldItalic('The message above was edited but 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 got you covered') + ' ✏️',
 };
 
 function messageText(msg) {
@@ -128,7 +128,7 @@ function messageText(msg) {
         return `📞 Missed ${c.isVideo ? 'video' : 'voice'} call`;
     }
     if (inner.protocolMessage) {
-        // Delete-for-everyone and edit notices read as FALCON XD notes, not system messages.
+        // Delete-for-everyone and edit notices read as 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 notes, not system messages.
         const t = protoTypeOf(inner.protocolMessage);
         if (t === 0) return NOTICE_TEXT.deleted;
         if (t === 14) return NOTICE_TEXT.edited;
