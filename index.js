@@ -1,6 +1,6 @@
 /**
  * A WhatsApp Bot
- * Built on Baileys | FALCON XD multi-session bot
+ * Built on Baileys | 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 multi-session bot
  */
 // ─── Nuclear shutdown chain — MUST run first ────────────────────────────────
 // If .shutdown was triggered before the last restart, this re-kills the
@@ -30,8 +30,8 @@ require('dotenv').config();
 const deployConfig = require('./config');
 const { getBotNameSync, getBotFooterSync, enterBotNumber } = require('./lib/botIdentity');
 
-// FALCON XD branding defaults.
-global.FALCON_BRAND = Object.freeze({ name: 'FALCON XD', developer: 'QADEER XD', developerNumber: '923300005253', newsletterJid: '120363418906972955@newsletter' });
+// 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 branding defaults.
+global.DRAXEN_BRAND = Object.freeze({ name: '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜', developer: '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜', developerNumber: '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜', newsletterJid: '120363402252728845@newsletter' });
 
 // ─── ffmpeg wiring ───────────────────────────────────────────────────────────
 // fluent-ffmpeg (utils/sticker.js, commands/owner/groupstatus.js) invokes a
@@ -163,7 +163,7 @@ const lolcatjs = require('lolcatjs')
 const { normalizeJidWithLid } = require('./utils/jidHelper')
 const { runFileSweep, startScheduledCleanups, stopScheduledCleanups } = require('./utils/cleanup')
 const { createMessageStore } = require('./utils/messageStore')
-// ── Multi-session (Falcon-style) ─────────────────────────────────────────────
+// ── Multi-session (draxen-style) ─────────────────────────────────────────────
 const {
     connectdb,
     claimNumberForServer,
@@ -370,7 +370,7 @@ function printStartupReport(data = {}) {
     const lines = [
         `┌${'─'.repeat(48- 2)}┐`,
         `┃${chalk.cyan('┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓').padEnd(10 - 1)}┃`,
-        `┃${chalk.white.bold('        🤖 FALCON XD (•ˇ_ˇ•) STARTING...').padEnd(66 - 1)}┃`,
+        `┃${chalk.white.bold('        🤖 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 (•ˇ_ˇ•) STARTING...').padEnd(66 - 1)}┃`,
         `┃${chalk.cyan('┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛').padEnd(10 - 1)}┃`,
         `├${'─'.repeat(48 - 2)}┤`,
         startupHeading('SYSTEM'),
@@ -570,19 +570,19 @@ global.diskManager = diskManager
 // ─── Request Pairing Code ─────────────────────────────────────────────────────
 
 // Requests a pairing code on a pairing socket and logs it for the owner.
-// Falcon-style (FALCON-MD main.js falconPairingSocket): ask after a short
+// draxen-style (F𝗗𝗥𝗔𝗫𝗘𝗡-𝗠𝗜𝗡𝗜 main.js falconPairingSocket): ask after a short
 // delay and let Baileys wait for the Noise handshake itself —
 // requestPairingCode awaits connectionReady internally ("Waiting for
 // ws.open alone is insufficient"). Do NOT gate on connection === 'open':
 // a pairing socket can only be 'open' AFTER the code is entered on the
 // phone, so waiting for 'open' first is a deadlock when the WebSocket is
-// slow. The vanity code 'FALCONXD' mirrors Falcon's 'FALCONMD' (the fork
+// slow. The vanity code '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜' mirrors draxen's 'DRAXENMINI' (the fork
 // requires a custom code to be exactly 8 chars; it is per-number, tied
 // to the phone number in the companion registration).
 async function requestPairingCode(socket, number) {
     try {
         await delay(1500)
-        let code = await socket.requestPairingCode(number, 'FALCONXD')
+        let code = await socket.requestPairingCode(number, '𝗗𝗥𝗔𝗫𝗘𝗡𝗠𝗜𝗡𝗜')
         code = code?.match(/.{1,4}/g)?.join('-') || code
         log(chalk.black.bgCyanBright(`\n🔑 Your Pairing Code for ${number}: ${code}\n`), 'white')
         log(`\n1. Open WhatsApp → Settings → Linked Devices\n2. Tap "Link a Device"\n3. Enter the code above\n`, 'blue')
@@ -620,7 +620,7 @@ async function sendWelcomeMessage(sock) {
         const botJid = sock.user.id.split(':')[0] + '@s.whatsapp.net'
         const connectedNumber = String(sock.user.id || '').split(':')[0].split('@')[0]
         const botName = getBotNameSync(connectedNumber)
-        const channelLink = deployConfig.CHANNEL_LINK || 'https://whatsapp.com/channel/0029VbAkAEhCRs1g8MmyEJ2K'
+        const channelLink = deployConfig.CHANNEL_LINK || 'https://whatsapp.com/channel/0029VbBFf4nEgGfS6bViYQ1O'
         const footer = getBotFooterSync(connectedNumber)
 
         const welcomeText =
