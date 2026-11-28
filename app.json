@@ -9,7 +9,7 @@
     "bot",
     "node",
     "md",
-    "falcon-xd"
+    "draxen-mini"
   ],
   "stack": "heroku-24",
   "buildpacks": [
