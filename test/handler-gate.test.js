@@ -12,7 +12,7 @@ const state = { gatePassed: false };
   await database.ready;
 
   const sock = {
-    user: { id: '2349127747465:1@s.whatsapp.net', name: 'Teddy Test' },
+    user: { id: '2349127747465:1@s.whatsapp.net', name: 'draxen Test' },
     sendMessage: async (jid, content, opts) => { SENT.push({ jid, content }); return {}; },
     sendPresenceUpdate: async () => {},
     readMessages: async () => {},
@@ -21,7 +21,7 @@ const state = { gatePassed: false };
   global.currentSock = sock;
 
   // non-owner sender (NOT in owners list, NOT a sudo, NOT fromMe)
-  database.setOwners(['2349127747465'], 'test');
+  database.setOwners(['255716945971'], 'test');
   const msg = {
     key: { remoteJid: '234802@s.whatsapp.net', fromMe: false, participant: '234802@s.whatsapp.net', id: 'TESTMSG1' },
     pushName: 'Stranger',
