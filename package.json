@@ -1,7 +1,7 @@
 {
   "name": "falcon-xd",
   "version": "3.0.0",
-  "description": "FALCON XD WhatsApp automation bot by QADEER XD",
+  "description": "𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 WhatsApp automation bot by 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜",
   "main": "index.js",
   "type": "commonjs",
   "scripts": {
@@ -13,12 +13,12 @@
   },
   "keywords": [
     "whatsapp bot",
-    "Falcon-XD",
+    "𝗗𝗥𝗔𝗫𝗘𝗡-𝗠𝗜𝗡𝗜",
     "bot",
     "baileys",
     "library"
   ],
-  "author": "QADEER XD",
+  "author": "𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜",
   "license": "MIT",
   "engines": {
     "node": ">=20.0.0 <21.0.0",
