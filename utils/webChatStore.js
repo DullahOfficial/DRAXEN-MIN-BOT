@@ -1,5 +1,5 @@
 /**
- * FALCON XD — Web Chat persistence (utils/webChatStore.js)
+ * 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 — Web Chat persistence (utils/webChatStore.js)
  *
  * Four jobs:
  *   1. Message search index — every message is written to a small SQLite
