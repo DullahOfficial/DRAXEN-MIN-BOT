@@ -1,5 +1,5 @@
 /**
- * Phone-number → timezone auto-detection for FALCON XD.
+ * Phone-number → timezone auto-detection for 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜.
  *
  * Given a phone number, detect its country (awesome-phonenumber) and return
  * that country's primary IANA timezone (utils/tzCountryMap.json, generated
