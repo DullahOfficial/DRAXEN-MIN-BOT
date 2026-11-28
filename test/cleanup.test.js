@@ -96,7 +96,7 @@ function check(label, fn) {
 
   const sent = [];
   const sock = {
-    user: { id: '2349127747465:1@s.whatsapp.net', name: 'Teddy Test' },
+    user: { id: '2349127747465:1@s.whatsapp.net', name: 'draxen Test' },
     sendMessage: async (jid, content) => { sent.push({ jid, content }); return {}; },
   };
 
