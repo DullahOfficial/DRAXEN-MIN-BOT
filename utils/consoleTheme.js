@@ -307,7 +307,7 @@ function printMessage(msg, content, sock, opts = {}) {
 
     const isCommand = /^\s*[.!#\/]/.test(String(body));
     const typeName = TYPE_LABELS[typeKey] || String(typeKey || 'msg').replace('Message', '').toUpperCase();
-    const isBotReply = String(body).includes('FALCON') || String(body).includes('Pinging...') ||
+    const isBotReply = String(body).includes('DRAXEN') || String(body).includes('Pinging...') ||
       String(body).includes('*🤖') || (fromMe && String(body).includes('*'));
     const msgPaint = isCommand
       ? (t) => chalk.greenBright.bold(t)
