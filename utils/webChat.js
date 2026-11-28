@@ -1,5 +1,5 @@
 /**
- * FALCON XD — Web Chat server (utils/webChat.js)
+ * 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 — Web Chat server (utils/webChat.js)
  *
  * Attaches an owner-only chat page to the existing keep-alive Express server,
  * so you can read and send WhatsApp messages from a browser tab.
@@ -70,7 +70,7 @@ const LOGIN_PAGE = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FALCON XD · Login</title>
+<title>𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 · Login</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -109,7 +109,7 @@ const LOGIN_PAGE = `<!DOCTYPE html>
 </head>
 <body>
   <form class="card" id="form">
-    <div class="brand">FALCON XD</div>
+    <div class="brand">𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜</div>
     <input id="pw" type="password" placeholder="web password" autocomplete="current-password" autofocus>
     <button type="submit">enter</button>
     <div id="err"></div>
