@@ -24,7 +24,7 @@ function normalizeBotId(value) {
     .split('@')[0]
     .split(':')[0];
   const normalized = raw.replace(/[^a-zA-Z0-9_.-]/g, '-').replace(/-+/g, '-');
-  return normalized || 'teddy-xmd-ultra-main';
+  return normalized || 'draxen-mini-ultra-main';
 }
 
 // Remote rows are partitioned by bot_id. Without a per-deployment component
