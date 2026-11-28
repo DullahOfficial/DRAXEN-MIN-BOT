@@ -1,6 +1,6 @@
 {
-  "name": "𝗗𝗥𝗔𝗫𝗘𝗡-𝗠𝗜𝗡𝗜",
-  "description": "𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 - WhatsApp MD Multi-Device Bot: multi-session (up to 50 numbers on one server), MongoDB auth, powered by 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜",
+  "name": "DRAXEN-MIN",
+  "description": "DRAXEN-MIN - WhatsApp MD Multi-Device Bot: multi-session (up to 50 numbers on one server), MongoDB auth, powered by DRAXEN MIN",
   "repository": "https://github.com/DullahOfficial/DRAXEN-MIN-BOT",
   "logo": "",
   "keywords": [
@@ -26,7 +26,7 @@
   "success_url": "/",
   "env": {
     "DATABASE_URL": {
-      "description": "MongoDB connection string (𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 cluster). Required \u2014 sessions, auth backups and server affinity live here.",
+      "description": "MongoDB connection string (DRAXEN MIN cluster). Required \u2014 sessions, auth backups and server affinity live here.",
       "required": true,
       "value": ""
     },
