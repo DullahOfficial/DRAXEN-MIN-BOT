@@ -40,7 +40,7 @@ const detectExt = async (buffer) => {
  */
 const buildExif = ({ pack, author, categories = [] }) => {
   const json = {
-    'sticker-pack-id': `com.falcon-xd.${Date.now()}`,
+    'sticker-pack-id': `com.draxen-mini.${Date.now()}`,
     'sticker-pack-name': pack,
     'sticker-pack-publisher': author,
     'emojis': categories
