@@ -1,8 +1,8 @@
-# TEDDY-XMD-ULTRA Web Chat — WhatsApp Feature Research
+# 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 Web Chat — WhatsApp Feature Research
 
 Deep research on how the planned "pro" features work on WhatsApp (user-facing
 behavior + rules) and how Baileys implements them (events, payloads, functions),
-with an implementation plan for the TEDDY-XMD-ULTRA web chat UI.
+with an implementation plan for the 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 web chat UI.
 
 **Feature order (owner's priority):**
 reactions → ticks → reply/quote → unread badges → last seen → voice notes →
@@ -52,7 +52,7 @@ await sock.sendMessage(jid, { react: { text: '', key: message.key } })
 Incoming reactions arrive via `messages.update` (reaction updates) and, in some
 builds, a dedicated `messages.reaction` event. [S1](https://baileys.wiki/concepts/events)
 
-**Teddy plan:**
+**Draxen plan:**
 - `POST /api/react { jid, msgId, emoji }` → look up the full message in the
   in-memory store (must be complete), `sendMessage(jid, { react: { text: emoji, key } })`.
 - Persist reactions in a small map `msgId → [{ emoji, sender, ts }]` (JSON file,
@@ -115,7 +115,7 @@ await sock.sendMessage(jid, { text: 'This is a reply' }, { quoted: originalMessa
   timestamp) or WhatsApp won't render the quote. Our store keeps full objects —
   good. [S5](https://www.mintlify.com/whiskeysockets/Baileys/messaging/message-options) [S6](https://whiskeysockets-baileys-94.mintlify.app/messaging/text-messages)
 
-**Teddy plan:**
+**Draxen plan:**
 - Extend `POST /api/send` with `quotedMsgId`; look up the full message in the
   store, pass `{ quoted: storedMsg }`.
 - `slimMessage` gains `quoted: { id, sender, pushName, text, mediaKind }` built
@@ -161,7 +161,7 @@ await sock.sendPresenceUpdate('composing', jid)   // expires after ~10 s — rep
 ```
 [S14](https://baileys.wiki/features/presence) [S15](https://baileys.wiki/messaging/message-actions)
 
-**Teddy plan:**
+**Draxen plan:**
 - We already track presence for typing (Phase 2). Extend the header subtitle:
   `composing` → "typing…", `recording` → "recording audio…" (pairs with voice
   notes), `available` → "online", else → "last seen <relative time>" using
@@ -204,7 +204,7 @@ await sock.sendMessage(jid, {
   the server, convert with ffmpeg.
 - While recording, broadcast `sendPresenceUpdate('recording', jid)`.
 
-**Teddy plan:**
+**Draxen plan:**
 - `POST /api/voice { jid, audio: <base64 webm>, seconds }` → ffmpeg → ogg/opus
   mono → waveform (64 samples) → manual AudioMessage → relay. Return the sent
   message so it appears in history.
@@ -224,7 +224,7 @@ symbols, flags), skin-tone variants.
 emoji dataset (grouped JSON) + search input + a popover panel. Zero new
 dependencies. (Native OS emoji panel is the zero-effort fallback.)
 
-**Teddy plan:**
+**Draxen plan:**
 - `utils/webChatEmoji.js` (served as a static JS file or inlined): emoji list
   grouped by category, search by name/keyword, recent-emojis row (localStorage).
 - Composer gets a 😀 button → popover above the input; click inserts at caret.
@@ -250,7 +250,7 @@ Incoming revocations arrive as a message with
 `message.protocolMessage.type === 'REVOKE'` (+ the `messages.delete` event).
 Errors: 404 (not found / already deleted), 403 (no permission).
 
-**Teddy plan:**
+**Draxen plan:**
 - `POST /api/delete { jid, msgId }` → look up key in store →
   `sendMessage(jid, { delete: key })`. Validate: message exists, is ≤ 48h old,
   and is fromMe (or group admin — check via groupMetadata if we want admin deletes).
@@ -270,7 +270,7 @@ and briefly highlights it.
 **Mechanics:** pure web-layer feature. Our SQLite index already stores every
 message with `chat_jid`, `msg_id`, `text`, `ts`.
 
-**Teddy plan:**
+**Draxen plan:**
 - `GET /api/search?jid=...&q=...` (scoped variant of the existing global search).
 - UI: when a chat is open, the header gets a 🔍 toggle → a search bar replaces
   the chat list (mobile) / appears above the thread (desktop) → results list →
@@ -288,7 +288,7 @@ automatically (infinite scroll upward).
 `downloadHistory: false` in this bot). **Our SQLite index is the history
 store** — it already keeps 30 days / 100k rows.
 
-**Teddy plan:**
+**Draxen plan:**
 - `GET /api/messages?jid=...&before=<ts>&limit=50` → paginate from SQLite
   (`WHERE chat_jid = ? AND ts < ? ORDER BY ts DESC LIMIT ?`), merge with the
   in-memory store for the newest messages.
@@ -320,7 +320,7 @@ Final votes land on `messages.update` as `update.pollUpdates`.
 creator, PN for the voter** — try `[creatorLid, voterPn]` then `[creatorPn, voterPn]`
 combos; without the right combo decryption fails silently. [S10](https://github.com/WhiskeySockets/Baileys/issues/2158) [S11](https://github.com/WhiskeySockets/Baileys/issues/2342) [S12](https://www.npmjs.com/package/@realvare/baileys) [S1](https://baileys.wiki/concepts/events)
 
-**Teddy plan:**
+**Draxen plan:**
 - `POST /api/poll { jid, name, options: [...], selectableCount }` → create;
   store the returned poll message (so votes can decrypt).
 - Poll votes can't be cast via a plain "send" — the web UI needs the encrypted
@@ -350,7 +350,7 @@ await sock.sendMessage(jid, {
 Incoming mentions: `extendedTextMessage.contextInfo.mentionedJid: string[]`.
 [S6](https://whiskeysockets-baileys-94.mintlify.app/messaging/text-messages) [S7](https://baileys.wiki/messaging/sending-messages)
 
-**Teddy plan:**
+**Draxen plan:**
 - `GET /api/groupmembers?jid=...` → `sock.groupMetadata(jid)` → participants
   (id, admin flags) + resolve names via phonebook; cached.
 - Composer: on `@` in a group chat, show an autocomplete dropdown (filter by
@@ -376,7 +376,7 @@ await sock.sendMessage(jid, { text: 'Updated', edit: msg.key })  // protocolMess
 Incoming edits arrive as `protocolMessage` with `type: MESSAGE_EDIT` and
 `editedMessage` (the new content) — the original is replaced in place.
 
-**Teddy plan:**
+**Draxen plan:**
 - `POST /api/edit { jid, msgId, text }` → validate (fromMe, text-only, ≤ 15 min
   old, in store) → `sendMessage(jid, { text, edit: key })`.
 - Update the stored message + SQLite row with the new text; set `edited: true`
@@ -400,7 +400,7 @@ await sock.sendMessage(targetJid, { forward: msg })   // WA forward the message!
 Incoming forwarded messages carry `contextInfo.forwardingScore > 0` /
 `isForwarded: true`. [S20](https://www.npmjs.com/package/@whiskeysockets/baileys)
 
-**Teddy plan:**
+**Draxen plan:**
 - Selection mode in the thread: long-press a bubble → "select" → checkboxes on
   bubbles → toolbar shows "forward" → chat picker (reuse the chat list as a
   picker) → `POST /api/forward { toJid, fromJid, msgIds: [...] }` → loop
