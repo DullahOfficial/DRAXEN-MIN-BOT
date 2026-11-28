@@ -37,12 +37,12 @@
     "DB_NAME": {
       "description": "MongoDB database name for this bot.",
       "required": false,
-      "value": "draxenmini"
+      "value": "teddyxmdmini"
     },
     "SERVER_ID": {
       "description": "This server's id (server affinity). Defaults to the Heroku app name.",
       "required": false,
-      "value": "draxen-mini"
+      "value": "teddy-xmd-mini"
     },
     "BOT_MODE": {
       "description": "Bot mode: public, private, group, pm, or self (self = only your own messages).",
