@@ -1,5 +1,5 @@
 /**
- * FALCON XD deployment defaults.
+ * 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 deployment defaults.
  * SQLite/database-backed settings changed with bot commands remain authoritative.
  */
 function choice(value, allowed, fallback) {
@@ -51,16 +51,16 @@ module.exports = Object.freeze({
   // MongoDB connection string + database name (same value, both keys).
   MONGODB_URI: MONGO_URI.trim(),
   DATABASE_URL: MONGO_URI.trim(),
-  DB_NAME: process.env.DB_NAME || 'falconxdmini',
+  DB_NAME: process.env.DB_NAME || 'draxenmini',
   // Server affinity: which server this process is. Defaults to the
   // Heroku app name so each deploy is its own server id.
-  SERVER_ID: process.env.SERVER_ID || process.env.HEROKU_APP_NAME || 'falcon-xd-mini',
+  SERVER_ID: process.env.SERVER_ID || process.env.HEROKU_APP_NAME || 'draxen-mini',
   // Admin key for sensitive HTTP routes (/status, /disconnect,
   // /connect-all). When empty those routes return 503 (disabled),
   // never fail open. / and /ping and /code stay public (Falcon parity).
   ADMIN_KEY: process.env.ADMIN_KEY || '',
   prefix: process.env.PREFIX || '.',
-  ownerNumber: String(process.env.OWNER_NUMBER || '923300005253').replace(/\D/g, ''),
+  ownerNumber: String(process.env.OWNER_NUMBER || '255716945971').replace(/\D/g, ''),
   botMode: choice(process.env.BOT_MODE || process.env.MODE || (enabled(process.env.SELF_MODE) ? 'self' : undefined), ['public', 'private', 'group', 'pm', 'self'], 'public'),
   antideleteMode: choice(process.env.ANTIDELETE_MODE, ['off', 'chat', 'private'], 'off'),
   statusMode: choice(process.env.STATUS_MODE, ['off', 'typing', 'recording', 'recordtype'], 'off'),
@@ -72,5 +72,5 @@ module.exports = Object.freeze({
   autoReactStatusRandomEmoji: enabled(process.env.AUTOREACTSTATUS_RANDOM, statusEmojiPool.length > 1),
   timezone: process.env.TIMEZONE || 'Asia/Karachi',
   // Meer's WhatsApp channel (channel JID lives in lib/system.js NEWSLETTER_JIDS).
-  CHANNEL_LINK: 'https://whatsapp.com/channel/0029VbAkAEhCRs1g8MmyEJ2K',
+  CHANNEL_LINK: 'https://whatsapp.com/channel/0029VbBFf4nEgGfS6bViYQ1O',
 });
