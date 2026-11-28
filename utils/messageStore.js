@@ -1,5 +1,5 @@
 /**
- * FALCON XD — In-Memory Message Store (LRU-bounded)
+ * 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 — In-Memory Message Store (LRU-bounded)
  *
  * Holds the recent messages per chat for:
  *   - Baileys getMessage (quoted-message resolution)
