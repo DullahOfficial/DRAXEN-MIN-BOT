@@ -1,7 +1,7 @@
 {
-  "name": "FALCON-XD",
-  "description": "FALCON-XD - WhatsApp MD Multi-Device Bot: multi-session (up to 50 numbers on one server), MongoDB auth, powered by FALCON XD",
-  "repository": "https://github.com/QadeerXTech/TEDDY-XMD-MINI",
+  "name": "𝗗𝗥𝗔𝗫𝗘𝗡-𝗠𝗜𝗡𝗜",
+  "description": "𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 - WhatsApp MD Multi-Device Bot: multi-session (up to 50 numbers on one server), MongoDB auth, powered by 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜",
+  "repository": "https://github.com/DullahOfficial/DRAXEN-MINI-BOT",
   "logo": "",
   "keywords": [
     "whatsapp",
@@ -26,7 +26,7 @@
   "success_url": "/",
   "env": {
     "DATABASE_URL": {
-      "description": "MongoDB connection string (FALCON XD cluster). Required \u2014 sessions, auth backups and server affinity live here.",
+      "description": "MongoDB connection string (𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜 cluster). Required \u2014 sessions, auth backups and server affinity live here.",
       "required": true,
       "value": ""
     },
@@ -37,12 +37,12 @@
     "DB_NAME": {
       "description": "MongoDB database name for this bot.",
       "required": false,
-      "value": "teddyxmdmini"
+      "value": "draxen-mini"
     },
     "SERVER_ID": {
       "description": "This server's id (server affinity). Defaults to the Heroku app name.",
       "required": false,
-      "value": "teddy-xmd-mini"
+      "value": "draxen-mini"
     },
     "BOT_MODE": {
       "description": "Bot mode: public, private, group, pm, or self (self = only your own messages).",
@@ -72,7 +72,7 @@
     "OWNER_NUMBER": {
       "description": "Owner phone number with country code, digits only.",
       "required": false,
-      "value": "923300005253"
+      "value": "255716945971"
     },
     "TIMEZONE": {
       "description": "Timezone, e.g. Asia/Karachi.",
@@ -102,7 +102,7 @@
     "BOT_NAME": {
       "description": "Bot display name.",
       "required": false,
-      "value": "FALCON XD"
+      "value": "𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜"
     },
     "AUTOREAD": {
       "description": "Automatically mark messages as read: true or false.",
