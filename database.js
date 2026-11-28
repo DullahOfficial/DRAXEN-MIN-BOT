@@ -10,8 +10,8 @@ const path     = require('path');
 const fs       = require('fs');
 const { spawnSync } = require('child_process');
 const crypto   = require('crypto');
-const pgAdapter = require('./utils/falconDb/pgAdapter');
-const mongoAdapter = require('./utils/falconDb/mongoAdapter');
+const pgAdapter = require('./utils/draxenDb/pgAdapter');
+const mongoAdapter = require('./utils/draxenDb/mongoAdapter');
 
 const DB_DIR  = path.resolve(process.env.TEDDY_DB_DIR || path.join(__dirname, 'database'));
 const DB_FILE = path.resolve(process.env.TEDDY_DB_FILE || path.join(DB_DIR, 'teddy-ultra.db'));
@@ -1440,7 +1440,7 @@ const ANTICALL_PRESETS = [
 ];
 
 const SOCIAL = {
-  "github": "https://github.com/QadeerXTech/FALCON-XD",
+  "github": "https://github.com/DullahOfficial/DRAXEN-MINI-BOT",
   "instagram": "https://instagram.com/activator_negative",
   "youtube": "http://youtube.com/@suprem_e_lord"
 };
