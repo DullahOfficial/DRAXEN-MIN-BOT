@@ -1,15 +1,15 @@
 {
-  "name": "Ghost-MD",
-  "description": "Ghost-MD - WhatsApp multi-device bot: multi-session (up to 50 numbers on one server), MongoDB auth, memory guard.",
-  "repository": "https://github.com/ghostmd333/ghostxd-m",
-  "logo": "https://files.catbox.moe/0eylom.jpg",
+  "name": "DRAXEN-MINI",
+  "description": "DRAXEN-MINI - WhatsApp multi-device bot: multi-session (up to 50 numbers on one server), MongoDB auth, memory guard.",
+  "repository": "https://github.com/DullahOfficial/DRAXEN-MIN-BOT",
+  "logo": "https://url.bmbxmd.workers.dev/H3NNB.jpg",
   "keywords": [
     "whatsapp",
     "baileys",
     "bot",
     "node",
     "md",
-    "ghost-md"
+    "draxen-mini"
   ],
   "stack": "heroku-24",
   "buildpacks": [
@@ -37,12 +37,12 @@
     "DB_NAME": {
       "description": "MongoDB database name for this bot.",
       "required": false,
-      "value": "ghostmd"
+      "value": "draxenmini"
     },
     "SERVER_ID": {
       "description": "This server's id (server affinity). Defaults to the Heroku app name.",
       "required": false,
-      "value": "ghost-md"
+      "value": "draxenmini"
     },
     "BOT_MODE": {
       "description": "Bot mode: public, private, group, pm, or self (self = only your own messages).",
@@ -72,7 +72,7 @@
     "OWNER_NUMBER": {
       "description": "Owner phone number with country code, digits only.",
       "required": false,
-      "value": "923181326063"
+      "value": "255716945971"
     },
     "TIMEZONE": {
       "description": "Timezone, e.g. Asia/Karachi.",
@@ -102,7 +102,7 @@
     "BOT_NAME": {
       "description": "Bot display name.",
       "required": false,
-      "value": "𝐆ʜᴏsᴛ-𝐌ᴅ"
+      "value": "DRAXEN-MIN"
     },
     "AUTOREAD": {
       "description": "Automatically mark messages as read: true or false.",
