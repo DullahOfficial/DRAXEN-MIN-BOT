@@ -1,15 +1,15 @@
 {
-  "name": "DRAXEN-MIN-BOT",
-  "description": "DRAXEN-MIN - WhatsApp MD Multi-Device Bot: multi-session (up to 50 numbers on one server), MongoDB auth, powered by DRAXEN MIN",
-  "repository": "https://github.com/DullahOfficial/DRAXEN-MIN-BOT",
-  "logo": "",
+  "name": "Ghost-MD",
+  "description": "Ghost-MD - WhatsApp multi-device bot: multi-session (up to 50 numbers on one server), MongoDB auth, memory guard.",
+  "repository": "https://github.com/ghostmd333/ghostxd-m",
+  "logo": "https://files.catbox.moe/0eylom.jpg",
   "keywords": [
     "whatsapp",
     "baileys",
     "bot",
     "node",
     "md",
-    "draxen-mini"
+    "ghost-md"
   ],
   "stack": "heroku-24",
   "buildpacks": [
@@ -26,7 +26,7 @@
   "success_url": "/",
   "env": {
     "DATABASE_URL": {
-      "description": "MongoDB connection string (DRAXEN MIN cluster). Required \u2014 sessions, auth backups and server affinity live here.",
+      "description": "MongoDB connection string. Required: sessions, auth backups and server affinity live here. Use YOUR OWN database.",
       "required": true,
       "value": ""
     },
@@ -37,12 +37,12 @@
     "DB_NAME": {
       "description": "MongoDB database name for this bot.",
       "required": false,
-      "value": "teddyxmdmini"
+      "value": "ghostmd"
     },
     "SERVER_ID": {
       "description": "This server's id (server affinity). Defaults to the Heroku app name.",
       "required": false,
-      "value": "teddy-xmd-mini"
+      "value": "ghost-md"
     },
     "BOT_MODE": {
       "description": "Bot mode: public, private, group, pm, or self (self = only your own messages).",
@@ -60,9 +60,9 @@
       "value": "off"
     },
     "ANTILINK_ACTION": {
-      "description": "Default for new groups: delete, kick, or off. Existing groups keep their saved settings.",
+      "description": "Default for new groups: warn (delete links and remove after five warnings), delete, kick, or off.",
       "required": false,
-      "value": "off"
+      "value": "warn"
     },
     "PREFIX": {
       "description": "Default command prefix.",
@@ -72,7 +72,7 @@
     "OWNER_NUMBER": {
       "description": "Owner phone number with country code, digits only.",
       "required": false,
-      "value": "255716945971"
+      "value": "923181326063"
     },
     "TIMEZONE": {
       "description": "Timezone, e.g. Asia/Karachi.",
@@ -92,7 +92,7 @@
     "AUTOREACTSTATUS_EMOJI": {
       "description": "Emoji pool for status reactions.",
       "required": false,
-      "value": "\ud83d\udc99"
+      "value": "💙"
     },
     "AUTOREACTSTATUS_RANDOM": {
       "description": "Randomize status reaction emoji: true or false.",
@@ -102,7 +102,7 @@
     "BOT_NAME": {
       "description": "Bot display name.",
       "required": false,
-      "value": "DRAXEN MINI"
+      "value": "𝐆ʜᴏsᴛ-𝐌ᴅ"
     },
     "AUTOREAD": {
       "description": "Automatically mark messages as read: true or false.",
@@ -168,6 +168,41 @@
       "description": "Default recording+typing presence: true or false.",
       "required": false,
       "value": "false"
+    },
+    "ADMIN_KEY": {
+      "description": "Secret key for admin HTTP routes (/status, /disconnect, /connect-all). Empty = those routes are disabled.",
+      "required": false,
+      "value": ""
+    },
+    "TELEGRAM_TOKEN": {
+      "description": "Optional BotFather token, only needed for the .tgs (Telegram stickers) command.",
+      "required": false,
+      "value": ""
+    },
+    "AUTO_FOLLOW": {
+      "description": "Auto-follow up to three configured WhatsApp newsletter channels on connect: true or false.",
+      "required": false,
+      "value": "true"
+    },
+    "NEWSLETTER_JIDS": {
+      "description": "Optional comma-separated numeric newsletter IDs or @newsletter JIDs; maximum three.",
+      "required": false,
+      "value": ""
+    },
+    "AUTO_JOIN_GROUPS": {
+      "description": "Auto-join the Ghost-MD groups on connect: true or false.",
+      "required": false,
+      "value": "true"
+    },
+    "MEM_SOFT_MB": {
+      "description": "Memory guard soft limit in MB (RSS). Default 430 for 512MB dynos.",
+      "required": false,
+      "value": "430"
+    },
+    "PAIR_URL": {
+      "description": "Link the .pair command shows (your own /pair page, e.g. https://yourapp.herokuapp.com/pair).",
+      "required": false,
+      "value": ""
     }
   }
 }
