@@ -102,7 +102,7 @@
     "BOT_NAME": {
       "description": "Bot display name.",
       "required": false,
-      "value": "DRAXEN-MIN"
+      "value": "DRAXEN-MINI"
     },
     "AUTOREAD": {
       "description": "Automatically mark messages as read: true or false.",
