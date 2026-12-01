@@ -12,7 +12,7 @@ const MENU_SETTINGS_FILE = path.join(__dirname, '../../data/menuSettings.json');
 // ─── Fake Contact ───────────────────────────────────────
 
 function createFakeContact(msg) {
-    const botName = getBotNameSync() || '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜';
+    const botName = getBotNameSync() || 'DRAXEN';
     const participantId = msg.key.participant || msg.key.remoteJid || '0';
     const cleanId = String(participantId).split(':')[0].split('@')[0] || '0';
 
