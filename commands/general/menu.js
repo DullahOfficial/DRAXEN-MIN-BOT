@@ -145,27 +145,15 @@ function buildMenuText(categories, totalCount) {
 
     const mode = getMode() || 'public';
 
-    const header = `
-╭━━━━━━━━━━━━━━━━━━━━━━━━━━╮
-┃
-┃       ✦ ${bot} ✦
-┃
-┣━━━━━━━━━━━━━━━━━━━━━━━━━━┫
-┃       BOT INFORMATION
-┣━━━━━━━━━━━━━━━━━━━━━━━━━━┫
+    const header = `╭━━〔 ✦ ${bot} ✦ 〕━━╮
 ┃
 ┃  ◈ BOT NAME : ${bot}
-┃
 ┃  ◈ COMMANDS : ${toSansBold(String(totalCount))}+
-┃
 ┃  ◈ PLATFORM : LINUX
-┃
 ┃  ◈ OWNER    : ${stylize(ownerName)}
-┃
 ┃  ◈ MODE     : ${toSansBold(mode)}
 ┃
-╰━━━━━━━━━━━━━━━━━━━━━━━━━━╯
-`;
+╰━━━━━━━━━━━━━━━━━━╯`;
 
     const allCategoryKeys = Object.keys(categories)
         .filter(k => categories[k]?.length > 0);
