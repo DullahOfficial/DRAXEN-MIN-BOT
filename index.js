@@ -576,13 +576,13 @@ global.diskManager = diskManager
 // ws.open alone is insufficient"). Do NOT gate on connection === 'open':
 // a pairing socket can only be 'open' AFTER the code is entered on the
 // phone, so waiting for 'open' first is a deadlock when the WebSocket is
-// slow. The vanity code '𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜' mirrors draxen's 'DRAXENMINI' (the fork
+// slow. The vanity code 'DRAXENMI' is exactly 8 ASCII chars (the fork
 // requires a custom code to be exactly 8 chars; it is per-number, tied
 // to the phone number in the companion registration).
 async function requestPairingCode(socket, number) {
     try {
         await delay(1500)
-        let code = await socket.requestPairingCode(number, '𝗗𝗥𝗔𝗫𝗘𝗡𝗠𝗜𝗡𝗜')
+        let code = await socket.requestPairingCode(number, 'DRAXENMI')
         code = code?.match(/.{1,4}/g)?.join('-') || code
         log(chalk.black.bgCyanBright(`\n🔑 Your Pairing Code for ${number}: ${code}\n`), 'white')
         log(`\n1. Open WhatsApp → Settings → Linked Devices\n2. Tap "Link a Device"\n3. Enter the code above\n`, 'blue')
