@@ -54,7 +54,7 @@ END:VCARD
 
             await sock.sendMessage(chatId, { text: stylishMessage('Owner', [
                 { label: 'Info', value: 'Here is the contact of my Owner.' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ DRAXEN MINI*') }, { quoted: msg });
 
         } catch (error) {
             console.error('Owner command error:', error);
