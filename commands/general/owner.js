@@ -27,7 +27,7 @@ module.exports = {
                     { label: 'Message', value: 'No owner is set yet.' },
                     { label: 'Info', value: 'The paired account is claimed automatically when the bot connects.' },
                     { label: 'Fix', value: 'If this persists, set one with: .setownernumber <number>' },
-                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
+                ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ Dullahxmd𝗜*') }, { quoted: msg });
             }
 
             const vCards = database.getOwners().map((num, index) => {
@@ -54,13 +54,13 @@ END:VCARD
 
             await sock.sendMessage(chatId, { text: stylishMessage('Owner', [
                 { label: 'Info', value: 'Here is the contact of my Owner.' },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ DRAXEN MINI*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ Dullahxmd*') }, { quoted: msg });
 
         } catch (error) {
             console.error('Owner command error:', error);
             await sock.sendMessage(chatId, { text: stylishMessage('Error', [
                 { label: 'Message', value: error.message },
-            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ 𝗗𝗥𝗔𝗫𝗘𝗡 𝗠𝗜𝗡𝗜*') }, { quoted: msg });
+            ], '> *𝐏ᴏᴡᴇʀᴇᴅ 𝐁ʏ Dullahxmd*') }, { quoted: msg });
         }
     }
 };
