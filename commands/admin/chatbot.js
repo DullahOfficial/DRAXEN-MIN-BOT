@@ -24,7 +24,7 @@
  */
 
 'use strict';
-const { getOpenRouterApiKey } = require('../../utils/falconDb/orap.js');
+const { getOpenRouterApiKey } = require('../../utils/draxenDb/orap.js');
 const { getBotNameSync } = require('../../lib/botIdentity');
 const fs = require('fs');
 const path = require('path');

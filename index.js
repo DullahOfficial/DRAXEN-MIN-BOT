@@ -188,17 +188,17 @@ const {
 const { falconFollowChannels, NEWSLETTER_JIDS } = require('./lib/system')
 const { getStoreStats } = require('./lib/viewonce')
 const { start: startMemguard } = require('./lib/memguard')
-const { createReplayDrain } = require('./utils/falconDb/replayDrain')
+const { createReplayDrain } = require('./utils/draxenDb/replayDrain')
 const { applyFont } = require('./utils/fontConverter')
 const {
     atomicWriteFile,
     createDiskManager,
-} = require('./utils/falconDb/runtimeProtection')
+} = require('./utils/draxenDb/runtimeProtection')
 const teddyDatabase = require('./database')
-const pgAdapter = require('./utils/falconDb/pgAdapter')
-const mongoAdapter = require('./utils/falconDb/mongoAdapter')
-const replayDrain = require('./utils/falconDb/replayDrain')
-const { getSQLiteAuthStats } = require('./utils/falconDb/auth-state')
+const pgAdapter = require('./utils/draxenDb/pgAdapter')
+const mongoAdapter = require('./utils/draxenDb/mongoAdapter')
+const replayDrain = require('./utils/draxenDb/replayDrain')
+const { getSQLiteAuthStats } = require('./utils/draxenDb/auth-state')
 const { wrapSockSanitized } = require('./utils/sanitizeUserText')
 
 process.env.PUPPETEER_SKIP_DOWNLOAD = 'true'

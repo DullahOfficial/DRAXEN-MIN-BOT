@@ -4,7 +4,7 @@ const database = require('../../database');
 const { loadCommands } = require('../../utils/commandLoader');
 const { stylishMessage } = require('../../lib/stylish');
 const { sendButtons }  = require('gifted-btns'); // kept: unused after button drop (see report)
-const { getSQLiteAuthStats } = require('../../utils/falconDb/auth-state');
+const { getSQLiteAuthStats } = require('../../utils/draxenDb/auth-state');
 
 const botStartTime = Date.now() - Math.floor(process.uptime() * 1000);
 
